@@ -125,8 +125,8 @@
     "PROFILE_WRITE_ME": "Scrivimi",
     "PROFILE_EDUCATION_TITLE": "Formazione",
     "PROFILE_EDUCATION_TEXT": "Mi sono <strong>laureata in Scienze della Formazione</strong> e ora studio illustrazione alla <strong>Scuola Internazionale di Comics</strong> di Roma.",
-    "PROFILE_PUBLICATIONS_TITLE": "Pubblicazioni",
-    "PROFILE_PUBLICATIONS_INTRO": "Copertine illustrate per:",
+    "PROFILE_CV_TITLE": "CV",
+    "PROFILE_CV_COLLABS": "Collaborazioni",
     "PROFILE_CTA_TITLE": "Hai un progetto in mente?",
     "PROFILE_CTA_TEXT": "Raccontamelo: sono aperta a collaborazioni e nuove storie da illustrare.",
     "PROFILE_CTA_BUTTON": "Contattami"

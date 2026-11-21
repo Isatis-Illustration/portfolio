@@ -20,11 +20,6 @@
   transition: opacity 0.5s ease;
 }
 
-.peek-char {
-  filter: drop-shadow(0 6px 12px rgba(54, 43, 43, 0.15));
-  transform: rotate(6deg);
-}
-
 /* ── Testi con parti evidenziate (<strong> nelle traduzioni) ── */
 .profile-text ::ng-deep strong {
   color: var(--color-arancione);

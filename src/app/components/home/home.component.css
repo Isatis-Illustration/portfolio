@@ -334,22 +334,8 @@
   }
 }
 
-/* Sticker decorativo sul bordo dell'arco (fuori dall'arco, che ha overflow hidden) */
-.hero-sticker {
-  z-index: 2;
-  animation: hero-spin 14s linear infinite;
-}
-
-@keyframes hero-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-
-  .hero-portrait,
-  .hero-sticker {
+  .hero-portrait {
     animation: none;
   }
 }
