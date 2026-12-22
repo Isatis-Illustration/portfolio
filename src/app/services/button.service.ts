@@ -1,5 +1,9 @@
 import { computed, inject, Injectable, signal, Signal, WritableSignal } from '@angular/core';
 import { TranslationService } from './translation.service';
+import { CustomButton } from './models/models';
+
+/** Fragment della sezione collaborazioni nella Home (#/home#collaborations) */
+export const COLLABORATIONS_FRAGMENT = 'collaborations';
 
 @Injectable({
   providedIn: 'root'
@@ -9,13 +13,21 @@ export class ButtonService {
   lang: Signal<string> = computed(() => this.translateService.currentLanguage());
   isNavbarMenuOpen: WritableSignal<boolean> = signal(false);
 
-  buttons = computed(() => [
+  buttons: Signal<CustomButton[]> = computed(() => [
     {
       id: 0,
       label: 'HOME',
       path: 'home',
       imageUrl: '',
       imageSVG: 'home'
+    },
+    {
+      id: 5,
+      label: 'HOME_COLLAB_TITLE',
+      path: 'home',
+      fragment: COLLABORATIONS_FRAGMENT,
+      imageUrl: '',
+      imageSVG: 'collaborations'
     },
     {
       id: 1,

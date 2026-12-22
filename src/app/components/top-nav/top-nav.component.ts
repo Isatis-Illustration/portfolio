@@ -1,5 +1,5 @@
 import { Component, computed, HostListener, inject, signal, Signal, WritableSignal } from '@angular/core';
-import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { IsActiveMatchOptions, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { SafeHtml } from '@angular/platform-browser';
 import { IconService } from '../../services/icon.service';
@@ -36,6 +36,12 @@ export class TopNavComponent {
   buttons: CustomButton[] = this.buttonService.buttons();
   logo: string = environment.icons.logo;
   instagram = environment.user.instagram;
+
+  /** Home e Collaborazioni puntano alla stessa pagina: le distingue solo il fragment */
+  readonly homeLinkActive: IsActiveMatchOptions = {
+    paths: 'exact', queryParams: 'ignored', matrixParams: 'ignored', fragment: 'exact',
+  };
+  readonly defaultLinkActive = { exact: false };
 
   isScrolled: WritableSignal<boolean> = signal(false);
   isMobileMenuOpen: WritableSignal<boolean> = signal(false);

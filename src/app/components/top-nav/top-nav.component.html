@@ -9,12 +9,12 @@
       </button>
 
       <!-- Desktop Links -->
-      <div class="hidden md:flex items-center gap-1.5">
+      <div class="hidden lg:flex items-center gap-1.5">
         <a *ngFor="let btn of buttons; trackBy: trackById"
-           [routerLink]="['/' + btn.path]"
+           [routerLink]="['/' + btn.path]" [fragment]="btn.fragment"
            routerLinkActive="text-verde-scuro font-semibold"
-           [routerLinkActiveOptions]="{ exact: btn.path === 'home' }"
-           class="relative px-5 py-2.5 text-base font-quicksand font-medium text-title
+           [routerLinkActiveOptions]="btn.path === 'home' ? homeLinkActive : defaultLinkActive"
+           class="relative px-3 xl:px-5 py-2.5 text-base whitespace-nowrap font-quicksand font-medium text-title
                   hover:text-verde-scuro transition-colors duration-200
                   after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2
                   after:w-0 after:h-[2px] after:bg-verde-scuro after:rounded-full
@@ -36,7 +36,7 @@
       </div>
 
       <!-- Mobile Hamburger -->
-      <button class="md:hidden p-2.5 cursor-pointer text-title" (click)="toggleMobileMenu()"
+      <button class="lg:hidden p-2.5 cursor-pointer text-title" (click)="toggleMobileMenu()"
               aria-label="Menu">
         <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path *ngIf="!isMobileMenuOpen()" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -56,12 +56,12 @@
 <!-- ═══ MOBILE DRAWER (da destra) ═══ -->
 <!-- Overlay -->
 <div *ngIf="isMobileMenuOpen()"
-     class="fixed inset-0 bg-black/40 z-40 md:hidden transition-opacity duration-300"
+     class="fixed inset-0 bg-black/40 z-40 lg:hidden transition-opacity duration-300"
      (click)="closeMobileMenu()">
 </div>
 
 <!-- Drawer -->
-<div class="fixed top-0 right-0 h-full w-72 bg-crema z-50 md:hidden
+<div class="fixed top-0 right-0 h-full w-72 bg-crema z-50 lg:hidden
             shadow-[-8px_0_32px_rgba(0,0,0,0.1)]"
      [ngClass]="{
        'translate-x-0': isMobileMenuOpen(),
@@ -81,9 +81,9 @@
   <!-- Mobile Links -->
   <nav class="flex flex-col px-6 gap-2">
     <a *ngFor="let btn of buttons; trackBy: trackById"
-       [routerLink]="['/' + btn.path]"
+       [routerLink]="['/' + btn.path]" [fragment]="btn.fragment"
        routerLinkActive="text-verde-scuro font-semibold bg-verde-pastello/30"
-       [routerLinkActiveOptions]="{ exact: btn.path === 'home' }"
+       [routerLinkActiveOptions]="btn.path === 'home' ? homeLinkActive : defaultLinkActive"
        (click)="closeMobileMenu()"
        class="flex items-center gap-3 px-4 py-3 rounded-xl text-title font-quicksand font-medium
               hover:bg-verde-pastello/20 transition-colors duration-200">

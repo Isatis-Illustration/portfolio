@@ -23,7 +23,7 @@ export function initTranslations(ts: TranslationService): () => Promise<void> {
 export const appConfig: ApplicationConfig = {
   providers: [
     provideZoneChangeDetection({ eventCoalescing: true }), 
-    provideRouter(routes, withEnabledBlockingInitialNavigation(), withHashLocation(), withInMemoryScrolling({ scrollPositionRestoration: 'top' })),
+    provideRouter(routes, withEnabledBlockingInitialNavigation(), withHashLocation(), withInMemoryScrolling({ scrollPositionRestoration: 'top', anchorScrolling: 'enabled' })),
     provideHttpClient(),
     {
       provide: APP_INITIALIZER,

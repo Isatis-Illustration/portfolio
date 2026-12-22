@@ -78,7 +78,7 @@
      mt-auto: resta sopra il footer). Durante il caricamento mostra solo il loader;
      senza collaborazioni l'intera sezione sparisce.
      ═══════════════════════════════════════════ -->
-<section *ngIf="isLoading() || projects().length" class="mt-auto bg-[#fff2c8] py-10 md:py-14">
+<section #collabSection *ngIf="isLoading() || projects().length" class="scroll-mt-20 md:scroll-mt-24 mt-auto bg-[#fff2c8] py-10 md:py-14">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
     <!-- Section Title & Subtitle -->

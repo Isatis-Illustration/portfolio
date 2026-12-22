@@ -79,6 +79,8 @@ export interface CustomButton{
     id: number;
     label: string;
     path: string;
+    /** Sezione della pagina a cui scorrere (es. home#collaborations) */
+    fragment?: string;
     imageUrl?: string;
     imageSVG?: string;
     imageLoaded?: boolean;

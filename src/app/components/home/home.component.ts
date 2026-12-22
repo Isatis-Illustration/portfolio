@@ -1,7 +1,8 @@
-import { Component, computed, effect, inject, Signal, signal, HostListener } from '@angular/core';
+import { Component, computed, effect, ElementRef, inject, Signal, signal, viewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router } from '@angular/router';
-import { ButtonService } from '../../services/button.service';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Router, Scroll } from '@angular/router';
+import { ButtonService, COLLABORATIONS_FRAGMENT } from '../../services/button.service';
 import { CustomButton } from '../../services/models/models';
 import { environment } from '../../environment/environment';
 import { TranslatePipe } from '../../pipes/translate.pipe';
@@ -50,6 +51,11 @@ export class HomeComponent {
 
   /** Feedback visivo per clic su cartella in sospeso */
   toastMessage = signal<string | null>(null);
+
+  private collabSection = viewChild<ElementRef<HTMLElement>>('collabSection');
+
+  /** true quando la voce "Collaborazioni" del menu ha chiesto di scorrere alla sezione */
+  private scrollRequested = signal(false);
 
   subTitle: Signal<string> = computed(() => {
     this.translateService.currentLanguage();
@@ -104,9 +110,43 @@ export class HomeComponent {
   });
 
   constructor() {
+    // Il router emette Scroll anche se si riclicca la stessa voce. position è valorizzato solo con
+    // indietro/avanti del browser: lì la pagina riparte dall'alto.
+    this.route.events.pipe(takeUntilDestroyed()).subscribe(e => {
+      if (e instanceof Scroll) {
+        this.scrollRequested.set(e.anchor === COLLABORATIONS_FRAGMENT && !e.position);
+      }
+    });
+
+    // Scorre solo a dati arrivati: prima la sezione contiene il loader e ha un'altra altezza
+    effect(() => {
+      if (!this.scrollRequested() || this.isLoading()) return;
+      this.scrollRequested.set(false);
+      requestAnimationFrame(() => this.scrollToCollaborations());
+    });
+
     effect(() => {
       this.buttons = this.buttonService.buttons().filter(b => b.id !== 0);
     });
+  }
+
+  private async scrollToCollaborations(): Promise<void> {
+    const section = this.collabSection()?.nativeElement;
+    if (!section) return;
+
+    // Le GIF del nome non hanno altezza finché non sono caricate e sposterebbero la sezione (max 1,5s)
+    const pending = Array.from(document.querySelectorAll<HTMLImageElement>('app-home .hero-name img'))
+      .filter(img => !img.complete)
+      .map(img => new Promise(resolve => {
+        img.addEventListener('load', resolve, { once: true });
+        img.addEventListener('error', resolve, { once: true });
+      }));
+    if (pending.length) {
+      await Promise.race([Promise.all(pending), new Promise(resolve => setTimeout(resolve, 1500))]);
+    }
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    section.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
   }
 
   navigate(path: string): void {
