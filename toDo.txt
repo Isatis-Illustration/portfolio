@@ -1,3 +1,71 @@
+RESTYLE - PROSSIME MODIFICHE
+Branch: feature/restyle-pastello (ogni push aggiorna https://isatis-illustration.github.io/portfolio/new/)
+Il vecchio sito è su main: "git show main:<file>" per rivedere il codice di prima.
+"DA DECIDERE" = domande da chiudere all'inizio della prossima sessione, tutte insieme.
+
+
+[ ] 1. Aggiungere un sole che puoi draggare che cambia le ombre
+    Dove: l'ombra comune è --shadow-sheet in src/styles.css (classe .sheet: galleria, dettaglio, collage, cartolina).
+          Hanno ombre proprie: hover galleria e collage Home (drop-shadow), libri dei progetti personali
+          (ombra a terra), leporello (--shade calcolato in leporello.component.ts, ombra a terra), viewer, menu.
+    Idea: la posizione del sole diventa variabili CSS globali (direzione e lunghezza), lette da tutte le ombre.
+    Attenzione: aggiornare al massimo una volta per fotogramma; usabile anche da touch e tastiera.
+    DA DECIDERE: su tutte le pagine o solo in Home? Resta dove lo lasci cambiando pagina?
+                 Disegnato da Isabella o fatto da noi? (c'è già il girasole: assets/stickers/sticker_flower.png)
+
+[ ] 2. Come nel vecchio sito aggiungere le bustine, ma allineate a questo design
+    Dove: vecchio codice su main in components/home, components/personal-projects e services/pouch-fan.ts.
+          Prototipo: sacchetto_integrato.html.
+    Nota: l'app cloudinary-uploader mostra ancora l'anteprima a bustina, quindi tornerebbe coerente.
+          Il campo colors.stitch (cuciture) arriva ancora dal backend. Aggiornare BACKEND_CONTRACT.md e CLAUDE.md.
+    DA DECIDERE: bustine per le collaborazioni in Home, per i progetti personali o entrambi?
+                 Sostituiscono le fasce colorate e i libri 3D, o si aggiungono?
+
+[ ] 3. Sezione collaborazioni in profilo: allineare quella di prima con nuovo design
+    Dove: src/app/components/profile. Prima: git show main:src/app/components/profile/profile.component.html (righe 60-84).
+    Prima era: card con titolo del CV, sottotitolo "Collaborazioni", elenco con stella, titolo e descrizione sotto,
+          miniatura a destra della voce al passaggio del mouse.
+    Nota: la chiave PROFILE_CV_TITLE è stata tolta da it.json e en.json: se serve, rimetterla in entrambi.
+
+[ ] 4. Smussare al 3% la punta delle card in galleria
+    Dove: .frame in src/app/components/gallery/gallery.component.css (e l'immagine dentro, con raggio più piccolo).
+    Attenzione: "border-radius: 3%" su card non quadrate dà angoli ovali; per averli tondi calcolare il 3% della larghezza.
+    DA DECIDERE: anche il foglio nel dettaglio? La card si trasforma in quel foglio, con angoli diversi si nota.
+
+[ ] 5. Cambiare font
+    Dove: link Google Fonts in src/index.html, --font-testo in src/styles.css (ora Ysabeau Infant). Aggiornare CLAUDE.md.
+    Nel vecchio sito: Barriecito (titoli), Fredoka, Quicksand (testo).
+    DA DECIDERE: quale font. Partire da 3 proposte con anteprima su Home e Galleria. Uno solo o titoli e testo diversi?
+
+[ ] 6. Togliere il cambio di colore passando sulle foto, lasciarlo solo nel dettaglio "Le tinte di quest'opera".
+       Di conseguenza scegliere colore di default per le sezioni
+    Da togliere: Home, leporello che tinge la pagina (heroWall e onFocused in home.component; il titolo sotto resta).
+                 Galleria, paint() al passaggio e [appDye]="row[0].wall" sulle righe durante lo scroll.
+                 Profilo, paint() sulle voci delle collaborazioni.
+    Colori fissi (GROUND in src/app/services/dye.service.ts, uguali a @theme in styles.css). Oggi:
+                 Collaborazioni pesca, "Ciao sono Isabella" petalo, Progetti personali glicine, Galleria salvia,
+                 Profilo burro / salvia / cielo / pesca, Contatti petalo. Manca: Home (parte alta).
+    DA DECIDERE: colore della parte alta della Home e conferma degli altri.
+                 Nel dettaglio la parete parte già tinta dall'opera, o neutra finché non si sceglie una goccia?
+                 Le fasce delle collaborazioni che cambiano colore al passaggio restano?
+                 I progetti personali tengono il colore di ogni progetto?
+
+[ ] 7. Img in contatti va abbassata di un po' di pixel e messa davanti la cartolina form
+    Dove: .caller in src/app/components/contacts/contacts.component.css (ora margin-bottom -9%, su telefono -26px).
+          Ora la cartolina copre l'immagine perché app-contacts-form viene dopo: serve z-index più alto su .caller.
+    Attenzione: pointer-events: none, o l'immagine blocca i campi; su telefono non deve coprire il francobollo.
+
+[x] 8. Riaggiungere il sistema di stickers
+    Niente da fare: funziona ancora (clic destro, app.component.ts). In Contatti è spento apposta,
+    per lasciare il menu del tasto destro e poter copiare i riferimenti: non riattivarlo lì.
+
+
+TROVATO DURANTE I CONTROLLI (non richiesto)
+[ ] Progetti personali da telefono: "Passa sopra un libro per sbirciare dentro" non ha senso senza mouse
+    (PERSONAL_PROJECTS_SUBTITLE in it.json e en.json). Dipende dal punto 2.
+
+
+VECCHIE VOCI
 aggiungere form,
 aggiungere info,
 aggiungere privacy policy view,
