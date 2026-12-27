@@ -1,12 +1,9 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject } from '@angular/core';
-import { Form, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Contact } from '../../services/models/models';
 import { EmailService } from '../../services/email.service';
-import { environment } from '../../environment/environment';
 import { noWhitespaceValidator } from '../../validators/noWitheSpace';
-import { SafeHtml } from '@angular/platform-browser';
-import { IconService } from '../../services/icon.service';
 import { Router } from '@angular/router';
 import { TranslatePipe } from '../../pipes/translate.pipe';
 
@@ -23,10 +20,8 @@ import { TranslatePipe } from '../../pipes/translate.pipe';
 export class ContactsFormComponent {
 
   emailService: EmailService = inject(EmailService);
-  iconService: IconService = inject(IconService);
   router: Router = inject(Router);
 
-  image: string = environment.icons.contactImg;
   isSending: boolean = false;
   formFeedback: string = '';
 
@@ -71,9 +66,5 @@ export class ContactsFormComponent {
 
   isRequiredValid(name: string): boolean | undefined{
     return !(this.userForm.get(name)?.invalid && this.userForm.get(name)?.touched);
-  }
-
-  getIcon(name: string): SafeHtml{
-    return this.iconService.getIcon(name);
   }
 }

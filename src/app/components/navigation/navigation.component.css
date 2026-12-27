@@ -1,0 +1,167 @@
+/* ── In alto: firma, Instagram, lingua (scorrono via con la pagina) ── */
+.top {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 30;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 22px var(--gutter) 0;
+  pointer-events: none;
+}
+
+.top > * {
+  pointer-events: auto;
+}
+
+.logo img {
+  width: clamp(84px, 9vw, 124px);
+  height: auto;
+  transition: transform 0.4s var(--ease-spring);
+}
+
+.logo:hover img {
+  transform: rotate(-3deg) scale(1.04);
+}
+
+.top-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.top-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  transition: background-color 0.25s ease;
+}
+
+.top-icon:hover {
+  background: rgb(255 255 255 / 0.55);
+}
+
+/* ── Linguette ── */
+.tabs {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  z-index: 50;
+  display: none;
+  align-items: flex-end;
+  transform: translateX(-50%);
+}
+
+.tab {
+  position: relative;
+  padding: 11px 26px 13px;
+  margin-inline: -4px;
+  /* prosegue sotto lo schermo: alzandosi non si stacca dal bordo */
+  margin-bottom: -18px;
+  border-bottom: 18px solid transparent;
+  border-radius: 16px 16px 0 0;
+  background: var(--c) border-box;
+  box-shadow: 0 -5px 16px -6px rgb(38 36 84 / 0.28);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  transition: transform 0.4s var(--ease-spring);
+}
+
+.tab:hover {
+  z-index: 2;
+  transform: translateY(-9px);
+}
+
+.tab.active {
+  z-index: 3;
+  transform: translateY(-13px);
+}
+
+.tab:focus-visible {
+  z-index: 4;
+  outline-offset: -5px;
+  border-radius: 16px 16px 0 0;
+}
+
+.menu-tab {
+  --c: #fff;
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  z-index: 61;
+  min-width: 132px;
+  min-height: 66px;
+  margin: 0 0 -18px;
+  translate: -50% 0;
+  text-align: center;
+  cursor: pointer;
+}
+
+@media (min-width: 1024px) {
+  .tabs {
+    display: flex;
+  }
+
+  .menu-tab,
+  .menu {
+    display: none;
+  }
+}
+
+/* ── Indice a tutto schermo ── */
+.over-menu {
+  position: fixed;
+  z-index: 62;
+}
+
+.over-menu .logo {
+  visibility: hidden;
+}
+
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 1024px) {
+  .menu {
+    display: none;
+  }
+}
+
+.band {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding-inline: var(--gutter);
+  background: var(--c);
+  font-size: clamp(2rem, 9.6vw, 4rem);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  animation: band-in 0.55s calc(var(--i) * 45ms) var(--ease-out) both;
+}
+
+.band:last-child {
+  padding-bottom: 48px;
+}
+
+.band.active {
+  font-weight: 600;
+}
+
+.band:focus-visible {
+  outline-offset: -8px;
+}
+
+@keyframes band-in {
+  from { transform: translateX(-102%); }
+}

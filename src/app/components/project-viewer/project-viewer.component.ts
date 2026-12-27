@@ -2,6 +2,7 @@ import {
   Component,
   computed,
   DestroyRef,
+  effect,
   ElementRef,
   HostListener,
   inject,
@@ -13,6 +14,7 @@ import {
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ContentService } from '../../services/content.service';
+import { DyeService } from '../../services/dye.service';
 import { Content } from '../../services/models/models';
 import { ZoomPanDirective } from '../../directives/zoom-pan.directive';
 import { TranslatePipe } from '../../pipes/translate.pipe';
@@ -42,6 +44,7 @@ export class ProjectViewerComponent implements OnInit {
   private router: Router = inject(Router);
   private contentService: ContentService = inject(ContentService);
   private destroyRef: DestroyRef = inject(DestroyRef);
+  private dye: DyeService = inject(DyeService);
 
   viewportRef = viewChild<ElementRef<HTMLDivElement>>('viewport');
   slideRefs = viewChildren<ElementRef<HTMLDivElement>>('slideItem');
@@ -148,6 +151,11 @@ export class ProjectViewerComponent implements OnInit {
     const img = event.target as HTMLImageElement;
     if (!img.naturalWidth || !img.naturalHeight) return;
     this.ratios.update(r => ({ ...r, [index]: img.naturalWidth / img.naturalHeight }));
+  }
+
+  constructor() {
+    // la pagina si tinge del colore del progetto
+    effect(() => this.dye.drop(this.apiProject()?.colors.back));
   }
 
   ngOnInit(): void {

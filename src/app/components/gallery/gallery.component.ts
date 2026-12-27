@@ -1,71 +1,107 @@
-import { Component, computed, inject, Signal, signal, HostListener } from '@angular/core';
+import { Component, computed, DestroyRef, effect, ElementRef, inject, Signal, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Router, RouterLink, Scroll } from '@angular/router';
 import { Content } from '../../services/models/models';
-import { ActivatedRoute, Router } from '@angular/router';
 import { ContentService } from '../../services/content.service';
-import { CommonModule } from '@angular/common';
-import { CardComponent } from '../card/card.component';
-import { Type } from '../../services/models/enums';
-import { TranslationService } from '../../services/translation.service';
+import { DyeService, GROUND } from '../../services/dye.service';
+import { cloudinaryResized, IMAGE_WIDTH } from '../../services/cloudinary-image';
+import { DyeDirective } from '../../directives/dye.directive';
 import { TranslatePipe } from '../../pipes/translate.pipe';
+import { StorageKey } from '../../services/models/enums';
 
+/** Opere per riga, a rotazione: l'alternanza di righe da 2 (grandi) e da 3 dà il ritmo della parete */
+const HANGING = { wide: [2, 3], medium: [2], phone: [1, 2] };
+
+interface HungWork extends Content {
+  src: string;
+  ratio: number;
+  wall: string;
+}
+
+/**
+ * Parete della galleria. Ogni riga occupa tutta la larghezza e le sue opere hanno la stessa altezza:
+ * la larghezza di ognuna è proporzionale alle sue proporzioni (flex-grow = ratio), quindi nessuna
+ * viene tagliata e l'ordine scelto dall'app si legge da sinistra a destra.
+ * Le proporzioni arrivano da DyeService prima delle immagini: la pagina non si muove mentre carica.
+ */
 @Component({
   selector: 'app-gallery',
   standalone: true,
-  imports: [
-    CommonModule,
-    CardComponent,
-    TranslatePipe
-  ],
+  imports: [RouterLink, DyeDirective, TranslatePipe],
   templateUrl: './gallery.component.html',
   styleUrl: './gallery.component.css'
 })
 export class GalleryComponent {
 
-  router: Router = inject(Router);
-  route: ActivatedRoute = inject(ActivatedRoute);
-  contentService: ContentService = inject(ContentService);
-  translateService: TranslationService = inject(TranslationService);
+  private router: Router = inject(Router);
+  private host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  private contentService: ContentService = inject(ContentService);
+  private dye: DyeService = inject(DyeService);
 
-  contents: Signal<Content[]> = computed(() => this.contentService.filteredContent());
+  private hanging: Signal<number[]> = this.watchHanging();
 
-  windowWidth = signal(typeof window !== 'undefined' ? window.innerWidth : 1200);
+  /** Opera cliccata: è quella che si trasforma nel dettaglio (view transition) */
+  leaving = signal<number | null>(null);
 
-  @HostListener('window:resize', [])
-  onResize() {
-    if (typeof window !== 'undefined') {
-      this.windowWidth.set(window.innerWidth);
+  works: Signal<HungWork[]> = computed(() => {
+    const dyes = this.dye.dyes();
+    const list = this.contentService.filteredContent().filter(c => c.imageUrl);
+    if (list.some(c => !dyes[c.imageUrl!])) return [];
+    return list.map(c => ({
+      ...c,
+      src: cloudinaryResized(c.imageUrl!, IMAGE_WIDTH.card),
+      ratio: dyes[c.imageUrl!].ratio,
+      wall: dyes[c.imageUrl!].wall,
+    }));
+  });
+
+  rows: Signal<HungWork[][]> = computed(() => {
+    const pattern = this.hanging();
+    const list = [...this.works()];
+    const rows: HungWork[][] = [];
+    while (list.length) rows.push(list.splice(0, pattern[rows.length % pattern.length]));
+    // un'opera sola in fondo sarebbe enorme: sale nella riga prima
+    if (pattern[0] > 1 && rows.length > 1 && rows[rows.length - 1].length === 1) {
+      rows[rows.length - 2].push(...rows.pop()!);
     }
-  }
-
-  columnsCount: Signal<number> = computed(() => {
-    const width = this.windowWidth();
-    if (width >= 768) return 3;
-    return 1;
+    return rows;
   });
 
-  columns: Signal<Content[][]> = computed(() => {
-    const count = this.columnsCount();
-    const list = this.contents();
-    const result: Content[][] = Array.from({ length: count }, () => []);
-    list.forEach((item, index) => {
-      result[index % count].push(item);
-    });
-    return result;
-  });
+  /** Tornando da un'opera la parete riparte da lì e non dall'inizio */
+  private returningTo: string | null =
+    this.router.getCurrentNavigation()?.previousNavigation?.finalUrl?.toString().startsWith('/detail/')
+      ? localStorage.getItem(StorageKey.DETAIL_ID) : null;
 
   constructor() {
     this.contentService.setFilter('all');
+    this.dye.drop(GROUND.salvia);
+
+    effect(() => {
+      this.dye.request(this.contentService.filteredContent().map(c => c.imageUrl));
+    });
+
+    // al fotogramma dopo il router, che a ogni pagina riporta lo scroll in cima
+    this.router.events.pipe(takeUntilDestroyed()).subscribe(e => {
+      if (!(e instanceof Scroll) || this.returningTo === null) return;
+      const selector = `[data-work="${this.returningTo}"]`;
+      this.returningTo = null;
+      requestAnimationFrame(() => this.host.querySelector(selector)?.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    });
   }
 
-  isCharacterItem(c: Content): boolean {
-    return c.type === Type.CHARACTER;
+  paint(event: MouseEvent, work: HungWork): void {
+    if (!matchMedia('(hover: hover)').matches) return;
+    this.dye.drop(work.wall, { x: event.clientX, y: event.clientY });
   }
 
-  openImageViewer(content: Content) {
-    this.router.navigate([`detail/${content.id}`]);
-  }
-
-  trackById(_index: number, item: any) {
-    return item.id;
+  private watchHanging(): Signal<number[]> {
+    const wide = matchMedia('(min-width: 1000px)');
+    const medium = matchMedia('(min-width: 620px)');
+    const pick = () => wide.matches ? HANGING.wide : medium.matches ? HANGING.medium : HANGING.phone;
+    const current = signal(pick());
+    const abort = new AbortController();
+    [wide, medium].forEach(q => q.addEventListener('change', () => current.set(pick()), { signal: abort.signal }));
+    inject(DestroyRef).onDestroy(() => abort.abort());
+    return current;
   }
 }

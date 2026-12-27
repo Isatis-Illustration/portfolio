@@ -2,7 +2,7 @@
 
 Questo documento definisce il contratto dati JSON che il **Backend** (alimentato da un'**App Mobile** o CMS gestionale) deve inviare al Frontend Angular del portfolio.
 
-> **Stato attuale:** contratto implementato nel backend (`cloudinary-backend`). Le interfacce TypeScript corrispondenti sono in `src/app/services/models/project.models.ts`. Il Frontend usa un solo endpoint aggregato, `GET /api/portfolio` (vedi §7), che restituisce in una chiamata gli stessi payload degli endpoint dedicati. Il Frontend non ha contenuti di riserva: Home e Progetti Personali mostrano un loader finché `/api/portfolio` non risponde, e la route `#/project/:id` si apre solo se il progetto esiste e ha almeno una slide (altrimenti si torna alla pagina delle bustine).
+> **Stato attuale:** contratto implementato nel backend (`cloudinary-backend`). Le interfacce TypeScript corrispondenti sono in `src/app/services/models/project.models.ts`. Il Frontend usa un solo endpoint aggregato, `GET /api/portfolio` (vedi §7), che restituisce in una chiamata gli stessi payload degli endpoint dedicati. Il Frontend non ha contenuti di riserva: Home e Progetti Personali mostrano un loader finché `/api/portfolio` non risponde, e la route `#/project/:id` si apre solo se il progetto esiste e ha almeno una slide (altrimenti si torna a Progetti Personali o alla Home).
 
 ---
 
@@ -39,7 +39,7 @@ type LocalizedText = {
 ## 3. Progetti Collaborazione (Home)
 
 **Endpoint consigliato:** `GET /api/projects/collaborations`  
-Rappresenta le bustine di feltro animate nella Home, con foto a ventaglio che sbucano dall'interno e lettore a tutta pagina dedicato.
+Rappresenta le collaborazioni in Home: una fascia a tutta altezza per progetto, nei suoi colori, con un collage delle foto, e il lettore a tutta pagina dedicato.
 
 ### Schema JSON Collaborazione
 ```json
@@ -120,17 +120,17 @@ Rappresenta le bustine di feltro animate nella Home, con foto a ventaglio che sb
 | :--- | :--- | :--- | :--- |
 | `id` | `string` | Sì | Slug univoco usato nella URL di routing (`#/project/slap-it`). Caratteri minuscoli e trattini. |
 | `type` | `"collaboration"` | Sì | Discriminatore tipologia progetto. |
-| `title` | `LocalizedText` | Sì | Titolo stampato sul fronte della bustina. |
-| `shortText` | `LocalizedText` | Sì | Sottotitolo breve stampato sotto il titolo del sacchetto. |
-| `colors.back` | `string` (HEX) | Sì | Colore del feltro posteriore (es. `#b7c8da`). |
-| `colors.front` | `string` (HEX) | Sì | Colore del feltro frontale con apertura (es. `#f2c7d0`). |
-| `colors.stitch`| `string` (HEX) | Sì | Colore del filo delle cuciture tratteggiate (es. `#fff9f4`). |
-| `previewImages`| `Array` | Sì | Immagini che sbucano a ventaglio dalla tasca (da 1 a **massimo 6**, eventuali immagini oltre la sesta vengono ignorate). Il ventaglio si centra sul numero di foto: ogni foto in più si aggiunge a destra e il gruppo si ricentra; più sono, più si stringono. |
+| `title` | `LocalizedText` | Sì | Titolo in cima alla fascia. |
+| `shortText` | `LocalizedText` | Sì | Sottotitolo breve sotto il titolo. |
+| `colors.back` | `string` (HEX) | Sì | Sfondo della fascia e del viewer del progetto (es. `#b7c8da`). Il testo sopra è indaco scuro: serve un colore chiaro. |
+| `colors.front` | `string` (HEX) | Sì | Secondo colore: riempie la fascia al passaggio del mouse (es. `#f2c7d0`). |
+| `colors.stitch`| `string` (HEX) | Sì | Non usato dal sito (era il filo delle cuciture della bustina). |
+| `previewImages`| `Array` | Sì | Foto del collage (da 1 a **massimo 6**, eventuali immagini oltre la sesta vengono ignorate). La disposizione dipende da quante sono (`services/collage.ts`): più sono, più si rimpiccioliscono. |
 | `previewImages[].id` | `number` o `string` | No | Identificativo dell'immagine (usato per il tracking del rendering). |
 | `previewImages[].url` | `string` (URL) | Sì | URL diretta dell'immagine (Cloudinary o CDN). |
-| `previewImages[].caption` | `LocalizedText` | No | Testo scritto sotto la foto stile polaroid (se `hasBg: true`). |
-| `previewImages[].hasBg` | `boolean` | Sì | `true` = cornice polaroid bianca; `false` = immagine sagomata/raw senza cornice. |
-| `previewImages[].order` | `number` | Sì | Posizione nel ventaglio da sinistra a destra (1, 2, 3...). |
+| `previewImages[].caption` | `LocalizedText` | No | Testo alternativo (`alt`) della foto: non viene mostrato a schermo. |
+| `previewImages[].hasBg` | `boolean` | Sì | `true` = foto con bordo bianco; `false` = immagine sagomata senza bordo. |
+| `previewImages[].order` | `number` | Sì | Posizione nel collage, da sinistra a destra e dall'alto in basso (1, 2, 3...). |
 | `viewer.header.title` | `LocalizedText` | Sì | Titolo testuale nel viewer (usato come fallback o attributo alt). |
 | `viewer.header.headerImageUrl` | `string` (URL) o `null` | No | Se fornito, **sostituisce** il titolo testuale mostrando il logo/foto nell'header. |
 | `viewer.slides` | `Array` | Sì | Sequenza delle tavole a tutta pagina da sfogliare verticalmente. |
@@ -139,15 +139,15 @@ Rappresenta le bustine di feltro animate nella Home, con foto a ventaglio che sb
 | `viewer.slides[].hasBg` | `boolean` | No | `true` (default) = tavola su foglio bianco con ombra; `false` = immagine libera senza foglio (es. PNG trasparente). Dal context `bg` della tavola. |
 | `viewer.slides[].title` | `LocalizedText` | No | Titolo della tavola, usato solo come testo alternativo (`alt`) dell'immagine: non viene mostrato a schermo. Il footer della tavola mostra solo "Tavola N". |
 | `viewer.slides[].order` | `number` | Sì | Ordine di scorrimento verticale (1, 2, 3...). |
-| `order` | `number` | Sì | Posizione nella griglia della Home (1 per primo sacchetto, 2 per secondo...). |
-| `visible` | `boolean` | Sì | Se `false`, la bustina non viene mostrata sul sito. |
+| `order` | `number` | Sì | Posizione tra le fasce della Home (1 per la prima, 2 per la seconda...). |
+| `visible` | `boolean` | Sì | Se `false`, il progetto non viene mostrato sul sito. |
 
 ---
 
 ## 4. Progetti Personali
 
 **Endpoint consigliato:** `GET /api/projects/personal`  
-Rappresenta le bustine di feltro nella pagina `/personal-projects`, con cartolina di copertina centrale, card estetiche interne a comparsa morbida e lettore a tutta pagina.
+Rappresenta i progetti della pagina `/personal-projects`: ognuno è un libro illustrato che si apre sulla prima tavola, con il lettore a tutta pagina.
 
 ### Schema JSON Progetto Personale
 ```json
@@ -214,17 +214,17 @@ Rappresenta le bustine di feltro nella pagina `/personal-projects`, con cartolin
 | :--- | :--- | :--- | :--- |
 | `id` | `string` | Sì | Slug univoco per routing URL (`#/project/piccolo-bosco`). |
 | `type` | `"personal"` | Sì | Discriminatore tipologia progetto. |
-| `title` | `LocalizedText` | Sì | Titolo principale della bustina. |
-| `shortText` | `LocalizedText` | Sì | Descrizione testuale mostrata sotto la bustina. |
+| `title` | `LocalizedText` | Sì | Titolo accanto al libro. |
+| `shortText` | `LocalizedText` | Sì | Descrizione sotto il titolo. |
 | `badge` | `LocalizedText` | Sì | Etichetta pill (es. "Serie Illustrata", "Albo Illustrato", "Character Design"). |
-| `coverUrl` | `string` (URL) | Sì | Immagine centrale tipo cartolina di presentazione della bustina. |
-| `coverHasBg` | `boolean` | No | `true` (default) = cartolina con cartoncino bianco; `false` = immagine libera (es. PNG trasparente). Dal context `bg` della copertina. |
-| `colors.back` | `string` (HEX) | Sì | Colore feltro posteriore. |
-| `colors.front` | `string` (HEX) | Sì | Colore feltro frontale. |
-| `colors.stitch`| `string` (HEX) | Sì | Colore cuciture tratteggiate. |
-| `colors.c1` | `string` (HEX) | Sì | Colore card estetica interna sinistra (sbuca leggermente in hover). |
-| `colors.c2` | `string` (HEX) | Sì | Colore card estetica interna centrale. |
-| `colors.c3` | `string` (HEX) | Sì | Colore card estetica interna destra. |
+| `coverUrl` | `string` (URL) | Sì | Immagine sulla copertina del libro, che ne prende le proporzioni (tra 0,74 e 1,3). |
+| `coverHasBg` | `boolean` | No | `true` (default) = immagine con bordo bianco; `false` = immagine libera (es. PNG trasparente). Dal context `bg` della copertina. |
+| `colors.back` | `string` (HEX) | Sì | Sfondo della pagina quando il progetto è al centro, e del viewer. |
+| `colors.front` | `string` (HEX) | Sì | Copertina del libro: deve staccare da `back`. |
+| `colors.stitch`| `string` (HEX) | Sì | Non usato dal sito (era il filo delle cuciture della bustina). |
+| `colors.c1` | `string` (HEX) | Sì | Interno della copertina: primo colore dei pois. |
+| `colors.c2` | `string` (HEX) | Sì | Interno della copertina: colore di fondo. |
+| `colors.c3` | `string` (HEX) | Sì | Interno della copertina: secondo colore dei pois. |
 | `viewer` | `Object` | Sì | Configurazione identica al Project Viewer delle Collaborazioni (header con solo titolo/logo, slides). |
 | `order` | `number` | Sì | Ordinamento nella griglia dei Progetti Personali. |
 | `visible` | `boolean` | Sì | Flag visibilità attivabile dall'app mobile. |
@@ -292,16 +292,16 @@ La galleria espone in un unico flusso visivo tutte le illustrazioni e i characte
 
 Per aiutare lo sviluppo dell'App Mobile o del Backend, ecco come il Frontend reagisce al numero di elementi inviati:
 
-1. **Home e Progetti Personali (Centratura Dinamica)**:
-   - **1 elemento restituito**: La colonna è centrata al centro esatto dello schermo.
-   - **2 elementi restituiti**: Entrambi gli elementi sono centrati affiancati (senza spazi vuoti asimmetrici).
-   - **3 o più elementi**: Si attiva la griglia standard a 3 colonne su desktop, che si riempie partendo da sinistra.
+1. **Home e Progetti Personali**:
+   - **Collaborazioni (Home)**: fasce affiancate a tutta larghezza, fino a 3 per riga (4 diventano 2+2); una sopra l'altra sotto i 900px. Senza collaborazioni la sezione sparisce.
+   - **Progetti Personali**: un libro per riga, alternando il lato del testo.
+   - **Leporello (Home)**: usa le prime illustrazioni della Galleria con proporzioni vicine a 4:5, per non tagliarle; da 7 a 13 secondo lo schermo.
 2. **Galleria**:
-   - Layout masonry: **1 colonna** sotto i 768px, **3 colonne** da 768px in su (`grid-cols-1 md:grid-cols-3`).
-   - Gli elementi (ordinati per `order` crescente) vengono distribuiti per riga: 1° nella colonna sinistra, 2° in quella centrale, 3° a destra, 4° di nuovo a sinistra, ecc.
+   - Righe a tutta larghezza con opere della stessa altezza, mai tagliate: 2 e 3 per riga alternate da 1000px, 2 da 620px, 1 e 2 alternate su telefono.
+   - L'ordine (`order` crescente) si legge da sinistra a destra, riga per riga.
 3. **Project Viewer**:
    - Lo scorrimento verticale snap rileva automaticamente il numero di `slides` inviate.
-   - La scrollbar personalizzata con l'indicatore a goccia verde ricalcola proporzioni, altezza e tappe in tempo reale.
+   - La scrollbar personalizzata con l'indicatore a goccia ricalcola proporzioni, altezza e tappe in tempo reale.
 
 ---
 
@@ -323,8 +323,8 @@ Per aiutare lo sviluppo dell'App Mobile o del Backend, ecco come il Frontend rea
   - titolo in italiano **e** in inglese;
   - almeno una tavola (`viewer.slides`);
   - progetti personali: l'immagine di copertina (`role=cover`; non c'è più il ripiego sulla prima tavola);
-  - collaborazioni: almeno una foto nella bustina (`previewImages`);
-  - la traduzione di ogni testo compilato: `shortText`, `badge`, titolo dell'header del viewer, didascalie delle foto della bustina e titoli delle tavole. Un testo scritto in una sola lingua blocca la pubblicazione.
+  - collaborazioni: almeno una foto nel collage (`previewImages`);
+  - la traduzione di ogni testo compilato: `shortText`, `badge`, titolo dell'header del viewer, didascalie delle foto del collage e titoli delle tavole. Un testo scritto in una sola lingua blocca la pubblicazione.
 
   La regola è `projectIssues()` in `cloudinary-backend/lib/projects.js` (copia nell'uploader in `services/project-issues.ts`, che mostra cosa manca). Il Frontend ripete un controllo strutturale (`ContentService.isPublishable`: titolo, tavole, copertina/foto della bustina) e non apre il viewer per progetti non mostrabili.
 - `profile` è l'immagine Cloudinary con `caption = "user"` (stesso formato di prima), oppure `null`.

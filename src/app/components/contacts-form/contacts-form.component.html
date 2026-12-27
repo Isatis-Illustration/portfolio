@@ -1,57 +1,52 @@
-<form [formGroup]="userForm" (ngSubmit)="onSubmit()"
-      class="form-card flex flex-col gap-5 p-6 sm:p-8 rounded-3xl bg-white border-2 border-crema-scuro
-             shadow-[0_10px_30px_rgba(0,0,0,0.05)]">
+<!-- Cartolina: a sinistra il messaggio, a destra francobollo e indirizzo -->
+<form [formGroup]="userForm" (ngSubmit)="onSubmit()" class="postcard sheet" [class.sent]="formFeedback === 'FORM_SUCCESS'">
 
-  <div>
-    <h2 class="font-fredoka text-2xl font-semibold text-title">{{ 'FORM_TITLE' | translate }}</h2>
-    <p class="font-quicksand text-sm text-title/60 mt-1">{{ 'FORM_REQUIRED_NOTE' | translate }}</p>
-  </div>
-
-  <!-- Nome + Email affiancati da tablet in su -->
-  <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-    <label class="field">
-      <span class="field-label">{{ 'FORM_NAME' | translate }}</span>
-      <input formControlName="name" autocomplete="name" class="field-input" />
-    </label>
-
-    <label class="field">
-      <span class="field-label">{{ 'FORM_EMAIL' | translate }}</span>
-      <input formControlName="email" type="email" autocomplete="email" class="field-input"
-             [class.is-invalid]="!isRequiredValid('email')" />
-      <span *ngIf="!isRequiredValid('email')" class="field-error">{{ 'FORM_EMAIL_ERROR' | translate }}</span>
+  <div class="message">
+    <label class="field grow">
+      <span>{{ 'FORM_MESSAGE' | translate }}</span>
+      <textarea formControlName="message" rows="8" class="ruled" [class.is-invalid]="!isRequiredValid('message')"></textarea>
+      <em *ngIf="!isRequiredValid('message')">{{ 'FORM_MESSAGE_ERROR' | translate }}</em>
     </label>
   </div>
 
-  <label class="field">
-    <span class="field-label">{{ 'FORM_SUBJECT' | translate }}</span>
-    <input formControlName="subject" class="field-input" />
-  </label>
+  <div class="address">
+    <div class="post" aria-hidden="true">
+      <p class="to">{{ 'POSTCARD_TO' | translate }}<br /><b>Isabella Laurenzi</b><br />Isatis Illustration</p>
+      <div class="stamp"><img src="assets/stickers/sticker_flower.png" alt="" /></div>
+      <!-- Il timbro cade quando il messaggio è partito -->
+      <svg class="postmark" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="3">
+        <circle cx="60" cy="60" r="54" /><circle cx="60" cy="60" r="36" />
+        <path d="M44 61l11 11 22-25" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </div>
 
-  <label class="field">
-    <span class="field-label">{{ 'FORM_MESSAGE' | translate }}</span>
-    <textarea formControlName="message" rows="6" class="field-input resize-none"
-              [class.is-invalid]="!isRequiredValid('message')"></textarea>
-    <span *ngIf="!isRequiredValid('message')" class="field-error">{{ 'FORM_MESSAGE_ERROR' | translate }}</span>
-  </label>
+    <label class="field">
+      <span>{{ 'FORM_NAME' | translate }}</span>
+      <input formControlName="name" autocomplete="name" />
+    </label>
 
-  <!-- Esito invio -->
-  <p *ngIf="formFeedback" class="feedback" [class.is-error]="formFeedback === 'FORM_ERROR'" role="status">
-    {{ formFeedback | translate }}
-  </p>
+    <label class="field">
+      <span>{{ 'FORM_EMAIL' | translate }}</span>
+      <input formControlName="email" type="email" autocomplete="email" [class.is-invalid]="!isRequiredValid('email')" />
+      <em *ngIf="!isRequiredValid('email')">{{ 'FORM_EMAIL_ERROR' | translate }}</em>
+    </label>
 
-  <button type="submit" [disabled]="isButtonDisabled()"
-    class="w-full py-3.5 rounded-full bg-verde-scuro text-white font-fredoka font-medium text-lg
-           shadow-[0_6px_20px_rgba(129,199,132,0.35)]
-           hover:-translate-y-0.5 hover:shadow-[0_10px_26px_rgba(129,199,132,0.45)]
-           active:scale-[0.98] transition-all duration-300 cursor-pointer
-           disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:hover:shadow-none">
-    {{ getSendText() | translate }}
-  </button>
+    <label class="field">
+      <span>{{ 'FORM_SUBJECT' | translate }}</span>
+      <input formControlName="subject" />
+    </label>
 
-  <p class="font-quicksand text-xs text-title/60 text-center leading-relaxed">
+    <div class="send">
+      <button type="submit" class="btn" [disabled]="isButtonDisabled()">{{ getSendText() | translate }}</button>
+      <p *ngIf="formFeedback; else required" class="feedback" [class.is-error]="formFeedback === 'FORM_ERROR'" role="status">
+        {{ formFeedback | translate }}
+      </p>
+      <ng-template #required><p class="hint">{{ 'FORM_REQUIRED_NOTE' | translate }}</p></ng-template>
+    </div>
+  </div>
+
+  <p class="privacy">
     {{ 'FORM_PRIVACY_NOTE' | translate }}
-    <button type="button" (click)="goToPolicy()" class="underline hover:text-verde-scuro cursor-pointer">
-      {{ 'FORM_PRIVACY_LINK' | translate }}
-    </button>.
+    <button type="button" (click)="goToPolicy()">{{ 'FORM_PRIVACY_LINK' | translate }}</button>.
   </p>
 </form>

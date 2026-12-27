@@ -1,358 +1,212 @@
 @import "tailwindcss";
 
 /* ═══════════════════════════════════════════
-   THEME — Palette, Font, Spacing, Shadows
+   TEMA
+   Inchiostro indaco (il guado, Isatis tinctoria) su pastelli tutti alla stessa luce.
+   Lo sfondo vero e proprio lo decide DyeService: gli stessi valori sono in GROUND (dye.service.ts).
    ═══════════════════════════════════════════ */
 @theme {
-  /* Palette */
-  --color-crema: #FFF8E1;
-  --color-crema-scuro: #FFECB3;
-  --color-verde-pastello: #C8E6C9;
-  --color-verde-scuro: #81C784;
-  --color-arancione: #F2B0A3;
-  --color-giallo: #FFD54F;
-  --color-logo: #CCD7F3;
-  --color-marrone: #362B2B;
+  --color-inchiostro: #262454;
+  --color-inchiostro-soft: #4b4977;
+  --color-carta: #ffffff;
+  --color-fiore: oklch(0.87 0.155 95);
 
-  /* Vecchi alias per compatibilità temporanea */
-  --color-primary: #81C784;
-  --color-secondary: #FFF8E1;
-  --color-info: #362B2B;
-  --color-border: #FFECB3;
-  --color-bg-image: #ffffff;
-  --color-title: #362B2B;
-  --color-navbar-menu: #81C784;
-  --color-navbar-bor: #C8E6C9;
+  --color-petalo: oklch(0.89 0.058 5);
+  --color-pesca: oklch(0.905 0.062 58);
+  --color-burro: oklch(0.94 0.075 98);
+  --color-salvia: oklch(0.9 0.05 152);
+  --color-cielo: oklch(0.9 0.04 236);
+  --color-glicine: oklch(0.875 0.055 298);
 
-  /* Font families */
-  --font-barriecito: 'Barriecito', cursive, system-ui;
-  --font-fredoka: 'Fredoka', sans-serif;
-  --font-quicksand: 'Quicksand', sans-serif;
+  /* Versioni un tono sotto, per ciò che sta sopra lo sfondo (linguette, menu) */
+  --color-petalo-2: oklch(0.83 0.09 5);
+  --color-pesca-2: oklch(0.85 0.092 58);
+  --color-burro-2: oklch(0.9 0.115 96);
+  --color-salvia-2: oklch(0.85 0.07 150);
+  --color-cielo-2: oklch(0.835 0.065 238);
+  --color-glicine-2: oklch(0.81 0.085 298);
 
-  /* Border radius */
-  --radius-card: 16px;
-  --radius-button: 9999px;
-
-  /* Shadows */
-  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.06);
-  --shadow-card-hover: 0 8px 32px rgba(242, 176, 163, 0.3);
-  --shadow-glow: 0 0 30px rgba(242, 176, 163, 0.4);
+  /* Ysabeau è "Isabella" in francese antico; Infant è il taglio per i libri per bambini */
+  --font-testo: 'Ysabeau Infant', 'Gill Sans', 'Trebuchet MS', sans-serif;
 }
 
+:root {
+  --gutter: clamp(18px, 4.4vw, 72px);
+  /* Spazio occupato in basso dalle linguette */
+  --tabs: 56px;
+  --shadow-sheet: 0 1px 2px rgb(38 36 84 / 0.12), 0 18px 40px -14px rgb(38 36 84 / 0.38);
+  --ease-out: cubic-bezier(0.2, 0.75, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.5, 0.64, 1);
+}
 
-/* ═══════════════════════════════════════════
-   BASE STYLES
-   ═══════════════════════════════════════════ */
-html,
-body {
-  background-color: var(--color-crema);
+html {
   height: 100%;
+  background-color: var(--color-cielo);
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-inchiostro) transparent;
 }
 
 body {
-  font-family: var(--font-quicksand);
-  font-weight: 400;
-  color: var(--color-title);
-}
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: var(--font-barriecito);
+  min-height: 100%;
+  font-family: var(--font-testo);
+  font-size: 1.1875rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--color-inchiostro);
+  overflow-x: clip;
 }
 
 ::selection {
-  background-color: var(--color-giallo);
-  color: var(--color-marrone);
+  background-color: var(--color-inchiostro);
+  color: var(--color-burro);
 }
 
-
-/* ═══════════════════════════════════════════
-   UTILITY CLASSES
-   ═══════════════════════════════════════════ */
-@layer utilities {
-  .font-barriecito {
-    font-family: var(--font-barriecito);
-  }
-
-  .font-fredoka {
-    font-family: var(--font-fredoka);
-  }
-
-  .font-quicksand {
-    font-family: var(--font-quicksand);
-  }
-
-  /* Dropdown animation */
-  @keyframes dropdown {
-    0% {
-      transform: scaleY(0);
-      opacity: 0;
-    }
-
-    100% {
-      transform: scaleY(1);
-      opacity: 1;
-    }
-  }
-
-  .animate-dropdown {
-    animation: dropdown 0.3s ease-out forwards;
-  }
-
-  /* Fade in up — scroll reveal */
-  @keyframes fadeInUp {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  .animate-fade-in-up {
-    animation: fadeInUp 0.5s ease-out forwards;
-  }
-
-  /* Hero stagger */
-  @keyframes heroEntrance {
-    from {
-      opacity: 0;
-      transform: translateY(30px);
-    }
-
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  .animate-hero-entrance {
-    animation: heroEntrance 0.6s ease-out forwards;
-  }
-
-  /* Scrollbar hide/show */
-  .scrollbar-hide {
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-  }
-
-  .scrollbar-hide::-webkit-scrollbar {
-    display: none;
-  }
-
-  .scrollbar-show {
-    scrollbar-width: auto;
-    -ms-overflow-style: auto;
-  }
-
-  .scrollbar-show::-webkit-scrollbar {
-    display: block;
-  }
-
-  /* 3D transforms */
-  .perspective {
-    perspective: 1000px;
-  }
-
-  .preserve-3d {
-    transform-style: preserve-3d;
-  }
-
-  .backface-hidden {
-    backface-visibility: hidden;
-  }
-
-  .rotate-y-180 {
-    transform: rotateY(180deg);
-  }
-}
-
-
-/* ═══════════════════════════════════════════
-   SCROLLBAR — Globale su tutto il sito
-   ═══════════════════════════════════════════ */
-html::-webkit-scrollbar,
-*::-webkit-scrollbar {
-  width: 6px;
-}
-
-html::-webkit-scrollbar-track,
-*::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-html::-webkit-scrollbar-thumb,
-*::-webkit-scrollbar-thumb {
-  background: var(--color-verde-scuro);
-  border-radius: 3px;
-}
-
-html::-webkit-scrollbar-thumb:hover,
-*::-webkit-scrollbar-thumb:hover {
-  background: var(--color-verde-pastello);
-}
-
-html,
-* {
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-verde-scuro) transparent;
-}
-
-
-/* ═══════════════════════════════════════════
-   VIEWER (medium-zoom override)
-   ═══════════════════════════════════════════ */
-html body .medium-zoom-overlay {
-  position: fixed !important;
-  top: 0 !important;
-  left: 0 !important;
-  width: 100vw !important;
-  height: 100vh !important;
-  background-color: var(--color-crema) !important;
-  z-index: 99999 !important;
-}
-
-html body .medium-zoom-image--opened {
-  z-index: 100000 !important;
-}
-
-
-/* ═══════════════════════════════════════════
-   REDUCED MOTION — Accessibilità
-   ═══════════════════════════════════════════ */
-@media (prefers-reduced-motion: reduce) {
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-
-/* ═══════════════════════════════════════════
-   BACKGROUND PATTERN — main content area
-   ═══════════════════════════════════════════ */
-.main-content {
-  position: relative;
-}
-
-.main-content::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-color: var(--color-giallo);
-  /* ← colore del pattern */
-  -webkit-mask-image: url('assets/background/pattern.svg');
-  mask-image: url('assets/background/pattern.svg');
-  -webkit-mask-repeat: repeat;
-  mask-repeat: repeat;
-  -webkit-mask-size: 320px 320px;
-  mask-size: 320px 320px;
-  opacity: 0.25;
+:focus-visible {
+  outline: 3px solid var(--color-inchiostro);
+  outline-offset: 4px;
+  border-radius: 6px;
 }
 
 /* ═══════════════════════════════════════════
-   MASONRY GRID
+   TIPOGRAFIA
    ═══════════════════════════════════════════ */
-.gallery-masonry {
-  columns: 1;
-  column-gap: 1.5rem;
+.display {
+  font-size: clamp(3.4rem, 11.5vw, 11rem);
+  font-weight: 300;
+  line-height: 0.88;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
 }
 
-@media (min-width: 768px) {
-  .gallery-masonry {
-    columns: 2;
-  }
+.title {
+  font-size: clamp(2.4rem, 5.6vw, 5.2rem);
+  font-weight: 300;
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
 }
 
-@media (min-width: 1280px) {
-  .gallery-masonry {
-    columns: 3;
-  }
+.lead {
+  font-size: clamp(1.3rem, 1.9vw, 1.75rem);
+  font-weight: 400;
+  line-height: 1.36;
+  text-wrap: pretty;
 }
 
-/* Loader a petali (card della galleria, bustine Home e Progetti Personali) */
-.loader {
-  width: 40px;
-  aspect-ratio: 1;
-  display: grid;
-  -webkit-mask: conic-gradient(from 15deg, #0000, #000);
-  animation: l26 1s infinite steps(12);
-}
-.loader,
-.loader:before,
-.loader:after {
-  background:
-    radial-gradient(closest-side at 50% 12.5%, var(--color-verde-scuro) 96%, #0000) 50% 0/20% 80% repeat-y,
-    radial-gradient(closest-side at 12.5% 50%, var(--color-verde-scuro) 96%, #0000) 0 50%/80% 20% repeat-x;
-}
-.loader:before,
-.loader:after {
-  content: "";
-  grid-area: 1/1;
-  transform: rotate(30deg);
-}
-.loader:after {
-  transform: rotate(60deg);
-}
-@keyframes l26 {
-  100% { transform: rotate(1turn); }
-}
-
-/* Chip contatti/social nella palette del sito (Profilo, Contatti) */
-.soft-chip {
+/* ═══════════════════════════════════════════
+   PEZZI COMUNI
+   ═══════════════════════════════════════════ */
+.btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.6rem 1.1rem;
-  border-radius: 9999px;
+  gap: 0.6em;
+  min-height: 52px;
+  padding: 0.55em 1.5em 0.62em;
+  border-radius: 999px;
+  background: var(--color-inchiostro);
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.35s var(--ease-spring), background-color 0.25s ease, color 0.25s ease;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-light {
+  background: rgb(255 255 255 / 0.65);
+  color: var(--color-inchiostro);
+}
+
+.btn-light:hover {
   background: #fff;
-  border: 2px solid var(--color-crema-scuro);
-  font-family: var(--font-fredoka);
-  font-weight: 500;
-  color: var(--color-title);
-  transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
-.soft-chip:hover {
-  border-color: var(--color-arancione);
-  transform: translateY(-2px);
+/* Link con la sottolineatura che si ritira e torna */
+.link {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1.5px no-repeat;
+  padding-bottom: 2px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-size 0.35s var(--ease-out);
 }
 
-.chip-icon {
+.link:hover {
+  background-size: 0 1.5px;
+  background-position: 100% 100%;
+}
+
+/* Foglio bianco attorno a un'opera: la stacca dallo sfondo tinto */
+.sheet {
+  background: var(--color-carta);
+  box-shadow: var(--shadow-sheet);
+}
+
+.icon {
   display: inline-flex;
-  width: 1.1rem;
-  height: 1.1rem;
-  color: var(--color-verde-scuro);
+  width: 1.35rem;
+  height: 1.35rem;
+  flex-shrink: 0;
 }
 
-.chip-icon svg,
-.contact-icon svg {
+.icon svg {
   width: 100%;
   height: 100%;
 }
 
-/* Cerchio con icona (email in Contatti) */
-.contact-icon {
-  display: inline-flex;
-  flex-shrink: 0;
-  width: 2.5rem;
-  height: 2.5rem;
-  padding: 0.6rem;
-  border-radius: 9999px;
-  color: var(--color-title);
+/* Goccia che si allarga mentre arrivano i dati */
+.loader {
+  width: 64px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--color-inchiostro) 55%, transparent 96%);
+  animation: drip 1.5s var(--ease-out) infinite;
 }
 
+@keyframes drip {
+  0% { transform: scale(0.1); opacity: 0.9; }
+  100% { transform: scale(1); opacity: 0; }
+}
+
+/* ═══════════════════════════════════════════
+   PASSAGGI DI PAGINA (View Transitions)
+   L'opera cliccata ('opera') si sposta dal suo posto al dettaglio, il resto dissolve.
+   ═══════════════════════════════════════════ */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.35s;
+}
+
+::view-transition-group(opera) {
+  animation-duration: 0.6s;
+  animation-timing-function: cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}

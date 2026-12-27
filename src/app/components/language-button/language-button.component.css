@@ -1,0 +1,21 @@
+.lang {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding: 4px;
+  cursor: pointer;
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.lang span {
+  padding: 5px 11px 6px;
+  border-radius: 999px;
+  line-height: 1.2;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.lang .on {
+  background: var(--color-inchiostro);
+  color: #fff;
+}

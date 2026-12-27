@@ -1,1 +1,23 @@
-/* Footer component styles */
+/* Fascia piena d'inchiostro: chiude la pagina e fa da base ai disegni tagliati dritti in basso */
+.footer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 14px 40px;
+  padding: 30px var(--gutter) calc(var(--tabs) + 34px);
+  background: var(--color-inchiostro);
+  color: #fff;
+  font-size: 1.0625rem;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+}
+
+.footer :focus-visible {
+  outline-color: #fff;
+}

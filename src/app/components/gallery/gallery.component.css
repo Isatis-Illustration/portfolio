@@ -1,1 +1,77 @@
-/* Spostato in styles.css globale */
+:host {
+  display: block;
+  padding: clamp(130px, 21vh, 210px) var(--gutter) 120px;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px 48px;
+  margin-bottom: clamp(44px, 9vh, 100px);
+}
+
+.head .lead {
+  max-width: 25ch;
+}
+
+/* Larga al massimo quanto serve perché una riga intera entri nello schermo in altezza */
+.wall {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(34px, 6vw, 88px);
+  max-width: 1360px;
+  margin-inline: auto;
+}
+
+@media (min-width: 1000px) {
+  .wall {
+    max-width: min(1360px, 132svh);
+  }
+}
+
+.row {
+  display: flex;
+  gap: clamp(14px, 2.6vw, 40px);
+}
+
+.work {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.work a {
+  display: block;
+}
+
+.frame {
+  display: block;
+  padding: clamp(5px, 0.7vw, 11px);
+  transition: transform 0.6s var(--ease-out), box-shadow 0.6s var(--ease-out);
+}
+
+.frame img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.work figcaption {
+  padding: 14px 2px 0;
+  font-size: clamp(1.0625rem, 1.5vw, 1.35rem);
+  line-height: 1.2;
+}
+
+@media (hover: hover) {
+  .work a:hover .frame {
+    transform: translateY(-8px);
+    box-shadow: 0 1px 2px rgb(38 36 84 / 0.12), 0 34px 56px -20px rgb(38 36 84 / 0.48);
+  }
+}
+
+.waiting {
+  display: grid;
+  place-items: center;
+  height: 40vh;
+}

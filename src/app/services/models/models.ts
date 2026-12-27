@@ -78,6 +78,8 @@ export interface Sticker{
 export interface CustomButton{
     id: number;
     label: string;
+    /** Tinta della linguetta */
+    color: string;
     path: string;
     /** Sezione della pagina a cui scorrere (es. home#collaborations) */
     fragment?: string;

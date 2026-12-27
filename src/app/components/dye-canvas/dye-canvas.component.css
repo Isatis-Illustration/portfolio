@@ -1,0 +1,28 @@
+:host {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Macchia: un nucleo pieno e qualche alone fuori centro, così il bordo non è un cerchio perfetto.
+   Si anima solo la scala: il disegno è fermo e lo muove la GPU */
+.drop {
+  position: absolute;
+  width: 40vmax;
+  height: 40vmax;
+  margin: -20vmax 0 0 -20vmax;
+  background:
+    radial-gradient(circle at 24% 26%, var(--c) 6%, transparent 22%),
+    radial-gradient(circle at 80% 32%, var(--c) 4%, transparent 19%),
+    radial-gradient(circle at 70% 82%, var(--c) 7%, transparent 21%),
+    radial-gradient(circle at 20% 72%, var(--c) 3%, transparent 20%),
+    radial-gradient(closest-side, var(--c) 58%, transparent 92%);
+  animation: spread 1.25s cubic-bezier(0.3, 0.6, 0.25, 1) both;
+}
+
+@keyframes spread {
+  from { transform: rotate(-20deg) scale(0); }
+  to { transform: rotate(8deg) scale(var(--reach)); }
+}

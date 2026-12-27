@@ -1,11 +1,11 @@
 import { Component, computed, EventEmitter, inject, Input, Output, Signal } from '@angular/core';
 import { TranslationService } from '../../services/translation.service';
-import { CommonModule } from '@angular/common';
+import { TranslatePipe } from '../../pipes/translate.pipe';
 
 @Component({
   selector: 'app-language-button',
   imports: [
-    CommonModule
+    TranslatePipe
   ],
   templateUrl: './language-button.component.html',
   styleUrl: './language-button.component.css'

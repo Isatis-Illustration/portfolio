@@ -1,5 +1,5 @@
 import { APP_INITIALIZER, ApplicationConfig, provideZoneChangeDetection } from '@angular/core';
-import { provideRouter, withEnabledBlockingInitialNavigation, withHashLocation, withInMemoryScrolling } from '@angular/router';
+import { provideRouter, withEnabledBlockingInitialNavigation, withHashLocation, withInMemoryScrolling, withViewTransitions, ActivatedRouteSnapshot, ViewTransitionInfo } from '@angular/router';
 // src/app/app.config.ts
 import { TranslationService } from './services/translation.service';
 
@@ -20,10 +20,30 @@ export function initTranslations(ts: TranslationService): () => Promise<void> {
   };
 }
 
+/**
+ * Niente dissolvenza tra due indirizzi della stessa pagina: Home e la sua sezione Collaborazioni,
+ * un'opera e la successiva.
+ */
+function skipSamePage({ transition, from, to }: ViewTransitionInfo): void {
+  const page = (route: ActivatedRouteSnapshot): string | undefined => {
+    while (route.firstChild) route = route.firstChild;
+    return route.routeConfig?.path;
+  };
+  if (page(from) !== page(to)) return;
+  transition.ready.catch(() => {}); // saltarla la fa fallire: è voluto
+  transition.skipTransition();
+}
+
 export const appConfig: ApplicationConfig = {
   providers: [
     provideZoneChangeDetection({ eventCoalescing: true }), 
-    provideRouter(routes, withEnabledBlockingInitialNavigation(), withHashLocation(), withInMemoryScrolling({ scrollPositionRestoration: 'top', anchorScrolling: 'enabled' })),
+    provideRouter(
+      routes,
+      withEnabledBlockingInitialNavigation(),
+      withHashLocation(),
+      withInMemoryScrolling({ scrollPositionRestoration: 'top', anchorScrolling: 'enabled' }),
+      withViewTransitions({ skipInitialTransition: true, onViewTransitionCreated: skipSamePage }),
+    ),
     provideHttpClient(),
     {
       provide: APP_INITIALIZER,

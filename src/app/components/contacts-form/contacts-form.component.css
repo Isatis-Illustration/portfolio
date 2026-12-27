@@ -1,57 +1,199 @@
-/* ── Campi con etichetta sopra ── */
+.postcard {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  padding: clamp(22px, 3.4vw, 52px);
+}
+
+.message {
+  display: flex;
+  padding-right: clamp(20px, 3.4vw, 52px);
+  border-right: 1.5px solid var(--color-inchiostro);
+}
+
+.address {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-left: clamp(20px, 3.4vw, 52px);
+}
+
+/* ── Francobollo, destinataria, timbro ── */
+.post {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.to {
+  font-size: 1.25rem;
+  line-height: 1.35;
+}
+
+/* Dentellatura: mezzi cerchi ritagliati lungo i bordi */
+.stamp {
+  width: 118px;
+  flex-shrink: 0;
+  padding: 11px;
+  background: var(--color-burro-2);
+  mask:
+    radial-gradient(circle, transparent 3.6px, #000 4px) -6px -6px / 12px 12px,
+    linear-gradient(#000 0 0) center / calc(100% - 12px) calc(100% - 12px) no-repeat;
+}
+
+.stamp img {
+  width: 100%;
+  height: auto;
+}
+
+.postmark {
+  position: absolute;
+  top: 26px;
+  right: 78px;
+  width: 108px;
+  color: var(--color-inchiostro);
+  opacity: 0;
+}
+
+.sent .postmark {
+  opacity: 0.85;
+  rotate: -14deg;
+  animation: stamp 0.45s cubic-bezier(0.5, 0, 0.9, 0.5);
+}
+
+@keyframes stamp {
+  from { opacity: 0; transform: scale(2.4); }
+}
+
+/* ── Campi: righe da compilare ── */
 .field {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
 }
 
-.field-label {
-  font-family: var(--font-fredoka);
-  font-weight: 500;
-  font-size: 0.95rem;
-  color: var(--color-title);
+.grow {
+  flex: 1;
 }
 
-.field-input {
+.field > span {
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.field input,
+.field textarea {
   width: 100%;
-  padding: 0.75rem 1rem;
-  border-radius: 0.9rem;
-  border: 2px solid var(--color-crema-scuro);
-  background: #fffdf7;
-  font-family: var(--font-quicksand);
-  font-size: 1rem;
-  color: var(--color-title);
+  min-height: 46px;
+  padding: 6px 0;
+  border-bottom: 1.5px solid var(--color-inchiostro-soft);
+  border-radius: 0;
+  background: transparent;
+  font-size: 1.25rem;
   outline: none;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.field-input:focus {
-  border-color: var(--color-verde-scuro);
-  box-shadow: 0 0 0 4px rgba(129, 199, 132, 0.2);
+.field input:focus {
+  border-color: var(--color-inchiostro);
+  box-shadow: 0 2px 0 var(--color-inchiostro);
 }
 
-.field-input.is-invalid {
-  border-color: #f87171;
+.field .ruled {
+  --line: 44px;
+  flex: 1;
+  min-height: calc(var(--line) * 7);
+  padding: 0;
+  border: 0;
+  background: repeating-linear-gradient(transparent 0 calc(var(--line) - 1.5px), #a9a8c4 calc(var(--line) - 1.5px) var(--line)) local;
+  line-height: var(--line);
+  resize: none;
 }
 
-.field-error {
-  font-family: var(--font-quicksand);
-  font-size: 0.8rem;
-  color: #dc2626;
+.field .ruled:focus {
+  background-image: repeating-linear-gradient(transparent 0 calc(var(--line) - 2px), var(--color-inchiostro) calc(var(--line) - 2px) var(--line));
 }
 
-/* ── Esito invio ── */
-.feedback {
-  padding: 0.75rem 1rem;
-  border-radius: 0.9rem;
-  background: rgba(200, 230, 201, 0.6);
-  color: #2e7d32;
-  font-family: var(--font-quicksand);
+.field em {
+  padding-top: 5px;
+  font-size: 1rem;
+  font-style: normal;
   font-weight: 600;
-  text-align: center;
+  color: #b3213f;
+}
+
+.field input.is-invalid {
+  border-color: #b3213f;
+}
+
+.send {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 12px;
+}
+
+.hint,
+.feedback {
+  font-size: 1.0625rem;
+}
+
+.feedback {
+  font-weight: 700;
 }
 
 .feedback.is-error {
-  background: rgba(242, 176, 163, 0.35);
-  color: #b23b26;
+  color: #b3213f;
+}
+
+.privacy {
+  grid-column: 1 / -1;
+  margin-top: 30px;
+  font-size: 1rem;
+  color: var(--color-inchiostro-soft);
+}
+
+.privacy button {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+@media (max-width: 760px) {
+  .postcard {
+    grid-template-columns: 1fr;
+  }
+
+  .message {
+    order: 2;
+    padding: 26px 0 0;
+    border-right: 0;
+  }
+
+  .address {
+    display: contents;
+  }
+
+  .field {
+    order: 1;
+    margin-bottom: 16px;
+  }
+
+  .message .field {
+    margin-bottom: 0;
+  }
+
+  .send {
+    order: 3;
+  }
+
+  .privacy {
+    order: 4;
+  }
+
+  .field .ruled {
+    min-height: calc(var(--line) * 5);
+  }
 }

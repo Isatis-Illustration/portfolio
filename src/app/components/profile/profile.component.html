@@ -1,105 +1,53 @@
-<!-- ═══════════════════════════════════════════
-     PRESENTAZIONE — foto in cornice ad arco + bio
-     ═══════════════════════════════════════════ -->
-<section class="w-full px-6 pt-10 pb-12 md:pt-16 md:pb-16">
-  <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-[0.8fr_1.2fr] items-center gap-10 md:gap-14">
+<section class="intro" [appDye]="ground.burro">
+  <h1 class="display">{{ 'HOME_BIO_TITLE' | translate }}</h1>
 
-    <!-- Foto -->
-    <div class="flex justify-center">
-      <div class="relative w-60 sm:w-72">
-        <!-- Foto intera alle sue proporzioni (niente object-cover): ritagliarne una parte fa perdere
-             al browser il ridimensionamento di qualità su un'immagine così grande e la foto si sgrana -->
-        <div class="photo-arch relative w-full">
-          <img [src]="user().imageUrl" (load)="imgLoaded = true" alt="Isabella Laurenzi"
-            class="profile-photo block w-full h-auto" [class.opacity-0]="!imgLoaded" />
-        </div>
-      </div>
+  <div class="photo sheet">
+    <img [src]="photo()" alt="Isabella Laurenzi" width="1050" height="1400" />
+  </div>
+
+  <div class="bio">
+    <p class="lead" [innerHTML]="'PROFILE_BIO' | translate"></p>
+    <div class="actions">
+      <a [href]="'mailto:' + user().email.email" class="btn">{{ 'PROFILE_WRITE_ME' | translate }}</a>
+      <a [href]="user().instagram.link" target="_blank" rel="noopener noreferrer" class="btn btn-light">
+        <span class="icon" [innerHTML]="getIcon('instagram')"></span>{{ user().instagram.nick }}
+      </a>
     </div>
-
-    <!-- Bio -->
-    <div class="flex flex-col items-center md:items-start text-center md:text-left gap-5">
-
-      <h1 class="font-fredoka text-4xl md:text-5xl font-bold text-title tracking-tight">
-        {{ 'HOME_BIO_TITLE' | translate }}
-      </h1>
-
-      <p class="profile-text font-quicksand text-lg text-title/80 leading-relaxed max-w-xl"
-        [innerHTML]="'PROFILE_BIO' | translate"></p>
-
-      <!-- Contatti rapidi -->
-      <div class="flex flex-wrap justify-center md:justify-start gap-3 mt-1">
-        <a [href]="'mailto:' + user().email.email" class="soft-chip">
-          <span [innerHTML]="getIcon('contacts')" class="chip-icon"></span>
-          {{ 'PROFILE_WRITE_ME' | translate }}
-        </a>
-        <a [href]="user().instagram.link" target="_blank" rel="noopener noreferrer" class="soft-chip">
-          <span [innerHTML]="getIcon('instagram')" class="chip-icon"></span>
-          {{ user().instagram.nick }}
-        </a>
-      </div>
-    </div>
-
   </div>
 </section>
 
+<section class="block" [appDye]="ground.salvia">
+  <h2 class="title">{{ 'PROFILE_EDUCATION_TITLE' | translate }}</h2>
+  <p class="lead" [innerHTML]="'PROFILE_EDUCATION_TEXT' | translate"></p>
+</section>
 
-<!-- ═══════════════════════════════════════════
-     FORMAZIONE + PUBBLICAZIONI — due card
-     ═══════════════════════════════════════════ -->
-<section class="w-full px-6 pb-14">
-  <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
-
-    <article class="info-card">
-      <div class="info-card-head">
-        <h2 class="info-title">{{ 'PROFILE_EDUCATION_TITLE' | translate }}</h2>
-      </div>
-      <p class="profile-text font-quicksand text-title/80 leading-relaxed"
-        [innerHTML]="'PROFILE_EDUCATION_TEXT' | translate"></p>
-    </article>
-
-    <!-- CV: le collaborazioni pubblicate (dal BE); la card sparisce se non ce ne sono -->
-    <article *ngIf="collaborations().length" class="info-card">
-      <div class="info-card-head">
-        <h2 class="info-title">{{ 'PROFILE_CV_TITLE' | translate }}</h2>
-      </div>
-
-      <h3 class="cv-subtitle">{{ 'PROFILE_CV_COLLABS' | translate }}</h3>
-      <ul class="flex flex-col gap-3">
-        <li *ngFor="let c of collaborations()" class="cv-item relative w-fit">
-          <button type="button" (click)="openProject(c.id)"
-            class="cv-link flex gap-3 items-start text-left cursor-pointer">
-            <span class="pub-star">★</span>
-            <span class="font-quicksand text-title/85 leading-snug">
-              <b class="font-semibold text-title">{{ c.title }}</b>
-              <span *ngIf="c.shortText" class="block text-sm text-title/60">{{ c.shortText }}</span>
-            </span>
-          </button>
-
-          <!-- Al passaggio del mouse: miniatura della prima tavola, a destra (solo PC) -->
-          <span *ngIf="c.thumbUrl" class="cv-thumb" aria-hidden="true">
-            <img [src]="c.thumbUrl" alt="" loading="lazy" />
-          </span>
+<!-- CV: le collaborazioni pubblicate (dal BE); la sezione sparisce se non ce ne sono -->
+@if (collaborations().length) {
+  <section class="block" [appDye]="ground.cielo">
+    <h2 class="title">{{ 'PROFILE_CV_COLLABS' | translate }}</h2>
+    <ul class="cv">
+      @for (c of collaborations(); track c.id) {
+        <li>
+          <a [routerLink]="['/project', c.id]" class="entry" (mouseenter)="paint($event, c)">
+            <span class="entry-title">{{ c.title }}</span>
+            <span class="entry-text">{{ c.shortText }}</span>
+            <!-- Al passaggio del mouse: la prima tavola (solo PC) -->
+            @if (c.thumbUrl) {
+              <span class="thumb sheet" aria-hidden="true"><img [src]="c.thumbUrl" alt="" loading="lazy" /></span>
+            }
+          </a>
         </li>
-      </ul>
-    </article>
+      }
+    </ul>
+  </section>
+}
 
+<!-- Il disegno è tagliato dritto in basso: si appoggia alla fascia del footer -->
+<section class="cta" [appDye]="ground.pesca">
+  <div>
+    <h2 class="title">{{ 'PROFILE_CTA_TITLE' | translate }}</h2>
+    <p class="lead">{{ 'PROFILE_CTA_TEXT' | translate }}</p>
+    <a routerLink="/contacts" class="btn">{{ 'PROFILE_CTA_BUTTON' | translate }}</a>
   </div>
-</section>
-
-
-<!-- ═══════════════════════════════════════════
-     CTA — resta in fondo, sopra il footer
-     ═══════════════════════════════════════════ -->
-<section class="mt-auto bg-[#fff2c8] py-10 md:py-12 px-6">
-  <div class="max-w-3xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-5 text-center sm:text-left">
-    <div>
-      <h2 class="font-fredoka text-2xl md:text-3xl font-semibold text-title">{{ 'PROFILE_CTA_TITLE' | translate }}</h2>
-      <p class="font-quicksand text-title/70 mt-1">{{ 'PROFILE_CTA_TEXT' | translate }}</p>
-    </div>
-    <button (click)="goToContacts()" class="shrink-0 px-7 py-3 rounded-full bg-verde-scuro text-white font-fredoka font-medium text-lg
-             shadow-[0_6px_20px_rgba(129,199,132,0.35)] hover:-translate-y-0.5
-             active:scale-95 transition-all duration-300 cursor-pointer">
-      {{ 'PROFILE_CTA_BUTTON' | translate }}
-    </button>
-  </div>
+  <img src="assets/personal/saluto.webp" alt="" width="1000" height="662" loading="lazy" />
 </section>

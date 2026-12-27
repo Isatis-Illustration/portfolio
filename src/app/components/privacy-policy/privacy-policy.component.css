@@ -1,5 +1,30 @@
-/* I titoli usano lo stesso font del testo (i titoli globali sono in Barriecito) */
-h1,
+.policy {
+  padding: clamp(150px, 22vh, 210px) var(--gutter) 110px;
+}
+
+.paper {
+  max-width: 46rem;
+  margin-inline: auto;
+}
+
+.head {
+  margin-bottom: 48px;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
 h2 {
-  font-family: var(--font-quicksand);
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.note-box {
+  padding: 18px 22px;
+  border-radius: 14px;
+  background: rgb(255 255 255 / 0.5);
 }

@@ -6,15 +6,12 @@ export const environment = {
     portfolioUrl:`/portfolio`,
     icons: {
       logo: `assets/logo/logo.gif`,
-      nameGif: 'assets/home/name.gif',
-      lNameGif: 'assets/home/surname.gif',
-      contactImg: 'assets/contacts/contactImg.png',
     },
     user: {
       nick: 'Isatis',
       firstName: 'Isabella',
       lastName: 'Laurenzi',
-      imageUrl: 'assets/personal/artist.gif',
+      imageUrl: 'assets/personal/foto.webp',
       
       instagram: {
           nick: '@isatis.illustration',
