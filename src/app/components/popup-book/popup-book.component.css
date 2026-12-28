@@ -1,0 +1,240 @@
+/* Tutte le misure del libro sono in --u: un centesimo della larghezza della pagina.
+   --wall e --floor (altezza e profondità delle due pagine) arrivano da PAGE in popup-stage.ts */
+:host {
+  display: block;
+  container-type: inline-size;
+}
+
+span {
+  display: block;
+}
+
+.scene {
+  --u: 0.86cqw;
+  position: relative;
+  height: calc(151 * var(--u));
+  perspective: calc(380 * var(--u));
+  perspective-origin: 50% 50%;
+}
+
+/* La piega è la riga y = 0: il fondo sta sopra, la pagina davanti viene verso chi guarda.
+   Il libro si guarda un po' dall'alto, inclinato attorno al centro della pagina davanti */
+.book {
+  position: absolute;
+  top: calc(121 * var(--u));
+  left: 50%;
+  width: calc(100 * var(--u));
+  height: 0;
+  margin-left: calc(-50 * var(--u));
+  transform-style: preserve-3d;
+  transform-origin: 50% 0 calc(var(--floor) / 2 * var(--u));
+  transform: rotateX(-26deg);
+}
+
+.book > * {
+  position: absolute;
+}
+
+/* ═══ Pagina di fondo ═══ */
+.wall {
+  left: 0;
+  width: 100%;
+  height: calc(var(--wall) * var(--u));
+  backface-visibility: hidden;
+}
+
+svg,
+.shades,
+.dark {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.inside {
+  bottom: 0;
+  transform-origin: 50% 100%;
+  transform: rotateX(calc(var(--theta) - 90deg));
+}
+
+.paper {
+  fill: var(--back);
+}
+
+/* La cucitura della vecchia bustina di feltro, nel colore scelto dall'app */
+.seam {
+  fill: none;
+  stroke: var(--stitch);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-dasharray: 1 6;
+}
+
+/* Etichetta da quaderno incollata alla pagina, con gli angoli rientranti */
+.label {
+  position: absolute;
+  top: calc(12 * var(--u));
+  left: 50%;
+  width: max-content;
+  min-width: calc(54 * var(--u));
+  max-width: calc(86 * var(--u));
+  padding: calc(5 * var(--u)) calc(8 * var(--u)) calc(8 * var(--u));
+  border: 0 solid;
+  border-image: url("../../../assets/etichetta.svg") 10 fill / calc(6 * var(--u));
+  text-align: center;
+  filter: drop-shadow(0 calc(0.5 * var(--u)) calc(0.8 * var(--u)) rgb(38 36 84 / 0.22));
+  transform: translateX(-50%);
+}
+
+.title {
+  font-size: calc(clamp(7.6, 140 / var(--letters), 12.5) * var(--u));
+  line-height: 1;
+}
+
+.text {
+  margin-top: calc(1.4 * var(--u));
+  font-size: max(0.88rem, calc(4.4 * var(--u)));
+  line-height: 1.2;
+}
+
+/* Invito a entrare: bottone a cavallo del bordo dell'etichetta */
+.go {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  padding: 0.42em 1.1em 0.5em;
+  border-radius: 99px;
+  background: var(--color-inchiostro);
+  color: #fff;
+  font-size: max(0.84rem, calc(4 * var(--u)));
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  transform: translate(-50%, 50%);
+  transition: transform 0.35s var(--ease-spring);
+}
+
+@media (hover: hover) {
+  :host-context(a:hover) .go {
+    transform: translate(-50%, calc(50% - 3px));
+  }
+}
+
+/* Copertina, la faccia esterna: a libro chiuso è lei che si vede, con il bordo ondulato verso chi guarda.
+   L'etichetta, vista di sbieco, è allungata in partenza per sembrare dritta */
+.cover {
+  top: 0;
+  transform-origin: 50% 0;
+  transform: rotateX(calc(var(--theta) + 90deg));
+}
+
+.cover svg {
+  transform: scaleY(-1);
+}
+
+.cover .paper {
+  fill: color-mix(in oklab, var(--front), var(--color-inchiostro) 5%);
+}
+
+.cover .label {
+  top: 50%;
+  padding-bottom: calc(5 * var(--u));
+  transform: translate(-50%, -50%) scaleY(1.8);
+}
+
+/* ═══ Base ═══ */
+.floor,
+.layer,
+.ground {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: calc(var(--floor) * var(--u));
+  border-radius: 0 0 calc(5 * var(--u)) calc(5 * var(--u));
+  transform-origin: 50% 0;
+}
+
+.floor {
+  background: linear-gradient(rgb(38 36 84 / 0.12), transparent 16%), var(--front);
+  overflow: hidden;
+  transform: rotateX(90deg);
+}
+
+/* Fogli impilati uno sotto l'altro: il bordo ha spessore vero, angoli tondi compresi */
+.layer {
+  background: #fffdf8;
+  transform: translateY(calc(var(--i) * 0.7 * var(--u))) rotateX(90deg);
+}
+
+.layer:nth-of-type(even) {
+  background: #e4ddd8;
+}
+
+/* La copertina rigida sporge un po' dalle pagine */
+.layer.board {
+  left: calc(-1.2 * var(--u));
+  width: calc(102.4 * var(--u));
+  height: calc((var(--floor) + 1.2) * var(--u));
+  border-radius: 0 0 calc(6 * var(--u)) calc(6 * var(--u));
+  background: color-mix(in oklab, var(--front), var(--color-inchiostro) 22%);
+}
+
+.ground {
+  box-shadow: 0 calc(3 * var(--u)) calc(9 * var(--u)) rgb(38 36 84 / 0.42);
+  transform: translateY(calc(5 * var(--u))) rotateX(90deg);
+}
+
+/* Ombre: un tondo sotto i piedi delle sagome, una striscia sfumata davanti alle foto su cartoncino.
+   L'opacità è del gruppo, così dove si toccano non si sommano */
+.shades {
+  opacity: 0.36;
+}
+
+.shade {
+  --d: calc(0.86 * var(--w) * var(--u));
+  position: absolute;
+  left: calc(var(--x) * var(--u) - var(--d) / 2);
+  top: calc(var(--z) * var(--u));
+  width: var(--d);
+  height: min(var(--d), 26 * var(--u));
+  background: radial-gradient(closest-side, var(--color-inchiostro) 45%, transparent);
+  transform: translateY(-50%) scale(var(--rise));
+}
+
+.shade.card {
+  --d: calc(var(--w) * var(--u));
+  height: calc(15 * var(--u));
+  background: linear-gradient(var(--color-inchiostro), transparent);
+  filter: blur(calc(0.8 * var(--u)));
+  transform-origin: 50% 0;
+  transform: scaleY(var(--rise));
+}
+
+/* Dentro è buio finché il libro non si apre */
+.dark {
+  fill: var(--color-inchiostro);
+  background: var(--color-inchiostro);
+  opacity: var(--dark, 0);
+}
+
+/* ═══ Figure ═══ */
+.figure {
+  bottom: 0;
+  left: calc((var(--x) - var(--w) / 2) * var(--u));
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+  transform-origin: 50% 100%;
+  transform: translateZ(calc(var(--z) * var(--u))) rotateX(calc(var(--theta) - 90deg + var(--fold, 0deg))) rotateZ(var(--lean, 0deg));
+}
+
+.figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.figure.card img {
+  padding: calc(1.6 * var(--u));
+  background: #fff;
+}

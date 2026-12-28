@@ -28,7 +28,7 @@
   </div>
 </section>
 
-<!-- ═══ Collaborazioni: una fascia per cliente, nei colori scelti dall'app ═══
+<!-- ═══ Collaborazioni: un libro pop-up per cliente, nei colori scelti dall'app ═══
      Senza collaborazioni la sezione sparisce -->
 <section #collabSection *ngIf="collaborations().length" class="collab" [appDye]="ground.pesca">
   <header class="collab-head">
@@ -36,21 +36,12 @@
     <p class="lead">{{ 'HOME_COLLAB_SUBTITLE' | translate }}</p>
   </header>
 
-  <div *ngFor="let row of rows()" class="lanes">
-    <a *ngFor="let c of row" class="lane" [routerLink]="['/project', c.key]" [style.--back]="c.back"
-      [style.--front]="c.front">
-      <span class="lane-text">
-        <strong class="title">{{ c.title }}</strong>
-        <span class="lane-sub">{{ c.shortText }}</span>
-      </span>
-
-      <span class="collage">
-        <span *ngFor="let img of c.images" class="piece" [class.card]="img.card" [ngStyle]="img.place">
-          <img [src]="img.url" [alt]="img.alt" loading="lazy" />
-        </span>
-      </span>
-
-      <span class="lane-go"><span class="link">{{ 'EXPLORE_PROJECT' | translate }}</span></span>
+  <div *ngFor="let row of rows()" class="shelf" [style.--books]="row.length">
+    <a *ngFor="let c of row" class="volume" [routerLink]="['/project', c.key]" [style.--back]="c.back"
+      [style.--front]="c.front" [style.--stitch]="c.stitch" (click)="leaving.set(c.key)"
+      [style.view-transition-name]="leaving() === c.key ? 'libro' : null">
+      <app-popup-book [figures]="c.figures" [title]="c.title" [text]="c.shortText"
+        [cta]="'EXPLORE_PROJECT' | translate"></app-popup-book>
     </a>
   </div>
 </section>

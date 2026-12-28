@@ -5,21 +5,20 @@ Il vecchio sito è su main: "git show main:<file>" per rivedere il codice di pri
 
 
 [ ] 1. Aggiungere un sole che puoi draggare che cambia le ombre
-    Dove: l'ombra comune è --shadow-sheet in src/styles.css (classe .sheet: galleria, dettaglio, collage, cartolina).
-          Hanno ombre proprie: hover galleria e collage Home (drop-shadow), libri dei progetti personali
+    Dove: l'ombra comune è --shadow-sheet in src/styles.css (classe .sheet: galleria, dettaglio, cartolina).
+          Hanno ombre proprie: hover galleria (drop-shadow), libri pop-up della Home (.shade in
+          popup-book.component.css: tondi sotto le figure, da spostare col sole), libri dei progetti personali
           (ombra a terra), leporello (--shade calcolato in leporello.component.ts, ombra a terra), viewer, menu.
     Idea: la posizione del sole diventa variabili CSS globali (direzione e lunghezza), lette da tutte le ombre.
     Attenzione: aggiornare al massimo una volta per fotogramma; usabile anche da touch e tastiera.
     DA DECIDERE: su tutte le pagine o solo in Home? Resta dove lo lasci cambiando pagina?
                  Disegnato da Isabella o fatto da noi? (c'è già il girasole: assets/stickers/sticker_flower.png)
 
-[ ] 2. Come nel vecchio sito aggiungere le bustine, ma allineate a questo design
-    Dove: vecchio codice su main in components/home, components/personal-projects e services/pouch-fan.ts.
-          Prototipo: sacchetto_integrato.html.
-    Nota: l'app cloudinary-uploader mostra ancora l'anteprima a bustina, quindi tornerebbe coerente.
-          Il campo colors.stitch (cuciture) arriva ancora dal backend. Aggiornare BACKEND_CONTRACT.md e CLAUDE.md.
-    DA DECIDERE: bustine per le collaborazioni in Home, per i progetti personali o entrambi?
-                 Sostituiscono le fasce colorate e i libri 3D, o si aggiungono?
+[x] 2. Come nel vecchio sito aggiungere le bustine, ma allineate a questo design
+    Fatto: libri pop-up (components/popup-book). Chiusi hanno bordo ondulato e cucitura della bustina,
+           scorrendo si aprono e le figure si alzano in piedi.
+    Deciso: solo collaborazioni in Home, al posto delle fasce colorate. I progetti personali tengono i loro libri.
+    Resta: l'app cloudinary-uploader mostra ancora l'anteprima a bustina.
 
 [ ] 3. Sezione collaborazioni in profilo: allineare quella di prima con nuovo design
     Dove: src/app/components/profile. Prima: git show main:src/app/components/profile/profile.component.html (righe 60-84).
@@ -47,7 +46,6 @@ Il vecchio sito è su main: "git show main:<file>" per rivedere il codice di pri
                  Profilo burro / salvia / cielo / pesca, Contatti petalo. Manca: Home (parte alta).
     DA DECIDERE: colore della parte alta della Home e conferma degli altri.
                  Nel dettaglio la parete parte già tinta dall'opera, o neutra finché non si sceglie una goccia?
-                 Le fasce delle collaborazioni che cambiano colore al passaggio restano?
                  I progetti personali tengono il colore di ogni progetto?
 
 [ ] 7. Img in contatti va abbassata di un po' di pixel e messa davanti la cartolina form

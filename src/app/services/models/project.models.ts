@@ -29,32 +29,32 @@ export function resolveLocalizedText(
 }
 
 /**
- * Palette colori feltro per la bustina Collaborazione (Home)
+ * Colori del libro pop-up di una Collaborazione (Home), erede della bustina di feltro
  */
 export interface CollabPouchColors {
-  /** Colore esadecimale feltro posteriore (es. '#b7c8da') */
+  /** Colore esadecimale della pagina di fondo e del viewer (es. '#b7c8da') */
   back: string;
-  /** Colore esadecimale feltro frontale con apertura sagomata (es. '#f2c7d0') */
+  /** Colore esadecimale della copertina e della pagina davanti (es. '#f2c7d0') */
   front: string;
-  /** Colore esadecimale cuciture tratteggiate (es. '#fff9f4') */
+  /** Colore esadecimale della cucitura lungo il bordo (es. '#fff9f4') */
   stitch: string;
 }
 
 /**
- * Singola immagine di anteprima che sbuca a ventaglio dalla bustina nella Home
+ * Singola figura che si alza in piedi nel libro pop-up della Home
  */
 export interface CollabPreviewImage {
   id?: number | string;
   /** URL immagine (Cloudinary, storage cloud o CDN) */
   url: string;
-  /** Didascalia facoltativa scritta sotto la foto polaroid */
+  /** Didascalia facoltativa, non mostrata dal sito */
   caption?: LocalizedText;
   /**
-   * true = inserita in polaroid rettangolare bianca
-   * false = immagine sagomata/trasparente senza bordo
+   * true = foto su cartoncino bianco
+   * false = sagoma (PNG trasparente), in piedi senza bordo
    */
   hasBg: boolean;
-  /** Ordine di apparizione nel ventaglio da sinistra a destra (1, 2, 3...) */
+  /** Posizione nel libro, da sinistra a destra (1, 2, 3...) */
   order: number;
 }
 
@@ -96,20 +96,20 @@ export interface CollaborationProject {
   /** Identificativo univoco/slug per URL route (es. 'slap-it', 'navarra') */
   id: string;
   type: 'collaboration';
-  /** Titolo principale stampato sulla bustina */
+  /** Titolo sull'etichetta, in copertina e sulla pagina di fondo */
   title: LocalizedText;
-  /** Breve descrizione o sottotitolo stampato sulla bustina */
+  /** Breve descrizione sotto il titolo, sull'etichetta */
   shortText: LocalizedText;
-  /** Colori esadecimali per tutte le parti del sacchetto di feltro */
+  /** Colori esadecimali delle parti del libro pop-up */
   colors: CollabPouchColors;
-  /** Immagini che sbucano a ventaglio (numero dinamico, con/senza sfondo) */
+  /** Figure in piedi nel libro (da 1 a 6, con/senza sfondo) */
   previewImages: CollabPreviewImage[];
   /** Configurazione e slide per il lettore a tutta pagina (Project Viewer) */
   viewer: {
     header: ViewerHeaderConfig;
     slides: ViewerSlide[];
   };
-  /** Ordine di apparizione nella griglia della Home */
+  /** Posizione tra i libri della Home */
   order: number;
   /** Flag visibilità (attivabile/disattivabile da app mobile) */
   visible: boolean;

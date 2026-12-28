@@ -194,6 +194,23 @@ body {
   animation-timing-function: cubic-bezier(0.2, 0.75, 0.2, 1);
 }
 
+/* Il libro pop-up cliccato viene incontro finché ci si entra */
+::view-transition-old(libro) {
+  animation: into-book 0.5s cubic-bezier(0.5, 0, 0.6, 1) both;
+}
+
+@keyframes into-book {
+  60% { opacity: 1; }
+  to { transform: scale(var(--into, 1.7)); opacity: 0; }
+}
+
+/* Su PC il movimento è più contenuto */
+@media (hover: hover) {
+  ::view-transition-old(libro) {
+    --into: 1.15;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
 
   *,

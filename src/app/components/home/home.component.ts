@@ -10,8 +10,9 @@ import { Type } from '../../services/models/enums';
 import { DyeService, GROUND } from '../../services/dye.service';
 import { DyeDirective } from '../../directives/dye.directive';
 import { LeporelloComponent, PANEL_RATIO } from '../leporello/leporello.component';
-import { collageLayout, MAX_COLLAGE_IMAGES } from '../../services/collage';
-import { cloudinaryResized, IMAGE_WIDTH } from '../../services/cloudinary-image';
+import { PopupBookComponent, PopupFigure } from '../popup-book/popup-book.component';
+import { MAX_FIGURES } from '../../services/popup-stage';
+import { cloudinaryCutout, cloudinaryResized, IMAGE_WIDTH } from '../../services/cloudinary-image';
 
 /** Opere passate al leporello: ne usa quante ne servono per la larghezza dello schermo */
 const BOOK_PAGES = 13;
@@ -26,12 +27,13 @@ interface Collaboration {
   shortText: string;
   back: string;
   front: string;
-  images: { url: string; alt: string; card: boolean; place: Record<string, string> }[];
+  stitch: string;
+  figures: PopupFigure[];
 }
 
 @Component({
   selector: 'app-home',
-  imports: [CommonModule, RouterLink, TranslatePipe, LeporelloComponent, DyeDirective],
+  imports: [CommonModule, RouterLink, TranslatePipe, LeporelloComponent, PopupBookComponent, DyeDirective],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
 })
@@ -74,29 +76,27 @@ export class HomeComponent {
 
   // ── Collaborazioni (GET /portfolio) ──
 
+  /** Libro cliccato: è quello in cui si entra (view transition) */
+  leaving = signal<string | null>(null);
+
   collaborations: Signal<Collaboration[]> = computed(() =>
     this.contentService.collaborations()
       .filter(p => this.contentService.isPublishable(p))
       .sort((a, b) => a.order - b.order)
-      .map(p => {
-        const images = [...p.previewImages].sort((a, b) => a.order - b.order).slice(0, MAX_COLLAGE_IMAGES);
-        const places = collageLayout(images.length);
-        return {
-          key: p.id,
-          title: this.contentService.resolveText(p.title),
-          shortText: this.contentService.resolveText(p.shortText),
-          back: p.colors.back,
-          front: p.colors.front,
-          images: images.map((img, i) => ({
-            url: cloudinaryResized(img.url, IMAGE_WIDTH.card),
-            alt: this.contentService.resolveText(img.caption),
-            card: img.hasBg !== false,
-            place: places[i],
-          })),
-        };
-      }));
+      .map(p => ({
+        key: p.id,
+        title: this.contentService.resolveText(p.title),
+        shortText: this.contentService.resolveText(p.shortText),
+        ...p.colors,
+        figures: [...p.previewImages]
+          .sort((a, b) => a.order - b.order)
+          .slice(0, MAX_FIGURES)
+          .map(img => img.hasBg === false
+            ? { src: cloudinaryCutout(img.url, IMAGE_WIDTH.figure), card: false }
+            : { src: cloudinaryResized(img.url, IMAGE_WIDTH.figure), card: true }),
+      })));
 
-  /** Fasce affiancate a gruppi di 3 al massimo, senza lasciarne una sola in fondo (4 = 2+2) */
+  /** Libri affiancati a gruppi di 3 al massimo, senza lasciarne uno solo in fondo (4 = 2+2) */
   rows: Signal<Collaboration[][]> = computed(() => {
     const list = [...this.collaborations()];
     const rows: Collaboration[][] = [];

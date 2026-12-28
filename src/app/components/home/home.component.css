@@ -69,6 +69,11 @@
 }
 
 /* ═══ Collaborazioni ═══ */
+/* L'ombra a terra dei libri esce dallo schermo del telefono: senza taglio allargherebbe la pagina */
+.collab {
+  overflow-x: clip;
+}
+
 .collab-head {
   display: flex;
   flex-wrap: wrap;
@@ -79,109 +84,24 @@
 }
 
 .collab-head .lead {
-  max-width: 24ch;
+  max-width: 22ch;
 }
 
-.lanes {
+.shelf {
+  --gap: clamp(8px, 1.8vw, 34px);
   display: flex;
-  height: clamp(560px, 88svh, 860px);
+  justify-content: space-evenly;
+  padding: 0 calc(var(--gutter) * 0.5);
 }
 
-.lane {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  flex: 1 1 0;
-  flex-direction: column;
-  min-width: 0;
-  padding: clamp(24px, 3vw, 48px);
-  background: var(--back);
-  overflow: hidden;
-  transition: flex-grow 0.8s var(--ease-out);
+.shelf + .shelf {
+  margin-top: clamp(40px, 8vh, 90px);
 }
 
-/* Il secondo colore del progetto sale dal basso come una goccia */
-.lane::before {
-  content: '';
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  z-index: -1;
-  width: 260vmax;
-  aspect-ratio: 1;
-  margin-left: -130vmax;
-  border-radius: 50%;
-  background: var(--front);
-  transform: translateY(50%) scale(0);
-  transition: transform 0.9s var(--ease-out);
-}
-
-.lane:focus-visible {
-  outline-offset: -8px;
-}
-
-.lane-text {
-  display: block;
-}
-
-.lane-text .title {
-  display: block;
-  font-size: clamp(2.2rem, 4.2vw, 4rem);
-}
-
-.lane-sub {
-  display: block;
-  margin-top: 10px;
-}
-
-.collage {
-  position: relative;
-  flex: 1;
-  width: min(100%, 520px);
-  margin: 26px auto 18px;
-}
-
-.piece {
-  position: absolute;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transform: rotate(var(--tilt));
-  transition: transform 0.7s var(--delay) var(--ease-spring);
-}
-
-.piece img {
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: auto;
-  filter: drop-shadow(0 6px 8px rgb(38 36 84 / 0.24));
-}
-
-.piece.card img {
-  padding: 7px;
-  background: #fff;
-  filter: none;
-  box-shadow: var(--shadow-sheet);
-}
-
-@media (hover: hover) {
-  .lane:hover {
-    flex-grow: 1.4;
-  }
-
-  .lane:hover::before {
-    transform: translateY(50%) scale(1);
-  }
-
-  .lane:hover .piece {
-    transform: translate(var(--dx), var(--dy)) rotate(var(--tilt-to)) scale(1.07);
-  }
-
-  .lane:hover .link {
-    background-size: 0 1.5px;
-    background-position: 100% 100%;
-  }
+/* 0.8 dello spazio disponibile: attorno ai libri resta aria (--books = quanti sono nella riga) */
+.volume {
+  flex: none;
+  width: calc(0.8 * min(620px, 62svh, (100% - var(--gap) * (var(--books) - 1)) / var(--books)));
 }
 
 /* ═══ Chi sono ═══ */
@@ -241,19 +161,18 @@
     justify-self: center;
   }
 
-  .lanes {
+  .shelf {
     flex-direction: column;
-    height: auto;
+    align-items: center;
+    gap: 36px;
   }
 
-  .lane {
-    flex: none;
+  .shelf + .shelf {
+    margin-top: 36px;
   }
 
-  .collage {
-    flex: none;
-    width: min(100%, 440px);
-    aspect-ratio: 1;
+  .volume {
+    width: min(100%, 480px);
   }
 
   .about {
