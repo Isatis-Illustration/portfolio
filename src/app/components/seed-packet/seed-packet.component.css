@@ -1,0 +1,213 @@
+/* Tutte le misure sono in --u: un centesimo della larghezza, la stessa unità dei viewBox (100 x 130) */
+:host {
+  display: block;
+  container-type: inline-size;
+  /* gli z-index qui sotto valgono solo dentro la bustina: fuori, il menu resta sopra */
+  isolation: isolate;
+}
+
+span {
+  display: block;
+}
+
+.scene {
+  --u: 1cqw;
+  --leaf: color-mix(in oklab, var(--color-salvia-2), var(--color-inchiostro) 34%);
+  position: relative;
+  height: calc(130 * var(--u));
+}
+
+svg {
+  overflow: visible;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.top {
+  z-index: 200;
+}
+
+/* ═══ Bustina ═══ */
+.paper {
+  fill: var(--back);
+}
+
+/* Carta bianca: l'interno e le fibre lungo lo strappo */
+.fiber {
+  fill: #fffdf8;
+}
+
+/* Dentro è sempre più buio */
+.gloom {
+  fill: rgb(38 36 84 / 0.24);
+}
+
+.ground {
+  position: absolute;
+  top: calc(122.6 * var(--u));
+  left: calc(8 * var(--u));
+  width: calc(84 * var(--u));
+  height: calc(10 * var(--u));
+  background: radial-gradient(closest-side, rgb(38 36 84 / 0.46) 20%, transparent);
+}
+
+/* I lati girano verso dietro: la bustina è un po' gonfia */
+.puff {
+  --shade: rgb(38 36 84 / 0.13);
+  position: absolute;
+  z-index: 200;
+  top: calc(79 * var(--u));
+  left: calc(18 * var(--u));
+  width: calc(64 * var(--u));
+  height: calc(47 * var(--u));
+  background: linear-gradient(90deg, var(--shade), transparent 11%, transparent 89%, var(--shade));
+  mask: linear-gradient(transparent, #000 14%);
+}
+
+/* La cucitura della vecchia bustina di feltro, nel colore scelto dall'app */
+.seam,
+.vein {
+  fill: none;
+  stroke: var(--stitch);
+  stroke-width: 0.5;
+  stroke-linecap: round;
+  stroke-dasharray: 0.3 1.9;
+}
+
+.vein {
+  stroke-width: 0.4;
+  stroke-dasharray: 0.2 1.3;
+}
+
+.seed {
+  fill: var(--color-inchiostro);
+}
+
+/* ═══ Pianta ═══ */
+.stalk {
+  fill: none;
+  stroke: var(--leaf);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+}
+
+.thin {
+  stroke-width: 0.5;
+}
+
+.leaf,
+.calyx {
+  fill: var(--leaf);
+}
+
+.woad {
+  fill: var(--color-fiore);
+}
+
+.bloom {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  transform: translate(calc(var(--x, 50) * var(--u)), calc(var(--y, 90) * var(--u))) rotate(var(--turn, 0deg));
+}
+
+.bloom img {
+  position: absolute;
+  left: calc(var(--w) / -2 * var(--u));
+  bottom: calc(var(--seat) * var(--u));
+  width: calc(var(--w) * var(--u));
+  max-width: none;
+  height: calc(var(--h) * var(--u));
+  object-fit: contain;
+  transform: scale(var(--open, 0));
+  transform-origin: 50% 100%;
+}
+
+/* Le foto stanno più su: i petali devono coprire solo il margine bianco */
+.card img {
+  bottom: calc((var(--seat) + 3) * var(--u));
+  padding: calc(1.4 * var(--u));
+  background: #fff;
+}
+
+.cup {
+  position: absolute;
+  width: calc(var(--cup) * var(--u));
+  height: calc(var(--cup) * var(--u));
+}
+
+/* Chiusi formano il bocciolo, poi si aprono attorno al calice */
+.petal {
+  fill: var(--front);
+  transform: rotate(calc(var(--a) * (0.14 + 0.86 * var(--open, 0)))) scale(var(--bud, 0));
+}
+
+.deep {
+  fill: color-mix(in oklab, var(--front), var(--color-inchiostro) 16%);
+}
+
+.calyx {
+  transform: scale(var(--bud, 0));
+}
+
+/* ═══ Etichetta da quaderno ═══ */
+/* Ancorata al fondo della bustina: se il testo va a capo cresce verso l'alto */
+.label {
+  --go: max(0.84rem, calc(3.5 * var(--u)));
+  position: absolute;
+  z-index: 201;
+  bottom: calc(6 * var(--u) + 0.96 * var(--go));
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: calc(57 * var(--u));
+  min-height: calc(32 * var(--u));
+  padding: calc(4 * var(--u)) calc(2.5 * var(--u)) calc(6.5 * var(--u));
+  border: 0 solid;
+  border-image: url("../../../assets/etichetta.svg") 10 fill / calc(5 * var(--u));
+  text-align: center;
+  filter: drop-shadow(0 calc(0.4 * var(--u)) calc(0.7 * var(--u)) rgb(38 36 84 / 0.22));
+  transform: translateX(-50%);
+}
+
+.title {
+  font-size: calc(var(--size) * var(--u));
+  line-height: 0.94;
+}
+
+.text {
+  margin-top: calc(1.4 * var(--u));
+  font-size: max(0.84rem, calc(3.9 * var(--u)));
+  line-height: 1.2;
+}
+
+/* Invito a entrare: bottone a cavallo del bordo dell'etichetta */
+.go {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  padding: 0.42em 1.1em 0.5em;
+  border-radius: 99px;
+  background: var(--color-inchiostro);
+  color: #fff;
+  font-size: var(--go);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  transform: translate(-50%, 50%);
+  transition: transform 0.35s var(--ease-spring);
+}
+
+@media (hover: hover) {
+  :host-context(a:hover) .go {
+    transform: translate(-50%, calc(50% - 3px));
+  }
+}

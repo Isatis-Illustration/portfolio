@@ -19,6 +19,12 @@ Il vecchio sito è su main: "git show main:<file>" per rivedere il codice di pri
            scorrendo si aprono e le figure si alzano in piedi.
     Deciso: solo collaborazioni in Home, al posto delle fasce colorate. I progetti personali tengono i loro libri.
     Resta: l'app cloudinary-uploader mostra ancora l'anteprima a bustina.
+    In prova: bustina di semi (components/seed-packet). La spunta in alto accanto a IT/EN, solo in Home, cambia
+          tutte le collaborazioni da libro pop-up a bustina e viceversa.
+    DA DECIDERE: libro pop-up o bustina di semi? Poi togliere la spunta (cover-trial.ts, .trial in
+                 navigation) e l'altro (seed-packet + bouquet.ts, oppure popup-book + popup-stage.ts).
+                 Se resta la bustina, aggiornare BACKEND_CONTRACT.md:
+                 colors.back = bustina, colors.front = fiori.
 
 [ ] 3. Sezione collaborazioni in profilo: allineare quella di prima con nuovo design
     Dove: src/app/components/profile. Prima: git show main:src/app/components/profile/profile.component.html (righe 60-84).

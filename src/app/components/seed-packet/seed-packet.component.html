@@ -1,0 +1,86 @@
+<span class="scene">
+  <span class="ground"></span>
+
+  <!-- Dietro: l'interno della bustina, gli steli, i rametti di guado -->
+  <svg class="layer" viewBox="0 0 100 130" aria-hidden="true">
+    <path #lining class="fiber" />
+    @for (y of [2, 3.6, 5.2]; track y) {
+      <path #lining class="gloom" [attr.transform]="'translate(0 ' + y + ')'" />
+    }
+    @for (s of stems(); track $index) {
+      <g #stem>
+        <path class="stalk" />
+        @for (leaf of s.leaves; track $index) {
+          <g transform="scale(0)">
+            <path class="leaf" [attr.d]="leafShape" />
+            <path class="vein" d="M1.6,0H10.4" />
+          </g>
+        }
+        @if ($index >= blooms().length) {
+          <g transform="scale(0)">
+            <path class="stalk thin" [attr.d]="pedicels" />
+            @for (f of florets; track $index) {
+              <path class="woad" [attr.transform]="f" [attr.d]="floretShape" />
+            }
+          </g>
+        }
+      </g>
+    }
+  </svg>
+
+  <!-- Fiori: la figura sta tra i petali dietro e quelli davanti -->
+  @for (b of blooms(); track $index) {
+    <span #bloom class="bloom" [class.card]="b.card" [style.--w]="b.w" [style.--h]="b.h" [style.--cup]="b.cup" [style.z-index]="b.z">
+      <svg class="cup" viewBox="0 0 1 1" aria-hidden="true">
+        @for (a of [-48, 48, -20, 20]; track a) {
+          <path class="petal deep" [style.--a]="a + 'deg'" d="M0,0C-4.6,-3 -5.6,-9.4 0,-14.4C5.6,-9.4 4.6,-3 0,0Z" />
+        }
+      </svg>
+      <img [src]="b.src" alt="" loading="lazy" draggable="false" (load)="onImage(b.src, $event)" (error)="onImage(b.src)" />
+      <svg class="cup" viewBox="0 0 1 1" aria-hidden="true">
+        @for (a of [-66, 66, -27, 27]; track a) {
+          <g class="petal" [style.--a]="a + 'deg'">
+            <path d="M0,0C-4,-2 -5,-7 0,-11C5,-7 4,-2 0,0Z" />
+            <path class="vein" d="M0,-4.4V-8.6" />
+          </g>
+        }
+        <path class="calyx" d="M-2.7,-2.8C-2.5,.6 -1,1.8 0,1.8C1,1.8 2.5,.6 2.7,-2.8L1.3,-1.5L0,-3.2L-1.3,-1.5Z" />
+      </svg>
+    </span>
+  }
+
+  <!-- Davanti: la bustina, le foglie che ricadono sul bordo, la striscia che si strappa, i semi -->
+  <svg class="layer top" viewBox="0 0 100 130" aria-hidden="true">
+    <path #fiber class="fiber" />
+    <path #body class="paper" />
+    <path class="seam" d="M19.9,85V123.6H80.1V85" />
+    @for (f of fringe; track $index) {
+      <g #fringe>
+        <path class="leaf" [attr.d]="leafShape" />
+        <path class="vein" d="M1.6,0H10.4" />
+      </g>
+    }
+    <g #strip>
+      <path class="fiber" fill-rule="evenodd" />
+      <path class="paper" fill-rule="evenodd" />
+    </g>
+    @for (s of seeds; track $index) {
+      <g #seed>
+        <path class="seed" d="M0,-1.7C1,-.8 1.1,1 0,1.2C-1.1,1 -1,-.8 0,-1.7Z" />
+      </g>
+    }
+    @for (s of sprouts; track $index) {
+      <g #sprout>
+        <path class="stalk thin" d="M0,0C.5,-1.8 -.4,-3 0,-4.6" />
+        <path class="leaf" d="M0,-4.4C-2.6,-3.6 -4.4,-5 -4.6,-7.2C-2.2,-7.8 -.4,-6.6 0,-4.4C.3,-6.4 1.6,-7.9 3.8,-7.6C4,-5.6 2.4,-3.8 0,-4.4Z" />
+      </g>
+    }
+  </svg>
+  <span class="puff"></span>
+
+  <span class="label">
+    <strong class="title" [style.--size]="titleSize()">{{ title() }}</strong>
+    <span class="text">{{ text() }}</span>
+    <span class="go">{{ cta() }}</span>
+  </span>
+</span>

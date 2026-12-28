@@ -11,7 +11,9 @@ import { DyeService, GROUND } from '../../services/dye.service';
 import { DyeDirective } from '../../directives/dye.directive';
 import { LeporelloComponent, PANEL_RATIO } from '../leporello/leporello.component';
 import { PopupBookComponent, PopupFigure } from '../popup-book/popup-book.component';
+import { SeedPacketComponent } from '../seed-packet/seed-packet.component';
 import { MAX_FIGURES } from '../../services/popup-stage';
+import { CoverTrialService } from '../../services/cover-trial';
 import { cloudinaryCutout, cloudinaryResized, IMAGE_WIDTH } from '../../services/cloudinary-image';
 
 /** Opere passate al leporello: ne usa quante ne servono per la larghezza dello schermo */
@@ -33,7 +35,7 @@ interface Collaboration {
 
 @Component({
   selector: 'app-home',
-  imports: [CommonModule, RouterLink, TranslatePipe, LeporelloComponent, PopupBookComponent, DyeDirective],
+  imports: [CommonModule, RouterLink, TranslatePipe, LeporelloComponent, PopupBookComponent, SeedPacketComponent, DyeDirective],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
 })
@@ -75,6 +77,9 @@ export class HomeComponent {
   heroWall = signal<string | null>(null);
 
   // ── Collaborazioni (GET /portfolio) ──
+
+  /** Prova: bustina di semi al posto del libro pop-up */
+  readonly seeds = inject(CoverTrialService).seeds;
 
   /** Libro cliccato: è quello in cui si entra (view transition) */
   leaving = signal<string | null>(null);

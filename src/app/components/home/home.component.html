@@ -28,7 +28,8 @@
   </div>
 </section>
 
-<!-- ═══ Collaborazioni: un libro pop-up per cliente, nei colori scelti dall'app ═══
+<!-- ═══ Collaborazioni: un libro pop-up per cliente, nei colori scelti dall'app
+     (prova: con la spunta in alto diventano bustine di semi, vedi cover-trial.ts) ═══
      Senza collaborazioni la sezione sparisce -->
 <section #collabSection *ngIf="collaborations().length" class="collab" [appDye]="ground.pesca">
   <header class="collab-head">
@@ -40,8 +41,13 @@
     <a *ngFor="let c of row" class="volume" [routerLink]="['/project', c.key]" [style.--back]="c.back"
       [style.--front]="c.front" [style.--stitch]="c.stitch" (click)="leaving.set(c.key)"
       [style.view-transition-name]="leaving() === c.key ? 'libro' : null">
-      <app-popup-book [figures]="c.figures" [title]="c.title" [text]="c.shortText"
-        [cta]="'EXPLORE_PROJECT' | translate"></app-popup-book>
+      @if (seeds()) {
+        <app-seed-packet [figures]="c.figures" [title]="c.title" [text]="c.shortText"
+          [cta]="'EXPLORE_PROJECT' | translate"></app-seed-packet>
+      } @else {
+        <app-popup-book [figures]="c.figures" [title]="c.title" [text]="c.shortText"
+          [cta]="'EXPLORE_PROJECT' | translate"></app-popup-book>
+      }
     </a>
   </div>
 </section>

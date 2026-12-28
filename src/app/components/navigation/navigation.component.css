@@ -44,6 +44,28 @@
   background: rgb(255 255 255 / 0.55);
 }
 
+/* Prova, da togliere dopo la scelta (cover-trial.ts) */
+.trial {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 99px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.trial:hover {
+  background: rgb(255 255 255 / 0.55);
+}
+
+.trial input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-inchiostro);
+}
+
 /* ── Linguette ── */
 .tabs {
   position: fixed;

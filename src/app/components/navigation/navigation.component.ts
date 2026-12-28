@@ -6,6 +6,7 @@ import { SafeHtml } from '@angular/platform-browser';
 import { filter, map } from 'rxjs';
 import { ButtonService } from '../../services/button.service';
 import { IconService } from '../../services/icon.service';
+import { CoverTrialService } from '../../services/cover-trial';
 import { TranslatePipe } from '../../pipes/translate.pipe';
 import { LanguageButtonComponent } from '../language-button/language-button.component';
 import { CustomButton } from '../../services/models/models';
@@ -32,6 +33,9 @@ export class NavigationComponent {
   instagram = environment.user.instagram;
 
   menuOpen = signal(false);
+
+  /** Prova: spunta che cambia l'aspetto delle collaborazioni in Home */
+  readonly seeds = inject(CoverTrialService).seeds;
 
   private url: Signal<string> = toSignal(
     this.router.events.pipe(filter(e => e instanceof NavigationEnd), map(() => this.router.url)),
