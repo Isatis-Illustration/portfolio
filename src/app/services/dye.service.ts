@@ -1,5 +1,6 @@
-import { Injectable, Signal, signal, WritableSignal } from '@angular/core';
+import { inject, Injectable, Signal, signal, WritableSignal } from '@angular/core';
 import { cloudinaryThumb } from './cloudinary-image';
+import { ThemeService } from './theme.service';
 
 /** Una tinta presa da un'opera: il colore vero e lo stesso schiarito a pastello, per lo sfondo */
 export interface Swatch {
@@ -29,15 +30,8 @@ export interface Point {
   y: number;
 }
 
-/** Sfondi fissi delle pagine senza un'opera in primo piano (vedi @theme in styles.css) */
-export const GROUND = {
-  petalo: 'oklch(0.89 0.058 5)',
-  pesca: 'oklch(0.905 0.062 58)',
-  burro: 'oklch(0.94 0.075 98)',
-  salvia: 'oklch(0.9 0.05 152)',
-  cielo: 'oklch(0.9 0.04 236)',
-  glicine: 'oklch(0.875 0.055 298)',
-} as const;
+/** Colore del sito: è lo sfondo di tutte le pagine tranne dettaglio e viewer (vedi @theme in styles.css) */
+export const SITE_GROUND = 'var(--color-sfondo)';
 
 /** Ampiezza (gradi) di un settore dell'istogramma delle tinte */
 const HUE_BIN = 10;
@@ -55,8 +49,9 @@ const MIN_SWATCH = 0.015;
 const POINTER_MEMORY = 1500;
 
 /**
- * "Tintura" del sito. L'Isatis tinctoria (guado) è la pianta da cui si estrae il blu: qui è ogni
- * illustrazione a tingere la pagina.
+ * "Tintura" del sito. L'Isatis tinctoria (guado) è la pianta da cui si estrae il blu: qui è
+ * l'illustrazione aperta nel dettaglio a tingere la pagina (e nel viewer il colore del progetto).
+ * Le altre pagine hanno tutte SITE_GROUND, a cui si torna uscendo (vedi ShellComponent).
  *
  * - `request(urls)` legge le tinte delle opere da una miniatura di 80px; i risultati arrivano in `dyes`.
  * - `drop(color)` fa cadere una goccia: il colore si allarga sullo sfondo (vedi DyeCanvasComponent).
@@ -68,14 +63,15 @@ const POINTER_MEMORY = 1500;
 export class DyeService {
 
   /** Colore già asciutto, sotto le macchie in movimento */
-  readonly ground: WritableSignal<string> = signal(GROUND.cielo);
+  readonly ground: WritableSignal<string> = signal(SITE_GROUND);
   readonly drops: WritableSignal<Drop[]> = signal([]);
 
   private readonly _dyes: WritableSignal<Record<string, ArtworkDye>> = signal({});
   readonly dyes: Signal<Record<string, ArtworkDye>> = this._dyes.asReadonly();
 
+  private theme: ThemeService = inject(ThemeService);
   private pending = new Map<string, Promise<ArtworkDye>>();
-  private target: string = GROUND.cielo;
+  private target: string = SITE_GROUND;
   private nextId = 0;
   private lastPointer: (Point & { time: number }) | null = null;
 
@@ -91,6 +87,11 @@ export class DyeService {
     this.target = color;
     const { x, y } = from ?? this.origin();
     this.drops.update(list => [...list.slice(-3), { id: this.nextId++, color, x, y }]);
+  }
+
+  /** Il colore come si vede davvero: con il tema scuro la parete è la stessa tinta, ma di notte */
+  shown(color: string): string {
+    return this.theme.dark() && color !== SITE_GROUND ? `oklch(from ${color} 0.31 calc(c * 1.05) h)` : color;
   }
 
   /** La macchia ha coperto lo schermo: diventa il fondo e quelle sotto spariscono */
@@ -128,7 +129,7 @@ export class DyeService {
   }
 }
 
-const FALLBACK: ArtworkDye = { ratio: 0.8, wall: GROUND.glicine, swatches: [] };
+const FALLBACK: ArtworkDye = { ratio: 0.8, wall: SITE_GROUND, swatches: [] };
 
 function readPixels(url: string): Promise<ImageData> {
   return new Promise((resolve, reject) => {

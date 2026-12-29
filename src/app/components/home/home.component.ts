@@ -7,21 +7,17 @@ import { TranslatePipe } from '../../pipes/translate.pipe';
 import { ContentService } from '../../services/content.service';
 import { Content } from '../../services/models/models';
 import { Type } from '../../services/models/enums';
-import { DyeService, GROUND } from '../../services/dye.service';
-import { DyeDirective } from '../../directives/dye.directive';
+import { DyeService } from '../../services/dye.service';
 import { LeporelloComponent, PANEL_RATIO } from '../leporello/leporello.component';
-import { PopupBookComponent, PopupFigure } from '../popup-book/popup-book.component';
-import { SeedPacketComponent } from '../seed-packet/seed-packet.component';
-import { MAX_FIGURES } from '../../services/popup-stage';
-import { CoverTrialService } from '../../services/cover-trial';
+import { SkyToggleComponent } from '../sky-toggle/sky-toggle.component';
+import { PastelFigure, PastelPouchComponent } from '../pastel-pouch/pastel-pouch.component';
+import { MAX_FIGURES } from '../../services/pastel-fan';
 import { cloudinaryCutout, cloudinaryResized, IMAGE_WIDTH } from '../../services/cloudinary-image';
 
 /** Opere passate al leporello: ne usa quante ne servono per la larghezza dello schermo */
 const BOOK_PAGES = 13;
 /** Scarto massimo dalle proporzioni della pagina: oltre, l'opera verrebbe tagliata troppo */
 const RATIO_TOLERANCE = 0.06;
-/** L'opera deve restare in primo piano almeno questo tempo (ms) per tingere la pagina */
-const DYE_DELAY = 150;
 
 interface Collaboration {
   key: string;
@@ -30,12 +26,12 @@ interface Collaboration {
   back: string;
   front: string;
   stitch: string;
-  figures: PopupFigure[];
+  figures: PastelFigure[];
 }
 
 @Component({
   selector: 'app-home',
-  imports: [CommonModule, RouterLink, TranslatePipe, LeporelloComponent, PopupBookComponent, SeedPacketComponent, DyeDirective],
+  imports: [CommonModule, RouterLink, TranslatePipe, LeporelloComponent, PastelPouchComponent, SkyToggleComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
 })
@@ -44,8 +40,6 @@ export class HomeComponent {
   private router: Router = inject(Router);
   private contentService: ContentService = inject(ContentService);
   private dye: DyeService = inject(DyeService);
-
-  readonly ground = GROUND;
 
   private collabSection = viewChild<ElementRef<HTMLElement>>('collabSection');
 
@@ -74,14 +68,10 @@ export class HomeComponent {
   /** id e non oggetto: cambiando lingua il titolo si aggiorna */
   private focusedId = signal<number | null>(null);
   focused: Signal<Content | undefined> = computed(() => this.bookWorks().find(c => c.id === this.focusedId()));
-  heroWall = signal<string | null>(null);
 
   // ── Collaborazioni (GET /portfolio) ──
 
-  /** Prova: bustina di semi al posto del libro pop-up */
-  readonly seeds = inject(CoverTrialService).seeds;
-
-  /** Libro cliccato: è quello in cui si entra (view transition) */
+  /** Bustina cliccata: è quella in cui si entra (view transition) */
   leaving = signal<string | null>(null);
 
   collaborations: Signal<Collaboration[]> = computed(() =>
@@ -101,7 +91,7 @@ export class HomeComponent {
             : { src: cloudinaryResized(img.url, IMAGE_WIDTH.figure), card: true }),
       })));
 
-  /** Libri affiancati a gruppi di 3 al massimo, senza lasciarne uno solo in fondo (4 = 2+2) */
+  /** Bustine affiancate a gruppi di 3 al massimo, senza lasciarne una sola in fondo (4 = 2+2) */
   rows: Signal<Collaboration[][]> = computed(() => {
     const list = [...this.collaborations()];
     const rows: Collaboration[][] = [];
@@ -130,14 +120,6 @@ export class HomeComponent {
 
     effect(() => {
       this.dye.request(this.illustrations().map(c => c.imageUrl));
-    });
-
-    effect(onCleanup => {
-      const url = this.focused()?.imageUrl;
-      const wall = url && this.dye.dyes()[url]?.wall;
-      if (!wall) return;
-      const timer = setTimeout(() => this.heroWall.set(wall), DYE_DELAY);
-      onCleanup(() => clearTimeout(timer));
     });
   }
 

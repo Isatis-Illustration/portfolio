@@ -1,15 +1,22 @@
 @import "tailwindcss";
+/* Tailwind cerca classi in tutto il progetto: le versioni archiviate non devono finire nel sito */
+@source not "../archivio";
 
 /* ═══════════════════════════════════════════
    TEMA
-   Inchiostro indaco (il guado, Isatis tinctoria) su pastelli tutti alla stessa luce.
-   Lo sfondo vero e proprio lo decide DyeService: gli stessi valori sono in GROUND (dye.service.ts).
+   Inchiostro indaco (il guado, Isatis tinctoria) su un fondo unico per tutto il sito, con il motivo
+   del vecchio sito. Le collaborazioni in Home hanno una fascia di un altro colore.
+   Per provare altri colori c'è la palette di debug (components/debug-palette), solo con "npm start".
    ═══════════════════════════════════════════ */
 @theme {
   --color-inchiostro: #262454;
-  --color-inchiostro-soft: #4b4977;
+  --color-inchiostro-soft: color-mix(in oklab, var(--color-inchiostro), white 20%);
   --color-carta: #ffffff;
   --color-fiore: oklch(0.87 0.155 95);
+
+  --color-sfondo: #fff8e1;
+  --color-collab: #fff2c8;
+  --color-motivo: #ffd54f;
 
   --color-petalo: oklch(0.89 0.058 5);
   --color-pesca: oklch(0.905 0.062 58);
@@ -18,30 +25,109 @@
   --color-cielo: oklch(0.9 0.04 236);
   --color-glicine: oklch(0.875 0.055 298);
 
-  /* Versioni un tono sotto, per ciò che sta sopra lo sfondo (linguette, menu) */
-  --color-petalo-2: oklch(0.83 0.09 5);
-  --color-pesca-2: oklch(0.85 0.092 58);
-  --color-burro-2: oklch(0.9 0.115 96);
-  --color-salvia-2: oklch(0.85 0.07 150);
-  --color-cielo-2: oklch(0.835 0.065 238);
-  --color-glicine-2: oklch(0.81 0.085 298);
+  /* Le tinte di ciò che sta sopra lo sfondo (linguette, menu, francobollo) */
+  --color-petalo-2: #fecdd8;
+  --color-pesca-2: #ffc9a3;
+  --color-burro-2: #f4de82;
+  --color-salvia-2: #b6ecc0;
+  --color-cielo-2: #d1edff;
+  --color-glicine-2: #e2d6ff;
 
   /* Ysabeau è "Isabella" in francese antico; Infant è il taglio per i libri per bambini */
   --font-testo: 'Ysabeau Infant', 'Gill Sans', 'Trebuchet MS', sans-serif;
+  /* I titoli del vecchio sito. Ha un solo peso */
+  --font-titoli: 'Barriecito', cursive, system-ui;
 }
 
 :root {
+  /* Quanto si vede il motivo di sfondo (0-1) */
+  --motivo-forza: 0.15;
   --gutter: clamp(18px, 4.4vw, 72px);
+  /* Margine laterale che tiene il contenuto entro --pagina e centrato. Solo nei padding di blocchi larghi quanto lo
+     schermo: la percentuale è la larghezza di chi li contiene */
+  --pagina: 1240px;
+  --lato: max(var(--gutter), (100% - var(--pagina)) / 2);
   /* Spazio occupato in basso dalle linguette */
-  --tabs: 56px;
-  --shadow-sheet: 0 1px 2px rgb(38 36 84 / 0.12), 0 18px 40px -14px rgb(38 36 84 / 0.38);
+  --tabs: 52px;
+  /* Colore delle ombre, da usare con rgb(var(--ombra) / quanto) */
+  --ombra: 38 36 84;
+  --shadow-sheet: 0 1px 2px rgb(var(--ombra) / 0.12), 0 18px 40px -14px rgb(var(--ombra) / 0.38);
+  /* Inchiostro su carta o su una tinta chiara: resta scuro anche di notte (vedi .su-carta) */
+  --inchiostro-carta: var(--color-inchiostro);
+  /* Testo sopra una campitura d'inchiostro (pulsanti) */
+  --sopra-inchiostro: #ffffff;
+  --fondo-footer: var(--color-inchiostro);
+  /* Quanto sono forti i veli bianchi sopra lo sfondo, e il velo pieno al passaggio del mouse */
+  --velo: 1;
+  --velo-pieno: #ffffff;
+  /* Filtro sulla firma, che è un'immagine color inchiostro */
+  --firma: none;
   --ease-out: cubic-bezier(0.2, 0.75, 0.2, 1);
   --ease-spring: cubic-bezier(0.34, 1.5, 0.64, 1);
 }
 
+/* ═══════════════════════════════════════════
+   TEMA SCURO
+   La notte è una tinta di guado: sfondo indaco, testo color crema. La carta resta bianca (molte opere hanno
+   il fondo bianco) e fogli, cartolina, bustine e linguette tengono l'inchiostro scuro. Si accende dal sole in Home (vedi ThemeService).
+   ═══════════════════════════════════════════ */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-inchiostro: #f6ecd0;
+  --color-inchiostro-soft: color-mix(in oklab, var(--color-inchiostro), var(--color-sfondo) 22%);
+  --color-sfondo: #211f4b;
+  --color-collab: #2b2961;
+  --color-motivo: #9a93f0;
+
+  --color-petalo-2: oklch(0.79 0.085 5);
+  --color-pesca-2: oklch(0.8 0.09 58);
+  --color-burro-2: oklch(0.84 0.1 95);
+  --color-salvia-2: oklch(0.81 0.075 152);
+  --color-cielo-2: oklch(0.81 0.065 236);
+  --color-glicine-2: oklch(0.78 0.085 298);
+
+  --motivo-forza: 0.13;
+  --ombra: 8 6 30;
+  --inchiostro-carta: #262454;
+  --sopra-inchiostro: #211f4b;
+  --fondo-footer: #151334;
+  --velo: 0.18;
+  --velo-pieno: rgb(255 255 255 / 0.24);
+  --firma: brightness(0) invert(0.94) sepia(0.22);
+}
+
+.su-carta,
+.sheet:not(.no-card) {
+  --color-inchiostro: var(--inchiostro-carta);
+  --color-inchiostro-soft: color-mix(in oklab, var(--inchiostro-carta), white 20%);
+  --sopra-inchiostro: #ffffff;
+  color: var(--color-inchiostro);
+}
+
+/* Tramonto: registrate come colori, le variabili sfumano da un tema all'altro invece di scattare */
+@property --color-inchiostro { syntax: '<color>'; inherits: true; initial-value: #262454; }
+@property --color-sfondo { syntax: '<color>'; inherits: true; initial-value: #fff8e1; }
+@property --color-collab { syntax: '<color>'; inherits: true; initial-value: #fff2c8; }
+@property --color-motivo { syntax: '<color>'; inherits: true; initial-value: #ffd54f; }
+@property --sopra-inchiostro { syntax: '<color>'; inherits: true; initial-value: #ffffff; }
+@property --fondo-footer { syntax: '<color>'; inherits: true; initial-value: #262454; }
+@property --velo { syntax: '<number>'; inherits: true; initial-value: 1; }
+
+/* La durata è DUSK_MS in theme.service.ts */
+:root[data-dusk] {
+  transition: 1.3s ease-in-out;
+  transition-property: --color-inchiostro, --color-sfondo, --color-collab, --color-motivo,
+    --sopra-inchiostro, --fondo-footer, --velo;
+}
+
+/* Le transizioni proprie dei pezzi inseguirebbero il colore che cambia, arrivando in ritardo */
+[data-dusk] :is(.btn, .lang span, .top-icon) {
+  transition: none !important;
+}
+
 html {
   height: 100%;
-  background-color: var(--color-cielo);
+  background-color: var(--color-sfondo);
   scrollbar-width: thin;
   scrollbar-color: var(--color-inchiostro) transparent;
 }
@@ -49,7 +135,7 @@ html {
 body {
   min-height: 100%;
   font-family: var(--font-testo);
-  font-size: 1.1875rem;
+  font-size: 1.125rem;
   font-weight: 500;
   line-height: 1.5;
   color: var(--color-inchiostro);
@@ -58,7 +144,7 @@ body {
 
 ::selection {
   background-color: var(--color-inchiostro);
-  color: var(--color-burro);
+  color: var(--sopra-inchiostro);
 }
 
 :focus-visible {
@@ -71,25 +157,25 @@ body {
    TIPOGRAFIA
    ═══════════════════════════════════════════ */
 .display {
-  font-size: clamp(3.4rem, 11.5vw, 11rem);
-  font-weight: 300;
-  line-height: 0.88;
-  letter-spacing: -0.045em;
+  font-family: var(--font-titoli);
+  font-size: clamp(2.3rem, 5vw, 4.25rem);
+  font-weight: 400;
+  line-height: 1.02;
   text-wrap: balance;
 }
 
 .title {
-  font-size: clamp(2.4rem, 5.6vw, 5.2rem);
-  font-weight: 300;
-  line-height: 0.96;
-  letter-spacing: -0.035em;
+  font-family: var(--font-titoli);
+  font-size: clamp(1.75rem, 3vw, 2.6rem);
+  font-weight: 400;
+  line-height: 1.04;
   text-wrap: balance;
 }
 
 .lead {
-  font-size: clamp(1.3rem, 1.9vw, 1.75rem);
+  font-size: clamp(1.1875rem, 1.4vw, 1.375rem);
   font-weight: 400;
-  line-height: 1.36;
+  line-height: 1.42;
   text-wrap: pretty;
 }
 
@@ -100,12 +186,12 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.6em;
-  min-height: 52px;
-  padding: 0.55em 1.5em 0.62em;
+  min-height: 46px;
+  padding: 0.45em 1.4em 0.52em;
   border-radius: 999px;
   background: var(--color-inchiostro);
-  color: #fff;
-  font-size: 1.2rem;
+  color: var(--sopra-inchiostro);
+  font-size: 1.0625rem;
   font-weight: 600;
   cursor: pointer;
   transition: transform 0.35s var(--ease-spring), background-color 0.25s ease, color 0.25s ease;
@@ -126,12 +212,12 @@ body {
 }
 
 .btn-light {
-  background: rgb(255 255 255 / 0.65);
+  background: rgb(255 255 255 / calc(0.65 * var(--velo)));
   color: var(--color-inchiostro);
 }
 
 .btn-light:hover {
-  background: #fff;
+  background: var(--velo-pieno);
 }
 
 /* Link con la sottolineatura che si ritira e torna */
@@ -180,6 +266,22 @@ body {
   100% { transform: scale(1); opacity: 0; }
 }
 
+/* Attesa di una singola immagine: sempre visibile, al contrario della goccia che tra un giro e l'altro sparisce */
+.spinner {
+  width: 46px;
+  aspect-ratio: 1;
+  border: 4px solid;
+  /* una dichiarazione sola: Tailwind sposta color-mix in un @supports più in basso, che coprirebbe un border-top-color a parte */
+  border-color: var(--color-inchiostro) var(--spento) var(--spento);
+  --spento: color-mix(in oklab, var(--color-inchiostro) 16%, transparent);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(1turn); }
+}
+
 /* ═══════════════════════════════════════════
    PASSAGGI DI PAGINA (View Transitions)
    L'opera cliccata ('opera') si sposta dal suo posto al dettaglio, il resto dissolve.
@@ -194,19 +296,19 @@ body {
   animation-timing-function: cubic-bezier(0.2, 0.75, 0.2, 1);
 }
 
-/* Il libro pop-up cliccato viene incontro finché ci si entra */
-::view-transition-old(libro) {
-  animation: into-book 0.5s cubic-bezier(0.5, 0, 0.6, 1) both;
+/* La bustina cliccata viene incontro finché ci si entra */
+::view-transition-old(bustina) {
+  animation: into-pouch 0.5s cubic-bezier(0.5, 0, 0.6, 1) both;
 }
 
-@keyframes into-book {
+@keyframes into-pouch {
   60% { opacity: 1; }
   to { transform: scale(var(--into, 1.7)); opacity: 0; }
 }
 
 /* Su PC il movimento è più contenuto */
 @media (hover: hover) {
-  ::view-transition-old(libro) {
+  ::view-transition-old(bustina) {
     --into: 1.15;
   }
 }

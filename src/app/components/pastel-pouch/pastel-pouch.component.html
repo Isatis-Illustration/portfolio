@@ -1,0 +1,26 @@
+<span class="scene">
+  <span class="pouch">
+    <span class="back"></span>
+
+    @for (w of works(); track $index) {
+      <span class="work" [class.card]="w.card" [class.waiting]="!ready()" [ngStyle]="w.place">
+        <img [src]="w.src" alt="" loading="lazy" draggable="false" (load)="onImage(w.src, $event)" (error)="onImage(w.src)" />
+      </span>
+    }
+
+    <!-- Davanti: la tasca ondulata con la cucitura della vecchia bustina -->
+    <span class="front">
+      <svg viewBox="0 0 300 138" aria-hidden="true">
+        <path class="felt" d="M0,40C60,10 110,30 150,34C190,30 240,10 300,40V96Q300,138 258,138H42Q0,138 0,96Z" />
+        <path class="seam" d="M14,50C62,28 112,46 150,50C188,46 238,28 286,50V96Q286,124 258,124H42Q14,124 14,96Z" />
+      </svg>
+      <span class="print">
+        <strong class="title" [style.--letters]="title().length">{{ title() }}</strong>
+        <span class="text">{{ text() }}</span>
+      </span>
+    </span>
+  </span>
+
+  <!-- Etichetta che scivola fuori da sotto: una linguetta come quelle del menu, capovolta -->
+  <span class="tag">{{ cta() }}</span>
+</span>

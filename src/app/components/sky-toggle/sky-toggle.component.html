@@ -1,0 +1,4 @@
+<button #sky type="button" class="sky" (click)="cross()" [attr.aria-pressed]="theme.dark()"
+  [attr.aria-label]="theme.label() | translate" [title]="theme.label() | translate">
+  <app-sky-drawing [night]="theme.dark()"></app-sky-drawing>
+</button>

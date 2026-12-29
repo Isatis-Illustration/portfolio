@@ -8,8 +8,6 @@
 .stage {
   position: relative;
   height: 100%;
-  perspective: 1500px;
-  perspective-origin: 50% 8%;
   touch-action: pan-y pinch-zoom;
   user-select: none;
 }
@@ -30,7 +28,7 @@
   position: absolute;
   inset: 0;
   padding: 2.6%;
-  background: #fff;
+  background: var(--color-carta);
   overflow: hidden;
 }
 
@@ -40,24 +38,42 @@
   object-fit: cover;
 }
 
-.shade {
+/* Niente velo sul disegno: si scurisce appena la piega in fondo (a destra, o a sinistra nelle pagine dispari) */
+.crease {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgb(38 36 84 / 0.55), rgb(38 36 84) 100%);
-  opacity: var(--shade, 0);
+  background: linear-gradient(270deg, rgb(var(--ombra) / 0.26), rgb(var(--ombra) / 0.07) 16%, rgb(var(--ombra) / 0) 44%);
+  opacity: var(--slant, 0);
 }
 
-/* Ombra della pagina sul piano d'appoggio, stesa verso chi guarda */
-.floor {
+.leftward .crease {
+  transform: scaleX(-1);
+}
+
+/* Ombra del libro: le stesse due di --shadow-sheet, con la sagoma del libro (--book) al posto del rettangolo */
+.under {
   position: absolute;
-  top: 100%;
-  left: 0;
-  width: 100%;
-  height: 34%;
-  background: linear-gradient(rgb(38 36 84 / 0.42), rgb(38 36 84 / 0));
-  transform: rotateX(90deg);
-  transform-origin: 50% 0;
+  inset: -60px;
   pointer-events: none;
+}
+
+.under span {
+  position: absolute;
+  inset: 0;
+  background: rgb(var(--ombra));
+  clip-path: var(--book);
+}
+
+.soft {
+  filter: blur(18px);
+  opacity: 0.36;
+  transform: translateY(8px) scaleX(0.98);
+}
+
+.contact {
+  filter: blur(1px);
+  opacity: 0.16;
+  transform: translateY(1px);
 }
 
 .panel:focus-visible {
@@ -65,5 +81,5 @@
 }
 
 .panel:focus-visible .paper {
-  box-shadow: inset 0 0 0 5px var(--color-inchiostro);
+  box-shadow: inset 0 0 0 5px var(--inchiostro-carta);
 }

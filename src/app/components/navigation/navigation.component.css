@@ -1,4 +1,4 @@
-/* ── In alto: firma, Instagram, lingua (scorrono via con la pagina) ── */
+/* ── In alto: firma, Instagram, lingua, tema (scorrono via con la pagina) ── */
 .top {
   position: absolute;
   inset: 0 0 auto;
@@ -6,7 +6,7 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  padding: 22px var(--gutter) 0;
+  padding: 22px var(--lato) 0;
   pointer-events: none;
 }
 
@@ -15,8 +15,9 @@
 }
 
 .logo img {
-  width: clamp(84px, 9vw, 124px);
+  width: clamp(76px, 7vw, 100px);
   height: auto;
+  filter: var(--firma);
   transition: transform 0.4s var(--ease-spring);
 }
 
@@ -41,29 +42,7 @@
 }
 
 .top-icon:hover {
-  background: rgb(255 255 255 / 0.55);
-}
-
-/* Prova, da togliere dopo la scelta (cover-trial.ts) */
-.trial {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 12px;
-  border-radius: 99px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.trial:hover {
-  background: rgb(255 255 255 / 0.55);
-}
-
-.trial input {
-  width: 18px;
-  height: 18px;
-  accent-color: var(--color-inchiostro);
+  background: rgb(255 255 255 / calc(0.55 * var(--velo)));
 }
 
 /* ── Linguette ── */
@@ -79,15 +58,15 @@
 
 .tab {
   position: relative;
-  padding: 11px 26px 13px;
+  padding: 10px 21px 12px;
   margin-inline: -4px;
   /* prosegue sotto lo schermo: alzandosi non si stacca dal bordo */
   margin-bottom: -18px;
   border-bottom: 18px solid transparent;
   border-radius: 16px 16px 0 0;
   background: var(--c) border-box;
-  box-shadow: 0 -5px 16px -6px rgb(38 36 84 / 0.28);
-  font-size: 1.125rem;
+  box-shadow: 0 -5px 16px -6px rgb(var(--ombra) / 0.28);
+  font-size: 1.0625rem;
   font-weight: 600;
   line-height: 1.3;
   white-space: nowrap;
@@ -111,7 +90,7 @@
 }
 
 .menu-tab {
-  --c: #fff;
+  --c: var(--color-carta);
   position: fixed;
   left: 50%;
   bottom: 0;
@@ -163,13 +142,19 @@
   flex: 1;
   display: flex;
   align-items: center;
+  justify-content: center;
   padding-inline: var(--gutter);
   background: var(--c);
-  font-size: clamp(2rem, 9.6vw, 4rem);
+  font-size: clamp(1.6rem, 7.4vw, 3rem);
   font-weight: 300;
   line-height: 1;
   letter-spacing: -0.035em;
   animation: band-in 0.55s calc(var(--i) * 45ms) var(--ease-out) both;
+}
+
+/* Sopra ci sono Instagram, lingua e tema, sotto la linguetta "Chiudi" */
+.band:first-child {
+  padding-top: 48px;
 }
 
 .band:last-child {

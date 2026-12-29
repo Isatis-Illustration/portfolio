@@ -33,7 +33,10 @@
         <div appZoomPan [appZoomPan]="currentPage() === i" [style.--ratio]="ratio(i)"
           class="sheet-canvas relative flex items-center justify-center overflow-hidden">
           <img [src]="page.imageUrl" [alt]="page.title" loading="eager" draggable="false" (load)="onImageLoad(i, $event)"
-            class="w-full h-full object-contain select-none" />
+            (error)="onImageError(i)" class="plate w-full h-full object-contain select-none" [class.pending]="isPending(i)" />
+          @if (isPending(i)) {
+            <div class="spinner wait" role="status" [attr.aria-label]="'LOADING' | translate"></div>
+          }
         </div>
 
         <footer class="sheet-footer flex-shrink-0 w-full">{{ 'PLATE' | translate }} {{ i + 1 }}</footer>

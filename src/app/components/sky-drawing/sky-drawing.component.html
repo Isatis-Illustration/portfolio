@@ -1,0 +1,44 @@
+<svg viewBox="0 0 120 120" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <defs>
+    <!-- Il morso che trasforma il disco in uno spicchio di luna -->
+    <mask [attr.id]="id + '-bite'" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120">
+      <rect width="120" height="120" fill="#fff" />
+      <circle class="bite" cx="60" cy="60" r="25" fill="#000" />
+    </mask>
+    <clipPath [attr.id]="id + '-disc'"><circle cx="60" cy="60" r="31.6" /></clipPath>
+  </defs>
+
+  <!-- Raggi: petali grandi e piccoli alternati, un po' storti come a mano -->
+  <g class="rays">
+    <g class="turning">
+      @for (ray of rays; track $index) {
+        <path [attr.transform]="ray" d="M59.6 25.6c-7.4-3.8-7.8-13.2.6-21.4 8 8.4 7 17.9-.6 21.4Z" />
+      }
+    </g>
+  </g>
+
+  <g class="stars">
+    <path d="M88 24c1 6 3 8 9 9-6 1-8 3-9 9-1-6-3-8-9-9 6-1 8-3 9-9Z" />
+    <path d="M103 53c.7 4 2 5.3 6 6-4 .7-5.3 2-6 6-.7-4-2-5.3-6-6 4-.7 5.3-2 6-6Z" />
+    <path d="M66 11c.6 3.4 1.7 4.5 5 5-3.3.6-4.4 1.7-5 5-.6-3.3-1.7-4.4-5-5 3.3-.5 4.4-1.6 5-5Z" />
+  </g>
+
+  <g class="body">
+    <path class="disc" [attr.mask]="'url(#' + id + '-bite)'"
+      d="M61 30.5c17-.6 29.5 12.5 29.6 29 .1 17-13 30.4-30 30.6-17.5.2-31-12.6-31.1-29.7C29.4 43.5 43 31 61 30.5Z" />
+    <g [attr.clip-path]="'url(#' + id + '-disc)'"><circle class="bite edge" cx="60" cy="60" r="25" /></g>
+
+    <g class="face">
+      <g class="cheeks"><ellipse cx="44.5" cy="66" rx="4.6" ry="3.3" /><ellipse cx="75.5" cy="66" rx="4.6" ry="3.3" /></g>
+      <!-- Sveglio -->
+      <g class="awake">
+        <g class="eyes"><ellipse cx="50" cy="57" rx="2.7" ry="3.6" /><ellipse cx="70" cy="57" rx="2.7" ry="3.6" /></g>
+        <path class="line" d="M52.5 66.5c3.5 6 11.5 6 15-.3" />
+      </g>
+      <!-- Addormentata -->
+      <g class="asleep">
+        <path class="line" d="M45.5 57.5c2.5 3.3 6.5 3.3 9 0M65.5 57.5c2.5 3.3 6.5 3.3 9 0M56 69c2.5 2.2 5.5 2.2 8 0" />
+      </g>
+    </g>
+  </g>
+</svg>

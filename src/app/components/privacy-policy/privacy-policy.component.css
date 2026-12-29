@@ -1,24 +1,25 @@
 .policy {
-  padding: clamp(150px, 22vh, 210px) var(--gutter) 110px;
+  padding: clamp(110px, 15vh, 150px) var(--gutter) 90px;
 }
 
 .paper {
-  max-width: 46rem;
+  max-width: 42rem;
   margin-inline: auto;
 }
 
 .head {
-  margin-bottom: 48px;
+  margin-bottom: 36px;
+  text-align: center;
 }
 
 .body {
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: 32px;
 }
 
 h2 {
-  font-size: 1.6rem;
+  font-size: 1.35rem;
   font-weight: 600;
   line-height: 1.2;
 }
@@ -26,5 +27,5 @@ h2 {
 .note-box {
   padding: 18px 22px;
   border-radius: 14px;
-  background: rgb(255 255 255 / 0.5);
+  background: rgb(255 255 255 / calc(0.5 * var(--velo)));
 }

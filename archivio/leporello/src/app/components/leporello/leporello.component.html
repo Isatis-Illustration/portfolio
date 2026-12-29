@@ -1,0 +1,13 @@
+<div #stage class="stage" role="group" [attr.aria-label]="'LEPORELLO_LABEL' | translate" (pointermove)="onPointerMove($event)" (pointerleave)="onPointerLeave()"
+  (pointerdown)="onPointerDown($event)" (pointerup)="onPointerUp($event)" (pointercancel)="onPointerUp($event)">
+  @for (page of pages(); track page.id; let i = $index) {
+    <a #panel class="panel" [attr.href]="'#/detail/' + page.id" [attr.aria-label]="page.title" draggable="false"
+      (click)="onClick($event, i)" (focus)="onKeyFocus($event, i)">
+      <span class="paper" [style.view-transition-name]="leaving() === i ? 'opera' : null">
+        <img [src]="page.src" alt="" draggable="false" />
+        <span class="shade"></span>
+      </span>
+      <span class="floor"></span>
+    </a>
+  }
+</div>

@@ -39,7 +39,7 @@ type LocalizedText = {
 ## 3. Progetti Collaborazione (Home)
 
 **Endpoint consigliato:** `GET /api/projects/collaborations`  
-Rappresenta le collaborazioni in Home: un libro pop-up per progetto, nei suoi colori, con le foto che si alzano in piedi, e il lettore a tutta pagina dedicato.
+Rappresenta le collaborazioni in Home: una bustina per progetto, nei suoi colori, con le foto che si aprono a ventaglio, e il lettore a tutta pagina dedicato.
 
 ### Schema JSON Collaborazione
 ```json
@@ -120,17 +120,17 @@ Rappresenta le collaborazioni in Home: un libro pop-up per progetto, nei suoi co
 | :--- | :--- | :--- | :--- |
 | `id` | `string` | Sì | Slug univoco usato nella URL di routing (`#/project/slap-it`). Caratteri minuscoli e trattini. |
 | `type` | `"collaboration"` | Sì | Discriminatore tipologia progetto. |
-| `title` | `LocalizedText` | Sì | Titolo sull'etichetta di carta, in copertina e sulla pagina di fondo del libro. Meglio corto: su due righe l'etichetta cresce e una figura molto alta può coprirne il bordo. |
+| `title` | `LocalizedText` | Sì | Titolo sulla tasca della bustina. Meglio corto: oltre i 15 caratteri circa si rimpicciolisce, poi va su due righe. |
 | `shortText` | `LocalizedText` | Sì | Sottotitolo breve sotto il titolo. |
-| `colors.back` | `string` (HEX) | Sì | Pagina di fondo del libro, dietro le figure, e sfondo del viewer (es. `#b7c8da`). Il testo sopra è indaco scuro: serve un colore chiaro. |
-| `colors.front` | `string` (HEX) | Sì | Copertina e pagina davanti, su cui le figure poggiano e fanno ombra (es. `#f2c7d0`). Anche qui il titolo è indaco scuro: serve un colore chiaro. |
-| `colors.stitch`| `string` (HEX) | Sì | Cucitura a punti lungo il bordo del libro (erede della bustina di feltro). |
-| `previewImages`| `Array` | Sì | Figure del libro (da 1 a **massimo 6**, eventuali immagini oltre la sesta vengono ignorate). Si dispongono da sole come in una foto di gruppo, secondo quante sono e le loro proporzioni (`services/popup-stage.ts`): più sono, più si rimpiccioliscono. |
+| `colors.back` | `string` (HEX) | Sì | Dietro della bustina, alle spalle delle opere, e sfondo del viewer (es. `#b7c8da`). Nel viewer il testo sopra è indaco scuro: serve un colore chiaro. |
+| `colors.front` | `string` (HEX) | Sì | Tasca davanti, da cui spuntano le opere (es. `#f2c7d0`). Anche qui il titolo è indaco scuro: serve un colore chiaro. |
+| `colors.stitch`| `string` (HEX) | Sì | Cucitura a punti lungo la tasca. |
+| `previewImages`| `Array` | Sì | Opere nella bustina (da 1 a **massimo 6**, eventuali immagini oltre la sesta vengono ignorate). Si dispongono da sole a ventaglio, intere, secondo quante sono e le loro proporzioni (`services/pastel-fan.ts`): più sono, più si rimpiccioliscono. |
 | `previewImages[].id` | `number` o `string` | No | Identificativo dell'immagine (usato per il tracking del rendering). |
 | `previewImages[].url` | `string` (URL) | Sì | URL diretta dell'immagine (Cloudinary o CDN). |
 | `previewImages[].caption` | `LocalizedText` | No | Non usato dal sito: le figure sono decorative, il link al progetto si legge da titolo e sottotitolo. |
-| `previewImages[].hasBg` | `boolean` | Sì | `true` = foto su cartoncino bianco; `false` = sagoma (PNG trasparente). I margini vuoti attorno alla sagoma vengono tolti da Cloudinary, così sta in piedi sulla pagina: non serve ritagliarla a filo. |
-| `previewImages[].order` | `number` | Sì | Posizione nel libro, da sinistra a destra (1, 2, 3...). |
+| `previewImages[].hasBg` | `boolean` | Sì | `true` = foto su cartoncino bianco; `false` = sagoma (PNG trasparente). I margini vuoti attorno alla sagoma vengono tolti da Cloudinary: non serve ritagliarla a filo. |
+| `previewImages[].order` | `number` | Sì | Posizione nel ventaglio, da sinistra a destra (1, 2, 3...). |
 | `viewer.header.title` | `LocalizedText` | Sì | Titolo testuale nel viewer (usato come fallback o attributo alt). |
 | `viewer.header.headerImageUrl` | `string` (URL) o `null` | No | Se fornito, **sostituisce** il titolo testuale mostrando il logo/foto nell'header. |
 | `viewer.slides` | `Array` | Sì | Sequenza delle tavole a tutta pagina da sfogliare verticalmente. |
@@ -139,7 +139,7 @@ Rappresenta le collaborazioni in Home: un libro pop-up per progetto, nei suoi co
 | `viewer.slides[].hasBg` | `boolean` | No | `true` (default) = tavola su foglio bianco con ombra; `false` = immagine libera senza foglio (es. PNG trasparente). Dal context `bg` della tavola. |
 | `viewer.slides[].title` | `LocalizedText` | No | Titolo della tavola, usato solo come testo alternativo (`alt`) dell'immagine: non viene mostrato a schermo. Il footer della tavola mostra solo "Tavola N". |
 | `viewer.slides[].order` | `number` | Sì | Ordine di scorrimento verticale (1, 2, 3...). |
-| `order` | `number` | Sì | Posizione tra i libri della Home (1 per il primo, 2 per il secondo...). |
+| `order` | `number` | Sì | Posizione tra le bustine della Home (1 per il primo, 2 per il secondo...). |
 | `visible` | `boolean` | Sì | Se `false`, il progetto non viene mostrato sul sito. |
 
 ---
@@ -293,7 +293,7 @@ La galleria espone in un unico flusso visivo tutte le illustrazioni e i characte
 Per aiutare lo sviluppo dell'App Mobile o del Backend, ecco come il Frontend reagisce al numero di elementi inviati:
 
 1. **Home e Progetti Personali**:
-   - **Collaborazioni (Home)**: libri pop-up affiancati, fino a 3 per riga (4 diventano 2+2); uno sopra l'altro sotto i 900px. Chiusi sembrano le vecchie bustine, si aprono scorrendo. Senza collaborazioni la sezione sparisce.
+   - **Collaborazioni (Home)**: bustine affiancate, fino a 3 per riga (4 diventano 2+2); una sopra l'altra sotto i 900px. Si aprono al passaggio del mouse; senza mouse si aprono da sole scorrendo. Senza collaborazioni la sezione sparisce.
    - **Progetti Personali**: un libro per riga, alternando il lato del testo.
    - **Leporello (Home)**: usa le prime illustrazioni della Galleria con proporzioni vicine a 4:5, per non tagliarle; da 7 a 13 secondo lo schermo.
 2. **Galleria**:
@@ -323,8 +323,8 @@ Per aiutare lo sviluppo dell'App Mobile o del Backend, ecco come il Frontend rea
   - titolo in italiano **e** in inglese;
   - almeno una tavola (`viewer.slides`);
   - progetti personali: l'immagine di copertina (`role=cover`; non c'è più il ripiego sulla prima tavola);
-  - collaborazioni: almeno una foto nel libro (`previewImages`);
-  - la traduzione di ogni testo compilato: `shortText`, `badge`, titolo dell'header del viewer, didascalie delle foto del libro e titoli delle tavole. Un testo scritto in una sola lingua blocca la pubblicazione.
+  - collaborazioni: almeno una foto nella bustina (`previewImages`);
+  - la traduzione di ogni testo compilato: `shortText`, `badge`, titolo dell'header del viewer, didascalie delle foto della bustina e titoli delle tavole. Un testo scritto in una sola lingua blocca la pubblicazione.
 
   La regola è `projectIssues()` in `cloudinary-backend/lib/projects.js` (copia nell'uploader in `services/project-issues.ts`, che mostra cosa manca). Il Frontend ripete un controllo strutturale (`ContentService.isPublishable`: titolo, tavole, copertina/foto della bustina) e non apre il viewer per progetti non mostrabili.
 - `profile` è l'immagine Cloudinary con `caption = "user"` (stesso formato di prima), oppure `null`.

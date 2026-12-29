@@ -29,19 +29,19 @@ export function resolveLocalizedText(
 }
 
 /**
- * Colori del libro pop-up di una Collaborazione (Home), erede della bustina di feltro
+ * Colori della bustina di una Collaborazione (Home)
  */
 export interface CollabPouchColors {
-  /** Colore esadecimale della pagina di fondo e del viewer (es. '#b7c8da') */
+  /** Colore esadecimale del dietro della bustina e del viewer (es. '#b7c8da') */
   back: string;
-  /** Colore esadecimale della copertina e della pagina davanti (es. '#f2c7d0') */
+  /** Colore esadecimale della tasca davanti (es. '#f2c7d0') */
   front: string;
-  /** Colore esadecimale della cucitura lungo il bordo (es. '#fff9f4') */
+  /** Colore esadecimale della cucitura lungo la tasca (es. '#fff9f4') */
   stitch: string;
 }
 
 /**
- * Singola figura che si alza in piedi nel libro pop-up della Home
+ * Singola opera che spunta dalla bustina in Home
  */
 export interface CollabPreviewImage {
   id?: number | string;
@@ -54,7 +54,7 @@ export interface CollabPreviewImage {
    * false = sagoma (PNG trasparente), in piedi senza bordo
    */
   hasBg: boolean;
-  /** Posizione nel libro, da sinistra a destra (1, 2, 3...) */
+  /** Posizione nel ventaglio, da sinistra a destra (1, 2, 3...) */
   order: number;
 }
 
@@ -96,13 +96,13 @@ export interface CollaborationProject {
   /** Identificativo univoco/slug per URL route (es. 'slap-it', 'navarra') */
   id: string;
   type: 'collaboration';
-  /** Titolo sull'etichetta, in copertina e sulla pagina di fondo */
+  /** Titolo sulla tasca della bustina */
   title: LocalizedText;
-  /** Breve descrizione sotto il titolo, sull'etichetta */
+  /** Breve descrizione sotto il titolo */
   shortText: LocalizedText;
-  /** Colori esadecimali delle parti del libro pop-up */
+  /** Colori esadecimali delle parti della bustina */
   colors: CollabPouchColors;
-  /** Figure in piedi nel libro (da 1 a 6, con/senza sfondo) */
+  /** Opere a ventaglio nella bustina (da 1 a 6, con/senza sfondo) */
   previewImages: CollabPreviewImage[];
   /** Configurazione e slide per il lettore a tutta pagina (Project Viewer) */
   viewer: {

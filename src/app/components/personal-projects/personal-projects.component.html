@@ -1,4 +1,4 @@
-<header class="head" [appDye]="ground.glicine">
+<header class="head">
   <h1 class="display">{{ 'PERSONAL_PROJECTS_TITLE' | translate }}</h1>
   <p class="lead">{{ 'PERSONAL_PROJECTS_SUBTITLE' | translate }}</p>
 </header>
@@ -8,8 +8,8 @@
 }
 
 @for (p of projects(); track p.key) {
-  <article class="project" [appDye]="p.back">
-    <a class="book" [routerLink]="['/project', p.key]" [attr.aria-label]="p.title" [style.--ratio]="ratio(p.key)"
+  <article class="project">
+    <a class="book su-carta" [routerLink]="['/project', p.key]" [attr.aria-label]="p.title" [style.--ratio]="ratio(p.key)"
       [style.--front]="p.front" [style.--back]="p.back" [style.--stitch]="p.stitch" [style.--c1]="p.c1"
       [style.--c2]="p.c2" [style.--c3]="p.c3">
       <span class="body">

@@ -4,13 +4,21 @@
   min-height: 0;
 }
 
+/* L'opera è grande quanto lo spazio permette, ma la sua colonna è larga solo quanto lei: così il testo le sta
+   accanto e i due insieme stanno al centro, invece di avere il testo contro il bordo destro */
 .detail {
+  --pad: clamp(6px, 0.9vw, 14px);
+  --air-y: clamp(14px, 3.4vh, 40px);
+  --air-x: clamp(14px, 3.4vw, 56px);
+  --column: clamp(280px, 25vw, 400px);
+  --artwork: calc((100dvh - 2 * var(--air-y) - 2 * var(--pad)) * var(--ratio) + 2 * var(--pad) + 2 * var(--air-x));
   display: grid;
   grid-template:
     'stage back' auto
     'stage info' minmax(0, 1fr)
     'stage steps' auto
-    / minmax(0, 1fr) clamp(300px, 28vw, 440px);
+    / min(var(--artwork), 100% - var(--column)) var(--column);
+  justify-content: center;
   height: 100%;
 }
 
@@ -21,11 +29,10 @@
   container-type: size;
   display: grid;
   place-items: center;
-  margin: clamp(14px, 3.4vh, 40px) clamp(14px, 3.4vw, 56px);
+  margin: var(--air-y) var(--air-x);
 }
 
 .frame {
-  --pad: clamp(6px, 0.9vw, 14px);
   padding: var(--pad);
   view-transition-name: opera;
 }
@@ -91,6 +98,7 @@
   padding: 20px var(--gutter) 20px 4px;
   overflow-y: auto;
   scrollbar-width: none;
+  text-align: center;
 }
 
 /* margini automatici: centra se c'è posto, altrimenti si scorre senza tagliare il titolo */
@@ -103,32 +111,33 @@
 }
 
 .info .title {
-  font-size: clamp(2.3rem, 4vw, 4rem);
+  font-size: clamp(1.75rem, 2.6vw, 2.5rem);
 }
 
 .text {
-  margin-top: 22px;
+  margin-top: 14px;
   line-height: 1.5;
   text-wrap: pretty;
 }
 
 .dyes {
-  margin-top: 34px;
-  font-size: 1.0625rem;
+  margin-top: 26px;
+  font-size: 1rem;
   line-height: 1.4;
 }
 
 .drops {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 10px;
   margin-top: 14px;
 }
 
 /* Goccia: un cerchio con una punta */
 .dye {
-  width: 44px;
-  height: 44px;
+  width: 38px;
+  height: 38px;
   border-radius: 50% 50% 50% 4px;
   border: 3px solid transparent;
   background-clip: padding-box;
@@ -161,16 +170,16 @@
 .step {
   display: grid;
   place-items: center;
-  width: 56px;
-  height: 56px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
-  background: rgb(255 255 255 / 0.6);
+  background: rgb(255 255 255 / calc(0.6 * var(--velo)));
   cursor: pointer;
   transition: background-color 0.25s ease, transform 0.35s var(--ease-spring);
 }
 
 .step:hover {
-  background: #fff;
+  background: var(--velo-pieno);
   transform: scale(1.08);
 }
 
@@ -179,7 +188,7 @@
 }
 
 .count {
-  font-size: 1.25rem;
+  font-size: 1.125rem;
   font-variant-numeric: tabular-nums;
 }
 
@@ -191,6 +200,7 @@
       'stage stage' min(100dvh - 210px, (100vw - 32px) / var(--ratio) + 14px)
       'info info' auto
       / 1fr auto;
+    justify-content: normal;
     align-content: start;
     overflow-y: auto;
     overscroll-behavior: contain;

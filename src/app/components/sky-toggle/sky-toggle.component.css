@@ -1,0 +1,36 @@
+/* Sta dietro al nome: attraversandolo gli passa alle spalle */
+:host {
+  --size: clamp(52px, 8.6vw, 124px);
+  --gap: clamp(10px, 3.4vw, 56px);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+/* Di giorno a sinistra del nome, di notte a destra */
+.sky {
+  position: absolute;
+  top: calc(44% - var(--size) / 2);
+  left: calc(-1 * (var(--size) + var(--gap)));
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:host-context([data-theme='dark']) .sky {
+  left: calc(100% + var(--gap));
+}
+
+app-sky-drawing {
+  transition: transform 0.5s var(--ease-spring);
+}
+
+.sky:hover app-sky-drawing {
+  transform: rotate(-8deg) scale(1.08);
+}
+
+.sky:active app-sky-drawing {
+  transform: scale(0.94);
+}

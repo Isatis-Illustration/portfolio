@@ -2,8 +2,8 @@ const UPLOAD_SEGMENT = '/image/upload/';
 
 /** Larghezze richieste a Cloudinary: poche e fisse, così ogni versione si genera una volta sola */
 export const IMAGE_WIDTH = {
-  /** Figure dei libri pop-up */
-  figure: 480,
+  /** Figure delle collaborazioni in Home */
+  figure: 640,
   /** Schede, pannelli del leporello, copertine */
   card: 900,
   /** Opera a tutto schermo, con margine per lo zoom */
@@ -22,8 +22,8 @@ export function cloudinaryResized(url: string, width: number): string {
 }
 
 /**
- * Sagoma (PNG trasparente) senza i margini vuoti attorno: così sta in piedi sulla pagina del pop-up
- * con i piedi a terra, qualunque sia lo spazio lasciato nel file.
+ * Sagoma (PNG trasparente) senza i margini vuoti attorno: così nella bustina prende il posto giusto,
+ * qualunque sia lo spazio lasciato nel file.
  */
 export function cloudinaryCutout(url: string, width: number): string {
   return transform(url, `e_trim/c_limit,w_${width},f_auto,q_auto`);

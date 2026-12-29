@@ -5,13 +5,13 @@
 }
 
 .head {
-  padding: clamp(130px, 21vh, 210px) var(--gutter) 20px;
+  padding: clamp(100px, 14vh, 140px) var(--gutter) 0;
+  text-align: center;
 }
 
 .head .lead {
-  max-width: 34ch;
-  margin-top: 0.5em;
-  padding-top: clamp(14px, 1.6vw, 26px);
+  max-width: 48ch;
+  margin: 12px auto 0;
 }
 
 .project {
@@ -19,8 +19,8 @@
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   align-items: center;
   gap: clamp(30px, 6vw, 110px);
-  min-height: min(100svh, 900px);
-  padding: 60px var(--gutter);
+  min-height: min(80svh, 720px);
+  padding: 50px var(--lato);
 }
 
 .project:nth-of-type(even) {
@@ -71,7 +71,7 @@
   place-items: center;
   padding: 5%;
   border-radius: 2px;
-  background: linear-gradient(90deg, rgb(38 36 84 / 0.2), transparent 9%), #fff;
+  background: linear-gradient(90deg, rgb(var(--ombra) / 0.2), transparent 9%), var(--color-carta);
 }
 
 .page img {
@@ -112,7 +112,7 @@
   display: grid;
   place-items: center;
   padding: 9% 9% 9% 12%;
-  background: linear-gradient(90deg, rgb(38 36 84 / 0.2) 0, transparent 1.5%, transparent 4.5%, rgb(38 36 84 / 0.16) 5.4%, transparent 7%), var(--front);
+  background: linear-gradient(90deg, rgb(var(--ombra) / 0.2) 0, transparent 1.5%, transparent 4.5%, rgb(var(--ombra) / 0.16) 5.4%, transparent 7%), var(--front);
 }
 
 .outside img {
@@ -121,7 +121,7 @@
   min-height: 0;
   object-fit: contain;
   padding: 2.6%;
-  background: #fff;
+  background: var(--color-carta);
 }
 
 .outside.bare img {
@@ -146,7 +146,7 @@
   top: 100%;
   height: 90px;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(38 36 84 / 0.42), transparent);
+  background: radial-gradient(closest-side, rgb(var(--ombra) / 0.42), transparent);
   transform: translateY(-34px) translateZ(-30px);
 }
 
@@ -163,22 +163,27 @@
 }
 
 /* ═══ Testo ═══ */
+.text {
+  text-align: center;
+}
+
 .text .lead {
-  margin-top: 20px;
+  margin-top: 10px;
 }
 
 .facts {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 8px;
-  margin: 24px 0 34px;
+  margin: 16px 0 24px;
 }
 
 .facts span {
-  padding: 5px 15px 7px;
+  padding: 3px 13px 5px;
   border-radius: 999px;
-  background: rgb(255 255 255 / 0.5);
-  font-size: 1.0625rem;
+  background: rgb(255 255 255 / calc(0.5 * var(--velo)));
+  font-size: 1rem;
   font-weight: 600;
   line-height: 1.3;
 }
@@ -202,9 +207,9 @@
   .project,
   .project:nth-of-type(even) {
     grid-template-columns: 1fr;
-    gap: 46px;
+    gap: 40px;
     min-height: 0;
-    padding-block: 56px;
+    padding-block: 44px;
   }
 
   .project:nth-of-type(even) .book {

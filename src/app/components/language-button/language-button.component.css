@@ -17,5 +17,5 @@
 
 .lang .on {
   background: var(--color-inchiostro);
-  color: #fff;
+  color: var(--sopra-inchiostro);
 }

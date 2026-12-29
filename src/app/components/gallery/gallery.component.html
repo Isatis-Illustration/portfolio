@@ -8,10 +8,10 @@
 @if (works().length) {
   <div class="wall">
     @for (row of rows(); track $index; let first = $first) {
-      <div class="row" [appDye]="row[0].wall">
+      <div class="row">
         @for (work of row; track work.id) {
           <figure class="work" [style.flex-grow]="work.ratio" [attr.data-work]="work.id">
-            <a [routerLink]="['/detail', work.id]" (click)="leaving.set(work.id)" (mouseenter)="paint($event, work)">
+            <a [routerLink]="['/detail', work.id]" (click)="leaving.set(work.id)">
               <span class="frame sheet" [style.view-transition-name]="leaving() === work.id ? 'opera' : null">
                 <!-- la tinta fa da segnaposto; poi si toglie, o si vedrebbe sotto le opere trasparenti -->
                 <img #img [src]="work.src" [alt]="work.title" [style.aspect-ratio]="work.ratio" [style.background]="work.wall"

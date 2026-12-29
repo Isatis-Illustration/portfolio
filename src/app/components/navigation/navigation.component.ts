@@ -6,21 +6,21 @@ import { SafeHtml } from '@angular/platform-browser';
 import { filter, map } from 'rxjs';
 import { ButtonService } from '../../services/button.service';
 import { IconService } from '../../services/icon.service';
-import { CoverTrialService } from '../../services/cover-trial';
 import { TranslatePipe } from '../../pipes/translate.pipe';
 import { LanguageButtonComponent } from '../language-button/language-button.component';
+import { ThemeSwitchComponent } from '../theme-switch/theme-switch.component';
 import { CustomButton } from '../../services/models/models';
 import { environment } from '../../environment/environment';
 
 /**
  * Navigazione del sito, capovolta: le voci sono linguette da rubrica sul bordo basso dello schermo,
- * una tinta per sezione. In alto restano solo firma, lingua e Instagram, che scorrono via con la pagina.
+ * una tinta per sezione. In alto restano solo firma, Instagram, lingua e tema, che scorrono via con la pagina.
  * Sotto i 1024px le linguette diventano una sola, "Menu", che apre l'indice a tutto schermo.
  */
 @Component({
   selector: 'app-navigation',
   standalone: true,
-  imports: [CommonModule, RouterLink, RouterLinkActive, TranslatePipe, LanguageButtonComponent],
+  imports: [CommonModule, RouterLink, RouterLinkActive, TranslatePipe, LanguageButtonComponent, ThemeSwitchComponent],
   templateUrl: './navigation.component.html',
   styleUrl: './navigation.component.css'
 })
@@ -33,9 +33,6 @@ export class NavigationComponent {
   instagram = environment.user.instagram;
 
   menuOpen = signal(false);
-
-  /** Prova: spunta che cambia l'aspetto delle collaborazioni in Home */
-  readonly seeds = inject(CoverTrialService).seeds;
 
   private url: Signal<string> = toSignal(
     this.router.events.pipe(filter(e => e instanceof NavigationEnd), map(() => this.router.url)),

@@ -1,0 +1,162 @@
+/* Tutte le misure sono in --u: un centesimo della larghezza.
+   --height e --pocket arrivano da POUCH in pastel-fan.ts */
+:host {
+  display: block;
+  container-type: inline-size;
+  /* gli z-index qui sotto valgono solo dentro la bustina: fuori, il menu resta sopra */
+  isolation: isolate;
+}
+
+span {
+  display: block;
+}
+
+.scene {
+  --u: 1cqw;
+  --round: calc(14 * var(--u));
+  /* Spazio per il ventaglio aperto */
+  padding-top: calc(20 * var(--u));
+}
+
+.pouch {
+  position: relative;
+  z-index: 1;
+  height: calc(var(--height) * var(--u));
+}
+
+.back {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--round);
+  background: var(--back);
+  box-shadow: var(--shadow-sheet);
+}
+
+/* ═══ Opere: a riposo spuntano dalla tasca, aperta vanno a ventaglio ═══ */
+.work {
+  position: absolute;
+  z-index: var(--z);
+  left: calc((50 - var(--w) / 2) * var(--u));
+  bottom: 0;
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+  transform-origin: 50% 100%;
+  transform: translate(calc(var(--x) * var(--u)), calc(var(--y) * -1 * var(--u))) rotate(var(--tilt));
+  transition: transform 0.7s var(--ease-spring), opacity 0.4s ease;
+}
+
+.waiting {
+  opacity: 0;
+}
+
+.work img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 calc(0.6 * var(--u)) calc(0.9 * var(--u)) rgb(var(--ombra) / 0.24));
+}
+
+.card img {
+  padding: calc(1.5 * var(--u));
+  background: var(--color-carta);
+  box-shadow: 0 calc(0.6 * var(--u)) calc(1.8 * var(--u)) rgb(var(--ombra) / 0.26);
+  filter: none;
+}
+
+/* ═══ Tasca ═══ */
+.front {
+  position: absolute;
+  z-index: 3;
+  inset: auto 0 0;
+  height: calc(var(--pocket) * var(--u));
+  transform-origin: 50% 100%;
+  transition: transform 0.6s var(--ease-spring);
+}
+
+svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 calc(-0.3 * var(--u)) calc(0.8 * var(--u)) rgb(var(--ombra) / 0.2));
+}
+
+.felt {
+  fill: var(--front);
+}
+
+.seam {
+  fill: none;
+  stroke: var(--stitch);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-dasharray: 1 6;
+}
+
+.print {
+  position: absolute;
+  inset: calc(13 * var(--u)) calc(8 * var(--u)) calc(5 * var(--u));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Stessa misura per tutte le bustine; cala solo se il titolo è lungo */
+.title {
+  font-size: calc(clamp(7.4, 165 / var(--letters), 11) * var(--u));
+  overflow-wrap: anywhere;
+}
+
+.text {
+  margin-top: calc(1.6 * var(--u));
+  font-size: max(0.95rem, calc(4.5 * var(--u)));
+  line-height: 1.25;
+}
+
+/* ═══ Etichetta: nascosta dietro la bustina, scivola fuori quando si apre ═══ */
+.tag {
+  width: fit-content;
+  margin: -18px auto 0;
+  padding: 27px 24px 10px;
+  border-radius: 0 0 16px 16px;
+  background: var(--color-carta);
+  box-shadow: 0 5px 16px -6px rgb(var(--ombra) / 0.28);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.3;
+  opacity: 0;
+  transform: translateY(-70%);
+  transform-origin: 50% 0;
+  transition: opacity 0.2s ease, transform 0.5s var(--ease-spring);
+}
+
+/* ═══ Aperta: mouse sopra, tastiera, o arrivata a metà schermo se non c'è il mouse ═══ */
+:host(:hover) .work,
+:host(.open) .work,
+:host-context(a:focus-visible) .work {
+  transform: translate(calc(var(--open-x) * var(--u)), calc(var(--open-y) * -1 * var(--u))) rotate(var(--open-tilt));
+  transition-delay: calc(var(--i) * 40ms), 0s;
+}
+
+:host(:hover) .front,
+:host(.open) .front,
+:host-context(a:focus-visible) .front {
+  transform: scaleY(0.97);
+}
+
+:host(:hover) .tag,
+:host(.open) .tag,
+:host-context(a:focus-visible) .tag {
+  opacity: 1;
+  transform: rotate(-2deg);
+  transition-delay: 0.15s;
+  animation: sway 2.4s ease-in-out 0.7s infinite;
+}
+
+/* Dondolio leggero, come un'etichetta appesa */
+@keyframes sway {
+  50% { rotate: 1.5deg; }
+}

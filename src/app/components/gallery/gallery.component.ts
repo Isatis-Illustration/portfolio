@@ -3,9 +3,8 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router, RouterLink, Scroll } from '@angular/router';
 import { Content } from '../../services/models/models';
 import { ContentService } from '../../services/content.service';
-import { DyeService, GROUND } from '../../services/dye.service';
+import { DyeService } from '../../services/dye.service';
 import { cloudinaryResized, IMAGE_WIDTH } from '../../services/cloudinary-image';
-import { DyeDirective } from '../../directives/dye.directive';
 import { TranslatePipe } from '../../pipes/translate.pipe';
 import { StorageKey } from '../../services/models/enums';
 
@@ -27,7 +26,7 @@ interface HungWork extends Content {
 @Component({
   selector: 'app-gallery',
   standalone: true,
-  imports: [RouterLink, DyeDirective, TranslatePipe],
+  imports: [RouterLink, TranslatePipe],
   templateUrl: './gallery.component.html',
   styleUrl: './gallery.component.css'
 })
@@ -74,7 +73,6 @@ export class GalleryComponent {
 
   constructor() {
     this.contentService.setFilter('all');
-    this.dye.drop(GROUND.salvia);
 
     effect(() => {
       this.dye.request(this.contentService.filteredContent().map(c => c.imageUrl));
@@ -87,11 +85,6 @@ export class GalleryComponent {
       this.returningTo = null;
       requestAnimationFrame(() => this.host.querySelector(selector)?.scrollIntoView({ block: 'center', behavior: 'instant' }));
     });
-  }
-
-  paint(event: MouseEvent, work: HungWork): void {
-    if (!matchMedia('(hover: hover)').matches) return;
-    this.dye.drop(work.wall, { x: event.clientX, y: event.clientY });
   }
 
   private watchHanging(): Signal<number[]> {

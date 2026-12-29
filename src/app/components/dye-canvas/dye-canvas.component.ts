@@ -1,5 +1,6 @@
 import { Component, effect, inject } from '@angular/core';
 import { Drop, DyeService } from '../../services/dye.service';
+import { ThemeService } from '../../services/theme.service';
 
 /** Sfondo del sito: il colore di fondo e le macchie che ci si allargano sopra (vedi DyeService) */
 @Component({
@@ -7,23 +8,26 @@ import { Drop, DyeService } from '../../services/dye.service';
   standalone: true,
   template: `
     @for (d of dye.drops(); track d.id) {
-      <span class="drop" [style.--c]="d.color" [style.left.px]="d.x" [style.top.px]="d.y"
+      <span class="drop" [style.--c]="dye.shown(d.color)" [style.left.px]="d.x" [style.top.px]="d.y"
         [style.--reach]="reach(d)" (animationend)="dye.settle(d)"></span>
     }
   `,
   styleUrl: './dye-canvas.component.css',
-  host: { 'aria-hidden': 'true', '[style.background-color]': 'dye.ground()' },
+  host: { 'aria-hidden': 'true', '[style.background-color]': 'dye.shown(dye.ground())' },
 })
 export class DyeCanvasComponent {
   dye: DyeService = inject(DyeService);
+  private theme: ThemeService = inject(ThemeService);
 
   constructor() {
     // anche lo sfondo della pagina (rimbalzo dello scroll) e la barra del browser seguono la tinta
     const meta = document.querySelector('meta[name="theme-color"]');
     effect(() => {
-      const color = this.dye.ground();
-      document.documentElement.style.backgroundColor = color;
-      meta?.setAttribute('content', color);
+      document.documentElement.style.backgroundColor = this.dye.shown(this.dye.ground());
+      // a tramonto finito: durante, il colore è ancora a metà
+      if (this.theme.changing()) return;
+      // il fondo del sito è una variabile CSS: alla barra del browser serve il colore vero
+      meta?.setAttribute('content', getComputedStyle(document.documentElement).backgroundColor);
     });
   }
 

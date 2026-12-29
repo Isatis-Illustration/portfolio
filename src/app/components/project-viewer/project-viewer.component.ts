@@ -18,6 +18,7 @@ import { DyeService } from '../../services/dye.service';
 import { Content } from '../../services/models/models';
 import { ZoomPanDirective } from '../../directives/zoom-pan.directive';
 import { TranslatePipe } from '../../pipes/translate.pipe';
+import { cloudinaryResized, IMAGE_WIDTH } from '../../services/cloudinary-image';
 
 /** Proporzioni di una tavola prima che l'immagine sia caricata (A4 verticale) */
 const DEFAULT_RATIO = 1 / Math.SQRT2;
@@ -70,6 +71,8 @@ export class ProjectViewerComponent implements OnInit {
 
   /** Proporzioni (larghezza/altezza) delle tavole caricate: la cornice segue i bordi dell'immagine */
   ratios = signal<Record<number, number>>({});
+  /** Tavole che non si sono potute scaricare: niente attesa infinita */
+  private failed = signal<Record<number, boolean>>({});
 
   /** Progetto dal BE (collaborazione o personale): projectGuard garantisce che esista e abbia tavole */
   private apiProject = computed(() => this.contentService.getProject(this.projectKey()));
@@ -96,7 +99,8 @@ export class ProjectViewerComponent implements OnInit {
       .map((slide, i): Content => ({
         id: i,
         title: this.contentService.resolveText(slide.title),
-        imageUrl: slide.imageUrl,
+        // gli originali pesano anche 10 MB; le GIF ridimensionate in grande si appesantiscono
+        imageUrl: /\.gif$/i.test(slide.imageUrl) ? slide.imageUrl : cloudinaryResized(slide.imageUrl, IMAGE_WIDTH.full),
         type: key,
         isGif: /\.gif$/i.test(slide.imageUrl),
         position: slide.order,
@@ -147,6 +151,15 @@ export class ProjectViewerComponent implements OnInit {
     return this.ratios()[index] ?? DEFAULT_RATIO;
   }
 
+  /** La tavola si sta ancora scaricando: al suo posto gira lo spinner */
+  isPending(index: number): boolean {
+    return !this.ratios()[index] && !this.failed()[index];
+  }
+
+  onImageError(index: number): void {
+    this.failed.update(f => ({ ...f, [index]: true }));
+  }
+
   onImageLoad(index: number, event: Event): void {
     const img = event.target as HTMLImageElement;
     if (!img.naturalWidth || !img.naturalHeight) return;
@@ -175,6 +188,7 @@ export class ProjectViewerComponent implements OnInit {
       this.scrollProgress.set(0);
       this.hasUserScrolled.set(false);
       this.ratios.set({});
+      this.failed.set({});
       this.releaseScrollLock();
       setTimeout(() => {
         const vp = this.viewportRef()?.nativeElement;

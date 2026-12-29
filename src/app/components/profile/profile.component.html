@@ -1,4 +1,4 @@
-<section class="intro" [appDye]="ground.burro">
+<section class="intro">
   <h1 class="display">{{ 'HOME_BIO_TITLE' | translate }}</h1>
 
   <div class="photo sheet">
@@ -16,19 +16,19 @@
   </div>
 </section>
 
-<section class="block" [appDye]="ground.salvia">
+<section class="block">
   <h2 class="title">{{ 'PROFILE_EDUCATION_TITLE' | translate }}</h2>
   <p class="lead" [innerHTML]="'PROFILE_EDUCATION_TEXT' | translate"></p>
 </section>
 
 <!-- CV: le collaborazioni pubblicate (dal BE); la sezione sparisce se non ce ne sono -->
 @if (collaborations().length) {
-  <section class="block" [appDye]="ground.cielo">
+  <section class="block">
     <h2 class="title">{{ 'PROFILE_CV_COLLABS' | translate }}</h2>
     <ul class="cv">
       @for (c of collaborations(); track c.id) {
         <li>
-          <a [routerLink]="['/project', c.id]" class="entry" (mouseenter)="paint($event, c)">
+          <a [routerLink]="['/project', c.id]" class="entry">
             <span class="entry-title">{{ c.title }}</span>
             <span class="entry-text">{{ c.shortText }}</span>
             <!-- Al passaggio del mouse: la prima tavola (solo PC) -->
@@ -42,12 +42,12 @@
   </section>
 }
 
-<!-- Il disegno è tagliato dritto in basso: si appoggia alla fascia del footer -->
-<section class="cta" [appDye]="ground.pesca">
+<section class="cta">
   <div>
     <h2 class="title">{{ 'PROFILE_CTA_TITLE' | translate }}</h2>
     <p class="lead">{{ 'PROFILE_CTA_TEXT' | translate }}</p>
     <a routerLink="/contacts" class="btn">{{ 'PROFILE_CTA_BUTTON' | translate }}</a>
   </div>
-  <img src="assets/personal/saluto.webp" alt="" width="1000" height="662" loading="lazy" />
+  <!-- Posto tenuto libero per la foto che arriverà: l'<img> va qui dentro -->
+  <span class="cta-photo"></span>
 </section>

@@ -1,0 +1,46 @@
+<span class="scene">
+  <span class="pouch">
+    <!-- Ombra inferiore morbida -->
+    <span class="floor"></span>
+
+    <!-- Pannello posteriore in feltro -->
+    <span class="back"></span>
+
+    <!-- Foto polaroid o immagini senza sfondo che sbucano dalla tasca e vanno a ventaglio -->
+    @for (f of figures(); track $index) {
+      <span class="card" [class.no-card]="!f.card" [ngStyle]="fan()[$index]">
+        <span [class]="f.card ? 'photo' : 'photo-raw'">
+          <img [src]="f.src" alt="" loading="lazy" draggable="false" />
+        </span>
+      </span>
+    }
+
+    <!-- Tasca frontale in feltro con cuciture e bordo scavato -->
+    <svg class="front" viewBox="0 0 300 150" aria-hidden="true">
+      <filter [attr.id]="'feltro-' + id" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" />
+        <feColorMatrix values="0 0 0 0 .45  0 0 0 0 .35  0 0 0 0 .4  0 0 0 .55 -.08" />
+      </filter>
+      <clipPath [attr.id]="'tasca-' + id">
+        <path d="M0,40C60,10 110,30 150,34C190,30 240,10 300,40L300,112Q300,150 258,150L42,150Q0,150 0,112Z" />
+      </clipPath>
+      <path d="M0,40C60,10 110,30 150,34C190,30 240,10 300,40L300,112Q300,150 258,150L42,150Q0,150 0,112Z" fill="var(--front)" />
+      <rect width="300" height="150" [attr.filter]="'url(#feltro-' + id + ')'" [attr.clip-path]="'url(#tasca-' + id + ')'" opacity=".5" />
+      <path d="M14,50C62,28 112,46 150,50C188,46 238,28 286,50L286,112Q286,137 258,137L42,137Q14,137 14,112Z"
+        fill="none" stroke="var(--stitch)" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 7" opacity=".9" />
+    </svg>
+
+    <span class="content">
+      <strong class="name">{{ title() }}</strong>
+      <span class="text">{{ text() }}</span>
+    </span>
+  </span>
+
+  <!-- Etichetta cucita che spunta da sotto la bustina -->
+  <span class="tag">
+    {{ cta() }}
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
+    </svg>
+  </span>
+</span>

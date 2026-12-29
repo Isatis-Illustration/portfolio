@@ -7,6 +7,18 @@
   min-height: 100svh;
 }
 
+/* Il motivo del vecchio sito: sopra il colore di fondo, sotto a tutto il resto. Scorre con la pagina */
+.page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--color-motivo);
+  mask: url('../../../assets/background/pattern.svg') 0 0 / 320px 320px;
+  opacity: var(--motivo-forza);
+}
+
 main {
   flex: 1;
   display: flex;

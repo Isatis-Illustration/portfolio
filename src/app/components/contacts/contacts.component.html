@@ -1,13 +1,10 @@
-<section class="contacts">
+<section #page class="contacts" [class.away]="letter.settled()">
   <header class="head">
-    <div>
-      <h1 class="display">{{ 'PROFILE_WRITE_ME' | translate }}</h1>
-      <p class="lead">{{ 'CONTACT_INTRO' | translate }}</p>
-    </div>
-    <img src="assets/contacts/telefono.webp" alt="" width="900" height="972" class="caller" />
+    <h1 class="display">{{ 'PROFILE_WRITE_ME' | translate }}</h1>
+    <p class="lead">{{ 'CONTACT_INTRO' | translate }}</p>
   </header>
 
-  <app-contacts-form></app-contacts-form>
+  <app-contacts-form (sent)="letter.play($event)"></app-contacts-form>
 
   <div class="direct">
     <p>
@@ -24,3 +21,6 @@
     </div>
   </div>
 </section>
+
+<!-- Messaggio partito: la lettera finisce nella cassetta, che prende il posto della pagina -->
+<app-posted-letter #letter [page]="page"></app-posted-letter>

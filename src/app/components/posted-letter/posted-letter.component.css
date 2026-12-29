@@ -1,0 +1,157 @@
+:host {
+  display: block;
+}
+
+/* Durante il volo sta ferma sullo schermo, sopra la pagina e sotto le linguette (50).
+   Quando la pagina è tornata in cima prende il suo posto (.settled), e da lì scorre come tutto il resto */
+.scene {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 40;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.scene.settled {
+  position: relative;
+  z-index: 1;
+}
+
+.world {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+}
+
+.box,
+.letter,
+.piece {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+/* ═══ La cassetta, come le bustine della Home: tinte unite, cucitura a puntini, scritta inchiostro ═══
+   Ogni pezzo ha il punto (0,0) del disegno nell'angolo del contenitore, così gira e si schiaccia da lì */
+.box {
+  --chiaro: #d1edff;
+  --medio: #b9ddf5;
+  --pieno: #9ccbea;
+  --scuro: #7fb4d8;
+}
+
+.piece {
+  transform-origin: 0 0;
+}
+
+.piece svg {
+  position: absolute;
+  width: calc(var(--k) * 1px);
+  height: calc(var(--k) * 1px);
+  overflow: visible;
+}
+
+.cast {
+  fill: var(--scuro);
+  filter: drop-shadow(0 10px 14px rgb(var(--ombra) / 0.26));
+}
+
+.roof,
+.lid.back { fill: var(--medio); }
+.wall { fill: var(--pieno); }
+.lid { fill: var(--chiaro); }
+.inside { fill: #2f2c66; }
+.floor { fill: #45418a; }
+.post { fill: #e6bd92; }
+.post-dark { fill: #cf9f70; }
+.red { fill: #ee6c58; }
+.ink { fill: var(--inchiostro-carta); }
+
+.rim,
+.shine,
+.seam {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.rim {
+  stroke: var(--scuro);
+  stroke-width: 5;
+}
+
+.shine {
+  stroke: #fff;
+  stroke-width: 7;
+  opacity: 0.55;
+}
+
+.seam {
+  stroke: #fff;
+  stroke-width: 2.4;
+  stroke-dasharray: 0.1 7;
+}
+
+.seam.blue {
+  stroke: var(--scuro);
+}
+
+text {
+  font: 400 56px var(--font-titoli);
+  fill: var(--inchiostro-carta);
+}
+
+/* ═══ La lettera ═══ */
+.letter {
+  z-index: 1;
+}
+
+.shade,
+.half,
+.cover {
+  position: absolute;
+  background: var(--color-carta);
+}
+
+.shade {
+  transform-origin: 0 0;
+  box-shadow: var(--shadow-sheet);
+}
+
+/* isolation: il timbro resta sulla sua metà, sotto la copertina */
+.half,
+.cover {
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.cover img {
+  width: 100%;
+  height: 100%;
+  padding: 4.2%;
+  object-fit: contain;
+}
+
+.dim {
+  position: absolute;
+  inset: 0;
+  background: var(--inchiostro-carta);
+  opacity: 0;
+}
+
+/* ═══ Conferma ═══ */
+.done {
+  position: absolute;
+  inset: clamp(104px, 17vh, 170px) 0 auto;
+  z-index: 3;
+  padding-inline: var(--gutter);
+  text-align: center;
+  opacity: 0;
+}
+
+.settled .done {
+  pointer-events: auto;
+}
+
+.lead {
+  margin: 8px 0 16px;
+}

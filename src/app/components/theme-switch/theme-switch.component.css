@@ -1,0 +1,45 @@
+/* Quanto fluttua: sfuma tra 0 e 1, così passando dall'uno all'altro il disegno non scatta */
+@property --quota { syntax: '<number>'; inherits: false; initial-value: 0; }
+
+.switch {
+  display: flex;
+  gap: 2px;
+}
+
+button {
+  width: 44px;
+  height: 44px;
+  padding: 2px;
+  border-radius: 50%;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Spento: fermo, un po' più piccolo, senza colore. Raggi, occhi e stelle stanno fermi sempre: questo c'è in tutte le pagine */
+app-sky-drawing {
+  --vivo: paused;
+  --quota: 0;
+  scale: 0.8;
+  filter: grayscale(1);
+  opacity: 0.45;
+  animation: float 1.5s ease-in-out infinite alternate;
+  transition: --quota 0.5s ease, scale 0.5s var(--ease-spring), filter 0.4s ease, opacity 0.4s ease;
+}
+
+button:hover app-sky-drawing {
+  opacity: 0.75;
+}
+
+/* Acceso: colorato, fluttua piano */
+.on app-sky-drawing,
+.on:hover app-sky-drawing {
+  --quota: 1;
+  scale: 1;
+  filter: grayscale(0);
+  opacity: 1;
+}
+
+@keyframes float {
+  from { transform: translateY(calc(var(--quota) * 2.5px)); }
+  to { transform: translateY(calc(var(--quota) * -2.5px)); }
+}

@@ -1,0 +1,171 @@
+/* Tutte le misure sono in --u: un centesimo della larghezza.
+   --height, --mouth e --lip arrivano da SLEEVE in sleeve-layout.ts */
+:host {
+  display: block;
+  container-type: inline-size;
+  /* gli z-index qui sotto valgono solo dentro la bustina: fuori, il menu resta sopra */
+  isolation: isolate;
+}
+
+span {
+  display: block;
+}
+
+.scene {
+  --u: 1cqw;
+  --round: calc(1.2 * var(--u));
+  position: relative;
+  height: calc(var(--height) * var(--u));
+}
+
+/* ═══ Foglio dietro ═══ */
+/* Dentro la tasca schiarisce: visto attraverso la velina resta un colore pulito */
+.back {
+  position: absolute;
+  inset: calc((var(--mouth) - var(--lip)) * var(--u)) 0 0;
+  border-radius: var(--round);
+  background: linear-gradient(var(--back) calc(var(--lip) * var(--u)),
+    color-mix(in oklab, var(--back), #fff 62%) calc((var(--lip) + 12) * var(--u)));
+  box-shadow: var(--shadow-sheet);
+}
+
+/* ═══ Opere ═══ */
+.work {
+  position: absolute;
+  z-index: 1;
+  top: calc((var(--mouth) + var(--inside) - var(--h)) * var(--u));
+  left: calc((var(--x) - var(--w) / 2) * var(--u));
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+  transform-origin: 50% 100%;
+  transform: rotate(var(--tilt));
+  transition: transform 0.7s var(--ease-out), z-index 0s, opacity 0.4s ease;
+}
+
+.front {
+  z-index: 2;
+}
+
+.waiting {
+  opacity: 0;
+}
+
+.sunk {
+  transform: translateY(calc(var(--sink) * var(--u))) scale(var(--shrink));
+}
+
+/* Sfilata tutta e dritta. Passa davanti alle altre quando ormai sono scese */
+.picked {
+  z-index: 3;
+  transform: translate(calc(var(--slide) * var(--u)), calc((var(--inside) + 1) * -1 * var(--u))) scale(var(--grow));
+  transition-delay: 0s, 0.18s;
+}
+
+/* La prima uscita è più lenta, un'opera dopo l'altra */
+.entering .work {
+  transition-duration: 1.3s, 0s, 0.4s;
+  transition-delay: calc(var(--turn) + var(--i) * 90ms), 0s, 0s;
+}
+
+/* Finché è chiusa le opere si sistemano senza farsi notare */
+.entering .sunk {
+  transition: opacity 0.4s ease;
+}
+
+.work img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 calc(0.5 * var(--u)) calc(0.7 * var(--u)) rgb(38 36 84 / 0.24));
+}
+
+.card img {
+  padding: calc(1.3 * var(--u));
+  background: #fff;
+  box-shadow: 0 calc(0.5 * var(--u)) calc(1.6 * var(--u)) rgb(38 36 84 / 0.26);
+  filter: none;
+}
+
+/* ═══ Velina ═══ */
+.pocket {
+  position: absolute;
+  z-index: 4;
+  inset: calc(var(--mouth) * var(--u)) 0 0;
+}
+
+.veil,
+svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Più coprente in basso, dietro al titolo. La maschera sta qui e non su .pocket: lì spegnerebbe la sfocatura */
+.veil {
+  border-radius: 0 0 var(--round) var(--round);
+  background: linear-gradient(
+    color-mix(in srgb, var(--front) 56%, transparent),
+    color-mix(in srgb, var(--front) 72%, transparent) 32%,
+    color-mix(in srgb, var(--front) 86%, transparent) 60%,
+    color-mix(in srgb, var(--front) 92%, transparent));
+  backdrop-filter: blur(calc(0.35 * var(--u)));
+  mask: radial-gradient(circle calc(8.5 * var(--u)) at 50% 0, transparent 97%, #000);
+}
+
+.edge,
+.seam {
+  fill: none;
+}
+
+/* Taglio della carta */
+.edge {
+  stroke: #fff;
+  stroke-opacity: 0.55;
+  stroke-width: 0.4;
+}
+
+/* La cucitura della vecchia bustina di feltro, nel colore scelto dall'app */
+.seam {
+  stroke: var(--stitch);
+  stroke-width: 0.5;
+  stroke-linecap: round;
+  stroke-dasharray: 0.3 1.9;
+}
+
+/* ═══ Titolo, stampato sulla carta ═══ */
+.print {
+  position: absolute;
+  inset: auto calc(8 * var(--u)) calc(7.5 * var(--u));
+}
+
+/* Stessa misura per tutte le bustine; cala solo se il titolo è lungo */
+.title {
+  display: block;
+  font-size: calc(clamp(8.6, 160 / var(--letters), 10.8) * var(--u));
+  overflow-wrap: anywhere;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.1em 1em;
+  margin-top: calc(2.2 * var(--u));
+  font-size: max(0.95rem, calc(4.3 * var(--u)));
+  line-height: 1.25;
+}
+
+@container (max-width: 330px) {
+  .facts {
+    flex-direction: column;
+  }
+}
+
+@media (hover: hover) {
+  :host-context(a:hover) .go {
+    background-position: 100% 100%;
+    background-size: 0 1.5px;
+  }
+}

@@ -39,7 +39,7 @@
 }
 
 .name {
-  font-size: clamp(1.35rem, 2.6vw, 2.3rem);
+  font-size: clamp(1.25rem, 2vw, 1.8rem);
   line-height: 1.05;
   letter-spacing: -0.02em;
   text-align: center;
@@ -54,7 +54,7 @@
 
 .count {
   justify-self: end;
-  font-size: 1.25rem;
+  font-size: 1.125rem;
   font-variant-numeric: tabular-nums;
 }
 
@@ -123,6 +123,21 @@
   flex: none;
 }
 
+/* Finché la tavola non è scaricata gira lo spinner, poi l'immagine appare intera */
+.plate {
+  transition: opacity 0.35s ease;
+}
+
+.plate.pending {
+  opacity: 0;
+}
+
+.wait {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+}
+
 .sheet-canvas.is-zoomed {
   cursor: grab;
 }
@@ -147,7 +162,7 @@
   top: 50%;
   transform: translateY(-50%);
   flex-direction: column;
-  background: rgb(255 255 255 / 0.55);
+  background: rgb(255 255 255 / calc(0.55 * var(--velo)));
   padding: 6px 4px;
   border-radius: 9999px;
 }
@@ -160,7 +175,7 @@
 }
 
 .bar-arrow:hover {
-  background: #fff;
+  background: var(--velo-pieno);
 }
 
 .bar-arrow:disabled {
@@ -173,7 +188,7 @@
   width: 18px;
   height: 18px;
   border-radius: 9999px;
-  background: #ffffff;
+  background: var(--color-carta);
   border: 1px solid rgb(38 36 84 / 0.2);
   display: flex;
   align-items: center;
@@ -181,7 +196,7 @@
   font-size: 11px;
   font-weight: 700;
   line-height: 1;
-  color: var(--color-inchiostro);
+  color: var(--inchiostro-carta);
   transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
 }
 
@@ -193,7 +208,7 @@
 .page-stop.active .page-dot {
   background: transparent;
   border-color: transparent;
-  color: #ffffff;
+  color: var(--sopra-inchiostro);
 }
 
 /* Traccia: verticale da PC; touch-action none così trascinare non scorre la pagina */
@@ -213,7 +228,7 @@
   width: 4px;
   transform: translateX(-50%);
   border-radius: 9999px;
-  background: rgb(38 36 84 / 0.22);
+  background: color-mix(in oklab, var(--color-inchiostro) 22%, transparent);
   pointer-events: none;
 }
 
@@ -226,7 +241,7 @@
   height: 26px;
   border-radius: 9999px !important;
   background-color: var(--color-inchiostro);
-  border: 1.5px solid #ffffff;
+  border: 1.5px solid var(--color-carta);
   transform: translate(-50%, -50%) scale(1);
   transform-origin: center center;
   transition:
@@ -337,7 +352,7 @@
   width: 22px;
   height: 34px;
   padding-top: 6px;
-  border: 2px solid var(--color-inchiostro);
+  border: 2px solid var(--inchiostro-carta);
   border-radius: 999px;
   background: rgb(255 255 255 / 0.6);
 }
@@ -346,7 +361,7 @@
   width: 4px;
   height: 8px;
   border-radius: 999px;
-  background: var(--color-inchiostro);
+  background: var(--inchiostro-carta);
   animation: wheelScroll 1.6s ease-in-out infinite;
 }
 

@@ -1,10 +1,8 @@
-import { Component, computed, effect, inject, Signal, signal } from '@angular/core';
+import { Component, computed, inject, Signal, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '../../pipes/translate.pipe';
 import { ContentService } from '../../services/content.service';
-import { DyeService, GROUND } from '../../services/dye.service';
 import { cloudinaryResized, IMAGE_WIDTH } from '../../services/cloudinary-image';
-import { DyeDirective } from '../../directives/dye.directive';
 
 /** Formati del libro: la copertina segue le proporzioni dell'immagine, senza diventare una striscia */
 const MIN_RATIO = 0.74;
@@ -35,15 +33,12 @@ export interface PersonalProject {
 @Component({
   selector: 'app-personal-projects',
   standalone: true,
-  imports: [RouterLink, TranslatePipe, DyeDirective],
+  imports: [RouterLink, TranslatePipe],
   templateUrl: './personal-projects.component.html',
   styleUrl: './personal-projects.component.css'
 })
 export class PersonalProjectsComponent {
   private contentService = inject(ContentService);
-  private dye = inject(DyeService);
-
-  readonly ground = GROUND;
 
   /** true finché GET /portfolio non ha risposto */
   isLoading: Signal<boolean> = computed(() => !this.contentService.loaded());
@@ -70,12 +65,6 @@ export class PersonalProjectsComponent {
 
   /** Proporzioni delle copertine caricate */
   private ratios = signal<Record<string, number>>({});
-
-  constructor() {
-    effect(() => {
-      if (!this.isLoading() && !this.projects().length) this.dye.drop(GROUND.glicine);
-    });
-  }
 
   ratio(key: string): number {
     return this.ratios()[key] ?? 1;

@@ -1,0 +1,8 @@
+<div class="switch" role="group" [attr.aria-label]="'THEME' | translate">
+  @for (night of [false, true]; track night) {
+    <button type="button" [class.on]="theme.dark() === night" (click)="pick(night)" [attr.aria-pressed]="theme.dark() === night"
+      [attr.aria-label]="(night ? 'THEME_NIGHT' : 'THEME_DAY') | translate" [title]="(night ? 'THEME_NIGHT' : 'THEME_DAY') | translate">
+      <app-sky-drawing [night]="night"></app-sky-drawing>
+    </button>
+  }
+</div>

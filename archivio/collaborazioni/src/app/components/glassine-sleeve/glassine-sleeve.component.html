@@ -1,0 +1,26 @@
+<span class="scene" [class.entering]="picked() === undefined" [style.--turn.ms]="turn()">
+  <span class="back"></span>
+
+  @for (w of works(); track $index) {
+    <span class="work" [class.card]="w.card" [class.front]="w.front" [class.waiting]="!ready()"
+      [class.sunk]="turn() === null || (picked() ?? $index) !== $index" [class.picked]="picked() === $index" [ngStyle]="w.place">
+      <img [src]="w.src" alt="" loading="lazy" draggable="false" (load)="onImage(w.src, $event)" (error)="onImage(w.src)" />
+    </span>
+  }
+
+  <!-- Davanti: la velina con l'incavo per il pollice, la cucitura, il titolo stampato sulla carta -->
+  <span #pocket class="pocket">
+    <span class="veil"></span>
+    <svg viewBox="0 0 100 44" aria-hidden="true">
+      <path class="edge" d="M0,.2H41.5A8.5,8.5 0 0 0 58.5,.2H100" />
+      <path class="seam" d="M3.4,3V40.6H96.6V3" />
+    </svg>
+    <span class="print">
+      <strong class="title" [style.--letters]="title().length">{{ title() }}</strong>
+      <span class="facts">
+        <span>{{ text() }}</span>
+        <span class="go link">{{ cta() }}</span>
+      </span>
+    </span>
+  </span>
+</span>

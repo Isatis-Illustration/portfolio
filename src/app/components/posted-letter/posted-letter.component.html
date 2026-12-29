@@ -1,0 +1,71 @@
+@if (posting()) {
+  <div class="scene" [class.settled]="settled()" [style.height.px]="height()">
+    <div class="world" [style.--k]="size()" aria-hidden="true">
+
+      <!-- Dietro la lettera: palo, sagoma con l'ombra, interno e sportello -->
+      <div #behind class="box">
+        <div class="piece">
+          <svg viewBox="0 0 1 1">
+            <path class="cast" d="M186,-6H222L221,700H187Z M46,-170C120,-173 214,-172 286,-169C313,-168 333,-138 332,-94V-20Q332,0 312,0H0V-94C0,-138 19,-170 46,-170Z" />
+            <path class="post" d="M186,-6H222L221,700H187Z" />
+            <path class="post-dark" d="M186,-6H196V700H187Z" />
+            <path class="post-dark" d="M186,-6H222V12Q204,20 186,12Z" />
+            <path class="inside" d="M0,0V-94C0,-138 19,-170 46,-170S92,-138 92,-94V0Z" />
+            <path class="floor" d="M4,0L22,-22H92V0Z" />
+            <path class="rim" d="M2,-5V-94C2,-137 20,-170 46,-170" />
+          </svg>
+        </div>
+        <div #door class="piece">
+          <svg #outer viewBox="0 0 1 1">
+            <path class="lid" d="M-4,1V-94C-4,-141 17,-175 46,-175S96,-141 96,-94V1Z" />
+            <path class="seam blue" d="M8,-11V-93C8,-132 24,-160 46,-160S84,-132 84,-93V-11Z" />
+            <circle class="ink" cx="46" cy="-128" r="8" />
+          </svg>
+          <svg #inner viewBox="0 0 1 1">
+            <path class="lid back" d="M-4,1V-94C-4,-141 17,-175 46,-175S96,-141 96,-94V1Z" />
+            <path class="seam blue" d="M8,-11V-93C8,-132 24,-160 46,-160S84,-132 84,-93V-11Z" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- La lettera: le due metà sono copie della cartolina com'era sullo schermo. Dietro quella che gira c'è la copertina -->
+      @if (!arrived()) {
+      <div #letter class="letter">
+        <div #shade class="shade"></div>
+        <div #base class="half"><i #baseDim class="dim"></i></div>
+        <div #leaf class="half"><i #leafDim class="dim"></i></div>
+        <div #cover class="cover"><img #art [src]="COVER" alt="" /><i #coverDim class="dim"></i></div>
+      </div>
+      }
+
+      <!-- Davanti: il fianco che nasconde la lettera quando entra, e la bandierina -->
+      <div #front class="box">
+        <div class="piece">
+          <svg viewBox="0 0 1 1">
+            <path class="roof" d="M46,-170C120,-173 214,-172 286,-169C313,-168 333,-138 332,-94V-20Q332,0 312,0H92V-94C92,-138 73,-170 46,-170Z" />
+            <path class="shine" d="M112,-150C160,-153 226,-152 268,-150" />
+            <path class="wall" d="M92,-86C124,-97 160,-80 212,-85S296,-97 332,-86V-20Q332,0 312,0H92Z" />
+            <path class="seam" d="M105,-73C132,-80 164,-67 212,-72S290,-80 319,-74V-22Q319,-13 310,-13H105Z" />
+            <path class="rim" d="M46,-170C73,-170 92,-138 92,-94V-2" />
+            <text x="214" y="-24" text-anchor="middle">Isatis</text>
+          </svg>
+        </div>
+        <div #flag class="piece">
+          <svg viewBox="0 0 1 1">
+            <path class="red" d="M-4,0V-116Q-4,-120 0,-120T4,-116V0Z" />
+            <path class="red" d="M3,-121C-14,-126 -30,-116 -48,-121Q-53,-122 -52,-117L-50,-86Q-50,-82 -46,-82C-30,-78 -14,-88 3,-83Z" />
+            <circle class="ink" r="8" />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div #done class="done">
+      <div role="status">
+        <h2 class="title">{{ 'LETTER_POSTED' | translate }}</h2>
+        <p class="lead">{{ 'LETTER_POSTED_TEXT' | translate }}</p>
+      </div>
+      <button #again type="button" class="btn btn-light" (click)="reset()">{{ 'LETTER_AGAIN' | translate }}</button>
+    </div>
+  </div>
+}

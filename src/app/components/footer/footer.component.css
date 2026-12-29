@@ -1,4 +1,4 @@
-/* Fascia piena d'inchiostro: chiude la pagina e fa da base ai disegni tagliati dritti in basso */
+/* Fascia piena, scura in tutti e due i temi: chiude la pagina e fa da base ai disegni tagliati dritti in basso */
 .footer {
   position: relative;
   z-index: 1;
@@ -6,8 +6,8 @@
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 14px 40px;
-  padding: 30px var(--gutter) calc(var(--tabs) + 34px);
-  background: var(--color-inchiostro);
+  padding: 30px var(--lato) calc(var(--tabs) + 34px);
+  background: var(--fondo-footer);
   color: #fff;
   font-size: 1.0625rem;
 }

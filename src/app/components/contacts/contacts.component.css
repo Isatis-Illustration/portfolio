@@ -1,35 +1,22 @@
 .contacts {
-  max-width: 1320px;
+  max-width: calc(var(--pagina) + 2 * var(--gutter));
   margin-inline: auto;
-  padding: clamp(110px, 15vh, 150px) var(--gutter) 90px;
+  padding: clamp(100px, 11vh, 120px) var(--gutter) 70px;
+}
+
+.contacts.away {
+  display: none;
 }
 
 .head {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(220px, 30vw, 400px);
-  align-items: end;
-  gap: 24px;
-}
-
-.head > div {
-  padding-bottom: clamp(36px, 7vh, 76px);
+  max-width: 440px;
+  margin-inline: auto;
+  padding-bottom: clamp(28px, 5vh, 52px);
+  text-align: center;
 }
 
 .head .lead {
-  max-width: 34ch;
-  margin-top: 24px;
-}
-
-/* Sta appoggiata al bordo della cartolina */
-.caller {
-  width: 100%;
-  height: auto;
-  margin-bottom: -9%;
-}
-
-app-contacts-form {
-  position: relative;
-  display: block;
+  margin-top: 12px;
 }
 
 .direct {
@@ -38,11 +25,11 @@ app-contacts-form {
   align-items: flex-end;
   justify-content: space-between;
   gap: 26px 40px;
-  margin-top: clamp(44px, 8vh, 80px);
+  margin-top: clamp(36px, 6vh, 56px);
 }
 
 .email {
-  font-size: clamp(1.35rem, 3vw, 2.5rem);
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
   font-weight: 400;
   line-height: 1.35;
   overflow-wrap: anywhere;
@@ -52,20 +39,4 @@ app-contacts-form {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-}
-
-@media (max-width: 760px) {
-  .head {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-
-  .head > div {
-    padding-bottom: 12px;
-  }
-
-  .caller {
-    width: 200px;
-    margin: 0 8px -26px auto;
-  }
 }

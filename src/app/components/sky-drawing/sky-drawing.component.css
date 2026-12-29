@@ -1,0 +1,153 @@
+/* Con --vivo: paused il disegno sta fermo (raggi, occhi, stelle) */
+:host {
+  --late: 0.55s;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  stroke: #262454;
+  stroke-width: 3;
+}
+
+/* ═══ Le due forme. --late = la parte che arriva dopo, quando il viaggio è a metà ═══ */
+.rays,
+.body,
+.face {
+  transform-box: view-box;
+  transform-origin: 60px 60px;
+}
+
+.rays {
+  fill: #ffb84d;
+  transition: transform 0.55s var(--ease-spring) var(--late), opacity 0.3s ease var(--late);
+}
+
+.turning {
+  transform-box: view-box;
+  transform-origin: 60px 60px;
+  animation: turn 48s linear infinite;
+  animation-play-state: var(--vivo, running);
+}
+
+.body {
+  transition: transform 0.9s var(--ease-out);
+}
+
+.disc {
+  fill: #ffd54f;
+  transition: fill 1s ease;
+}
+
+.bite {
+  transform: translate(46px, -46px);
+  transition: transform 0.7s var(--ease-out);
+}
+
+.face {
+  transition: transform 0.8s var(--ease-out);
+}
+
+.cheeks {
+  fill: #ff9d7e;
+  stroke: none;
+}
+
+.eyes {
+  fill: #262454;
+  stroke: none;
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: blink 5.5s infinite;
+  animation-play-state: var(--vivo, running);
+}
+
+.awake,
+.asleep {
+  transition: opacity 0.25s ease 0.4s;
+}
+
+.asleep,
+.stars path {
+  opacity: 0;
+}
+
+.stars path {
+  fill: #ffe9a8;
+  stroke: none;
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  transform: scale(0);
+  transition: transform 0.4s ease, opacity 0.3s ease;
+}
+
+/* Notte: i raggi rientrano, il morso scava lo spicchio, la faccia si accoccola e si addormenta */
+:host(.night) .rays {
+  opacity: 0;
+  transform: scale(0.45) rotate(70deg);
+  transition: transform 0.6s ease-in, opacity 0.3s ease 0.3s;
+}
+
+:host(.night) .body {
+  transform: translate(-2px, 4px) scale(1.36);
+  transition-delay: 0.3s;
+}
+
+:host(.night) .disc {
+  fill: #fff1c2;
+}
+
+:host(.night) .bite {
+  transform: translate(17px, -13px);
+  transition-delay: var(--late);
+}
+
+:host(.night) .face {
+  transform: translate(-11.5px, 11px) rotate(-18deg) scale(0.6);
+  transition-delay: 0.3s;
+}
+
+:host(.night) .awake {
+  opacity: 0;
+}
+
+:host(.night) .asleep {
+  opacity: 1;
+}
+
+:host(.night) .stars path {
+  opacity: 1;
+  transform: none;
+  transition: transform 0.6s var(--ease-spring) calc(var(--late) + 0.35s), opacity 0.3s ease calc(var(--late) + 0.35s);
+  animation: twinkle 3.6s ease-in-out 2s infinite;
+  animation-play-state: var(--vivo, running);
+}
+
+:host(.night) .stars path:nth-child(2) {
+  animation-delay: 2.9s;
+}
+
+:host(.night) .stars path:nth-child(3) {
+  animation-delay: 4s;
+}
+
+.line {
+  stroke-width: 2.8;
+}
+
+@keyframes turn {
+  to { transform: rotate(1turn); }
+}
+
+@keyframes blink {
+  0%, 94%, 100% { transform: none; }
+  97% { transform: scaleY(0.12); }
+}
+
+@keyframes twinkle {
+  50% { opacity: 0.45; transform: scale(0.75); }
+}
