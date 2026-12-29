@@ -1,0 +1,1 @@
+var r="/image/upload/",o={figure:640,card:900,full:2400};function u(t,n){return i(t,`c_limit,w_${n},f_auto,q_auto`)}function e(t,n){return i(t,`e_trim/c_limit,w_${n},f_auto,q_auto`)}function c(t){return i(t,"c_limit,w_80,f_jpg,q_70,pg_1")}function i(t,n){return!t||!t.includes("res.cloudinary.com")||!t.includes(r)?t:t.replace(r,`${r}${n}/`)}export{o as a,u as b,e as c,c as d};
