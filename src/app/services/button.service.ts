@@ -1,4 +1,4 @@
-import { computed, inject, Injectable, signal, Signal, WritableSignal } from '@angular/core';
+import { computed, inject, Injectable, Signal } from '@angular/core';
 import { TranslationService } from './translation.service';
 import { CustomButton } from './models/models';
 
@@ -11,7 +11,6 @@ export const COLLABORATIONS_FRAGMENT = 'collaborations';
 export class ButtonService {
   translateService: TranslationService = inject(TranslationService);
   lang: Signal<string> = computed(() => this.translateService.currentLanguage());
-  isNavbarMenuOpen: WritableSignal<boolean> = signal(false);
 
   buttons: Signal<CustomButton[]> = computed(() => [
     {

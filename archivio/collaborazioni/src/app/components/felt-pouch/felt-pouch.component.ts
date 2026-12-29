@@ -12,7 +12,7 @@ let count = 0;
 
 /**
  * La bustina di feltro del vecchio sito, com'era: stessi colori, caratteri, ombre e movimenti
- * (git show main:src/app/components/home/home.component.css). Cambia solo la misura: segue la larghezza che le si dà.
+ * (git show 8379d24:src/app/components/home/home.component.css). Cambia solo la misura: segue la larghezza che le si dà.
  * Le foto si aprono a ventaglio al passaggio del mouse; da touch il primo tocco le apre, il secondo entra nel progetto.
  * Colori da chi la usa: --back (dietro), --front (tasca), --stitch (cucitura).
  */

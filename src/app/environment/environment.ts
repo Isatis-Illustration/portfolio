@@ -4,9 +4,6 @@ export const environment = {
     baseUrl: 'https://cloudinary-backend-iota.vercel.app/api',  // http://localhost:3000/api  //  https://cloudinary-backend-iota.vercel.app/api
     formUlr: '/images/send-mail',
     portfolioUrl:`/portfolio`,
-    icons: {
-      logo: `assets/logo/logo.gif`,
-    },
     user: {
       nick: 'Isatis',
       firstName: 'Isabella',

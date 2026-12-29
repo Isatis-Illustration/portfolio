@@ -1,6 +1,6 @@
 RESTYLE - PROSSIME MODIFICHE
-Branch: feature/restyle-pastello (ogni push aggiorna https://isatis-illustration.github.io/portfolio/new/)
-Il vecchio sito è su main: "git show main:<file>" per rivedere il codice di prima.
+Il restyle è il sito ufficiale: ogni push su main aggiorna https://isatis-illustration.github.io/portfolio/
+Il vecchio sito è solo nella storia di git: "git show 8379d24:<file>" per rivedere il codice di prima.
 "DA DECIDERE" = domande da chiudere all'inizio della prossima sessione, tutte insieme.
 
 
@@ -23,7 +23,7 @@ Il vecchio sito è su main: "git show main:<file>" per rivedere il codice di pri
     Resta: l'app cloudinary-uploader mostra ancora l'anteprima della bustina di feltro.
 
 [ ] 3. Sezione collaborazioni in profilo: allineare quella di prima con nuovo design
-    Dove: src/app/components/profile. Prima: git show main:src/app/components/profile/profile.component.html (righe 60-84).
+    Dove: src/app/components/profile. Prima: git show 8379d24:src/app/components/profile/profile.component.html (righe 60-84).
     Prima era: card con titolo del CV, sottotitolo "Collaborazioni", elenco con stella, titolo e descrizione sotto,
           miniatura a destra della voce al passaggio del mouse.
     Nota: la chiave PROFILE_CV_TITLE è stata tolta da it.json e en.json: se serve, rimetterla in entrambi.
