@@ -36,12 +36,11 @@ Il vecchio sito è solo nella storia di git: "git show 8379d24:<file>" per rived
 [x] 5. Cambiare font
     Fatto: titoli in Barriecito come nel vecchio sito (--font-titoli), testo in Ysabeau Infant.
 
-[ ] 6. Togliere il cambio di colore passando sulle foto, lasciarlo solo nel dettaglio "Le tinte di quest'opera".
+[x] 6. Togliere il cambio di colore passando sulle foto, lasciarlo solo nel dettaglio "Le tinte di quest'opera".
        Di conseguenza scegliere colore di default per le sezioni
     Fatto: via il cambio di colore al passaggio e scorrendo (archivio/tintura). Un colore unico per tutto il sito con il
            motivo di sfondo del vecchio sito; la sezione collaborazioni ha una fascia di un altro colore senza motivo.
-    Resta: scegliere i colori definitivi con la palette di debug (npm start, pulsante "Colori" in basso a sinistra)
-           e incollarli in src/styles.css. Quelli attuali sono provvisori.
+    Deciso: i colori attuali sono quelli definitivi. La palette per provarne altri è in archivio/palette.
 
 [x] 7. Img in contatti
     Fatto: tolta (il disegno è in archivio/disegni).
@@ -55,10 +54,9 @@ Il vecchio sito è solo nella storia di git: "git show 8379d24:<file>" per rived
     in src/app/components/profile/profile.component.html.
 
 
-[ ] 10. Tema scuro: scegliere i colori definitivi
-    Fatto: sole in Home che diventa luna e cambia tema, tutte le pagine adattate. I colori scuri sono provvisori.
-    Resta: provarli con la palette di debug (npm start, pulsante "Colori": modifica il tema acceso)
-           e incollarli in :root[data-theme='dark'] in src/styles.css.
+[x] 10. Tema scuro: scegliere i colori definitivi
+    Fatto: sole in Home che diventa luna e cambia tema, tutte le pagine adattate.
+    Deciso: i colori scuri attuali sono quelli definitivi.
 
 
 [x] 11. Francobolli in Contatti

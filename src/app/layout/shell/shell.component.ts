@@ -1,4 +1,4 @@
-import { Component, inject, isDevMode } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { CommonModule } from '@angular/common';
@@ -6,21 +6,17 @@ import { DyeService, SITE_GROUND } from '../../services/dye.service';
 import { NavigationComponent } from '../../components/navigation/navigation.component';
 import { FooterComponent } from '../../components/footer/footer.component';
 import { DyeCanvasComponent } from '../../components/dye-canvas/dye-canvas.component';
-import { DebugPaletteComponent } from '../../components/debug-palette/debug-palette.component';
 
 @Component({
   selector: 'app-shell',
   standalone: true,
-  imports: [RouterOutlet, NavigationComponent, FooterComponent, DyeCanvasComponent, DebugPaletteComponent, CommonModule],
+  imports: [RouterOutlet, NavigationComponent, FooterComponent, DyeCanvasComponent, CommonModule],
   templateUrl: './shell.component.html',
   styleUrl: './shell.component.css'
 })
 export class ShellComponent {
   router: Router = inject(Router);
   private dye: DyeService = inject(DyeService);
-
-  /** Palette per provare i colori: solo con il server locale, il sito pubblicato non la scarica nemmeno */
-  readonly debug = isDevMode();
 
   constructor() {
     // Uscendo da un'opera o da un progetto si torna al colore del sito

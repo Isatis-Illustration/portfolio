@@ -6,7 +6,7 @@
    TEMA
    Inchiostro indaco (il guado, Isatis tinctoria) su un fondo unico per tutto il sito, con il motivo
    del vecchio sito. Le collaborazioni in Home hanno una fascia di un altro colore.
-   Per provare altri colori c'è la palette di debug (components/debug-palette), solo con "npm start".
+   Per provare altri colori dal vivo c'è la palette messa da parte in archivio/palette.
    ═══════════════════════════════════════════ */
 @theme {
   --color-inchiostro: #262454;
