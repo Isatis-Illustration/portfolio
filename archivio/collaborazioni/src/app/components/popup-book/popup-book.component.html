@@ -1,0 +1,50 @@
+<span class="scene">
+  <span #book class="book">
+    <span class="ground"></span>
+
+    <!-- Pagina di fondo: dentro l'etichetta con titolo e invito, fuori la copertina -->
+    <span class="wall inside">
+      <svg viewBox="0 0 300 315" preserveAspectRatio="none" aria-hidden="true">
+        <path class="paper" [attr.d]="paper" />
+        <path class="seam" d="M11,308V38Q11,33 19,29C68,7 114,23 150,27C186,23 232,7 281,29Q289,33 289,38V308" />
+        <path class="dark" [attr.d]="paper" />
+      </svg>
+      <span class="label">
+        <strong class="title" [style.--letters]="title().length">{{ title() }}</strong>
+        <span class="text">{{ text() }}</span>
+        <span class="go">{{ cta() }}</span>
+      </span>
+    </span>
+    <span class="wall cover" aria-hidden="true">
+      <svg viewBox="0 0 300 315" preserveAspectRatio="none">
+        <path class="paper" [attr.d]="paper" />
+        <path class="seam" d="M11,304V38Q11,33 19,29C68,7 114,23 150,27C186,23 232,7 281,29Q289,33 289,38V304Z" />
+      </svg>
+      <span class="label">
+        <span class="title" [style.--letters]="title().length">{{ title() }}</span>
+      </span>
+    </span>
+
+    <!-- Base: il blocco delle pagine sulla copertina, sopra la pagina davanti con le ombre delle figure -->
+    @for (i of layers; track i) {
+      <span class="layer" [class.board]="i > pages" [style.--i]="i"></span>
+    }
+    <span class="floor">
+      <svg viewBox="0 0 300 198" preserveAspectRatio="none" aria-hidden="true">
+        <path class="seam" d="M11,5V178Q11,187 20,187H280Q289,187 289,178V5" />
+      </svg>
+      <span class="shades">
+        @for (f of cast(); track $index) {
+          <span class="shade" [class.card]="f.card" [ngStyle]="f.place"></span>
+        }
+      </span>
+      <span class="dark"></span>
+    </span>
+
+    @for (f of cast(); track $index) {
+      <span #figure class="figure" [class.card]="f.card" [ngStyle]="f.place">
+        <img [src]="f.src" alt="" loading="lazy" draggable="false" (load)="onImage(f.src, $event)" (error)="onImage(f.src)" />
+      </span>
+    }
+  </span>
+</span>

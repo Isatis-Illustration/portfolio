@@ -1,3 +1,91 @@
+RESTYLE - PROSSIME MODIFICHE
+Il restyle è il sito ufficiale: ogni push su main aggiorna https://isatis-illustration.github.io/portfolio/
+Il vecchio sito è solo nella storia di git: "git show 8379d24:<file>" per rivedere il codice di prima.
+"DA DECIDERE" = domande da chiudere all'inizio della prossima sessione, tutte insieme.
+
+
+[ ] 1. Aggiungere un sole che puoi draggare che cambia le ombre
+    Dove: l'ombra comune è --shadow-sheet in src/styles.css (classe .sheet: galleria, dettaglio, cartolina).
+          Hanno ombre proprie: hover galleria (drop-shadow), bustine della Home (opere, tasca ed
+          etichetta in pastel-pouch.component.css), libri dei progetti personali
+          (ombra a terra), leporello (.under a terra e .crease nelle pieghe), viewer, menu.
+    Idea: la posizione del sole diventa variabili CSS globali (direzione e lunghezza), lette da tutte le ombre.
+    Attenzione: aggiornare al massimo una volta per fotogramma; usabile anche da touch e tastiera.
+    DA DECIDERE: su tutte le pagine o solo in Home? Resta dove lo lasci cambiando pagina?
+                 Disegnato da Isabella o fatto da noi? (c'è già il girasole: assets/stickers/sticker_flower.png)
+
+[x] 2. Come nel vecchio sito aggiungere le bustine, ma allineate a questo design
+    Fatto: bustine allineate (components/pastel-pouch). Tasca ondulata, cucitura, ventaglio ed etichetta "Esplora Progetto"
+           che esce da sotto come nelle vecchie, con carattere, inchiostro e ombre di questo sito.
+    Deciso: solo collaborazioni in Home, al posto delle fasce colorate. I progetti personali tengono i loro libri.
+    Messe da parte: libro pop-up, bustina di semi, bustina in velina, bustina del vecchio sito e il selettore per confrontarle.
+          Sono in archivio/collaborazioni, che non arriva al browser. Come riusarle: README.md in quella cartella.
+    Resta: l'app cloudinary-uploader mostra ancora l'anteprima della bustina di feltro.
+
+[ ] 3. Sezione collaborazioni in profilo: allineare quella di prima con nuovo design
+    Dove: src/app/components/profile. Prima: git show 8379d24:src/app/components/profile/profile.component.html (righe 60-84).
+    Prima era: card con titolo del CV, sottotitolo "Collaborazioni", elenco con stella, titolo e descrizione sotto,
+          miniatura a destra della voce al passaggio del mouse.
+    Nota: la chiave PROFILE_CV_TITLE è stata tolta da it.json e en.json: se serve, rimetterla in entrambi.
+
+[ ] 4. Smussare al 3% la punta delle card in galleria
+    Dove: .frame in src/app/components/gallery/gallery.component.css (e l'immagine dentro, con raggio più piccolo).
+    Attenzione: "border-radius: 3%" su card non quadrate dà angoli ovali; per averli tondi calcolare il 3% della larghezza.
+    DA DECIDERE: anche il foglio nel dettaglio? La card si trasforma in quel foglio, con angoli diversi si nota.
+
+[x] 5. Cambiare font
+    Fatto: titoli in Barriecito come nel vecchio sito (--font-titoli), testo in Ysabeau Infant.
+
+[ ] 6. Togliere il cambio di colore passando sulle foto, lasciarlo solo nel dettaglio "Le tinte di quest'opera".
+       Di conseguenza scegliere colore di default per le sezioni
+    Fatto: via il cambio di colore al passaggio e scorrendo (archivio/tintura). Un colore unico per tutto il sito con il
+           motivo di sfondo del vecchio sito; la sezione collaborazioni ha una fascia di un altro colore senza motivo.
+    Resta: scegliere i colori definitivi con la palette di debug (npm start, pulsante "Colori" in basso a sinistra)
+           e incollarli in src/styles.css. Quelli attuali sono provvisori.
+
+[x] 7. Img in contatti
+    Fatto: tolta (il disegno è in archivio/disegni).
+
+[x] 8. Riaggiungere il sistema di stickers
+    Niente da fare: funziona ancora (clic destro, app.component.ts). In Contatti è spento apposta,
+    per lasciare il menu del tasto destro e poter copiare i riferimenti: non riattivarlo lì.
+
+[ ] 9. Foto in fondo al profilo, accanto a "Hai un progetto in mente?"
+    Il posto è già tenuto libero (3:2, su telefono sparisce finché è vuoto): mettere l'<img> dentro .cta-photo
+    in src/app/components/profile/profile.component.html.
+
+
+[ ] 10. Tema scuro: scegliere i colori definitivi
+    Fatto: sole in Home che diventa luna e cambia tema, tutte le pagine adattate. I colori scuri sono provvisori.
+    Resta: provarli con la palette di debug (npm start, pulsante "Colori": modifica il tema acceso)
+           e incollarli in :root[data-theme='dark'] in src/styles.css.
+
+
+[x] 11. Francobolli in Contatti
+    Fatto: gatto, rana, fiori, topo e onde, da trascinare sulla lettera. A ogni visita parte uno a caso.
+    Per aggiungerne altri: disegno in src/assets/francobolli (quadrato, circa 480 px, webp)
+           e una riga in src/app/services/stamps.ts. Forma e colore del bordo si adattano da soli.
+           Per l'email serve anche il PNG già timbrato nel backend (lib/stamps e lib/letter.js), altrimenti lì esce il gatto.
+
+
+[x] 12. Contatti: animazione quando il messaggio parte
+    Fatto: la cartolina si chiude con un'illustrazione in copertina e finisce in una cassetta delle lettere
+           (components/posted-letter). Le tre versioni 3D provate prima sono in archivio/lettera.
+    Per cambiare illustrazione: sostituire src/assets/contacts/copertina.webp (circa 900 px di larghezza).
+
+
+[x] 13. Tema: sole e luna a destra di IT EN in tutte le pagine tranne la Home. Stesso disegno della Home, tutti e due
+           in vista: quello attivo è colorato e fluttua, l'altro è fermo e spento (components/theme-switch).
+
+
+TROVATO DURANTE I CONTROLLI (non richiesto)
+[ ] Progetti personali da telefono: "Passa sopra un libro per sbirciare dentro" non ha senso senza mouse
+    (PERSONAL_PROJECTS_SUBTITLE in it.json e en.json).
+[ ] Navarra Editore: i PNG delle caprette sono piccoli (145-344 px di larghezza), da grandi risultano un po' morbidi,
+    e la n. 2 ha due puntini staccati vicino alle corna. Da chiedere a Isabella e ricaricare dall'app.
+
+
+VECCHIE VOCI
 aggiungere form,
 aggiungere info,
 aggiungere privacy policy view,

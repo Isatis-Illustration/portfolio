@@ -8,6 +8,8 @@ export class IconService {
 
   sanitizer: DomSanitizer = inject(DomSanitizer);
 
+  private ready: Record<string, SafeHtml> = {};
+
   icons: Record<string, string> = {
 
     policy:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor" class="size-6" stroke-width="1.5" stroke="currentColor">
@@ -81,9 +83,8 @@ export class IconService {
    * @returns SafeHtml object containing the icon SVG.
    */
   getIcon(name: string): SafeHtml {
-
-    const icon = this.icons[name];
-    return this.getSanitizedHTML(icon);
+    // Sempre lo stesso oggetto: con uno nuovo Angular riscrive l'icona a ogni controllo, e un clic in corso si perde
+    return this.ready[name] ??= this.getSanitizedHTML(this.icons[name]);
   }
 
   /**

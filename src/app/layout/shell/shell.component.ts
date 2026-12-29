@@ -1,24 +1,32 @@
-import { Component, inject } from '@angular/core';
-import { Router, RouterOutlet } from '@angular/router';
-import { TopNavComponent } from '../../components/top-nav/top-nav.component';
-import { FooterComponent } from '../../components/footer/footer.component';
-import { IconService } from '../../services/icon.service';
-import { SafeHtml } from '@angular/platform-browser';
+import { Component, inject, isDevMode } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { CommonModule } from '@angular/common';
+import { DyeService, SITE_GROUND } from '../../services/dye.service';
+import { NavigationComponent } from '../../components/navigation/navigation.component';
+import { FooterComponent } from '../../components/footer/footer.component';
+import { DyeCanvasComponent } from '../../components/dye-canvas/dye-canvas.component';
+import { DebugPaletteComponent } from '../../components/debug-palette/debug-palette.component';
 
 @Component({
   selector: 'app-shell',
   standalone: true,
-  imports: [RouterOutlet, TopNavComponent, FooterComponent, CommonModule],
+  imports: [RouterOutlet, NavigationComponent, FooterComponent, DyeCanvasComponent, DebugPaletteComponent, CommonModule],
   templateUrl: './shell.component.html',
   styleUrl: './shell.component.css'
 })
 export class ShellComponent {
-  iconService: IconService = inject(IconService);
   router: Router = inject(Router);
+  private dye: DyeService = inject(DyeService);
 
-  getBackground(): SafeHtml {
-    return this.iconService.getIcon('background');
+  /** Palette per provare i colori: solo con il server locale, il sito pubblicato non la scarica nemmeno */
+  readonly debug = isDevMode();
+
+  constructor() {
+    // Uscendo da un'opera o da un progetto si torna al colore del sito
+    this.router.events.pipe(takeUntilDestroyed()).subscribe(e => {
+      if (e instanceof NavigationEnd && !this.isDetailRoute()) this.dye.drop(SITE_GROUND);
+    });
   }
 
   isDetailRoute(): boolean {

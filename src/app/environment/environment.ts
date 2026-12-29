@@ -4,17 +4,11 @@ export const environment = {
     baseUrl: 'https://cloudinary-backend-iota.vercel.app/api',  // http://localhost:3000/api  //  https://cloudinary-backend-iota.vercel.app/api
     formUlr: '/images/send-mail',
     portfolioUrl:`/portfolio`,
-    icons: {
-      logo: `assets/logo/logo.gif`,
-      nameGif: 'assets/home/name.gif',
-      lNameGif: 'assets/home/surname.gif',
-      contactImg: 'assets/contacts/contactImg.png',
-    },
     user: {
       nick: 'Isatis',
       firstName: 'Isabella',
       lastName: 'Laurenzi',
-      imageUrl: 'assets/personal/artist.gif',
+      imageUrl: 'assets/personal/foto.webp',
       
       instagram: {
           nick: '@isatis.illustration',

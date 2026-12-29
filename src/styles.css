@@ -1,358 +1,331 @@
 @import "tailwindcss";
+/* Tailwind cerca classi in tutto il progetto: le versioni archiviate non devono finire nel sito */
+@source not "../archivio";
 
 /* ═══════════════════════════════════════════
-   THEME — Palette, Font, Spacing, Shadows
+   TEMA
+   Inchiostro indaco (il guado, Isatis tinctoria) su un fondo unico per tutto il sito, con il motivo
+   del vecchio sito. Le collaborazioni in Home hanno una fascia di un altro colore.
+   Per provare altri colori c'è la palette di debug (components/debug-palette), solo con "npm start".
    ═══════════════════════════════════════════ */
 @theme {
-  /* Palette */
-  --color-crema: #FFF8E1;
-  --color-crema-scuro: #FFECB3;
-  --color-verde-pastello: #C8E6C9;
-  --color-verde-scuro: #81C784;
-  --color-arancione: #F2B0A3;
-  --color-giallo: #FFD54F;
-  --color-logo: #CCD7F3;
-  --color-marrone: #362B2B;
+  --color-inchiostro: #262454;
+  --color-inchiostro-soft: color-mix(in oklab, var(--color-inchiostro), white 20%);
+  --color-carta: #ffffff;
+  --color-fiore: oklch(0.87 0.155 95);
 
-  /* Vecchi alias per compatibilità temporanea */
-  --color-primary: #81C784;
-  --color-secondary: #FFF8E1;
-  --color-info: #362B2B;
-  --color-border: #FFECB3;
-  --color-bg-image: #ffffff;
-  --color-title: #362B2B;
-  --color-navbar-menu: #81C784;
-  --color-navbar-bor: #C8E6C9;
+  --color-sfondo: #fff8e1;
+  --color-collab: #fff2c8;
+  --color-motivo: #ffd54f;
 
-  /* Font families */
-  --font-barriecito: 'Barriecito', cursive, system-ui;
-  --font-fredoka: 'Fredoka', sans-serif;
-  --font-quicksand: 'Quicksand', sans-serif;
+  --color-petalo: oklch(0.89 0.058 5);
+  --color-pesca: oklch(0.905 0.062 58);
+  --color-burro: oklch(0.94 0.075 98);
+  --color-salvia: oklch(0.9 0.05 152);
+  --color-cielo: oklch(0.9 0.04 236);
+  --color-glicine: oklch(0.875 0.055 298);
 
-  /* Border radius */
-  --radius-card: 16px;
-  --radius-button: 9999px;
+  /* Le tinte di ciò che sta sopra lo sfondo (linguette, menu, francobollo) */
+  --color-petalo-2: #fecdd8;
+  --color-pesca-2: #ffc9a3;
+  --color-burro-2: #f4de82;
+  --color-salvia-2: #b6ecc0;
+  --color-cielo-2: #d1edff;
+  --color-glicine-2: #e2d6ff;
 
-  /* Shadows */
-  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.06);
-  --shadow-card-hover: 0 8px 32px rgba(242, 176, 163, 0.3);
-  --shadow-glow: 0 0 30px rgba(242, 176, 163, 0.4);
+  /* Ysabeau è "Isabella" in francese antico; Infant è il taglio per i libri per bambini */
+  --font-testo: 'Ysabeau Infant', 'Gill Sans', 'Trebuchet MS', sans-serif;
+  /* I titoli del vecchio sito. Ha un solo peso */
+  --font-titoli: 'Barriecito', cursive, system-ui;
 }
 
+:root {
+  /* Quanto si vede il motivo di sfondo (0-1) */
+  --motivo-forza: 0.15;
+  --gutter: clamp(18px, 4.4vw, 72px);
+  /* Margine laterale che tiene il contenuto entro --pagina e centrato. Solo nei padding di blocchi larghi quanto lo
+     schermo: la percentuale è la larghezza di chi li contiene */
+  --pagina: 1240px;
+  --lato: max(var(--gutter), (100% - var(--pagina)) / 2);
+  /* Spazio occupato in basso dalle linguette */
+  --tabs: 52px;
+  /* Colore delle ombre, da usare con rgb(var(--ombra) / quanto) */
+  --ombra: 38 36 84;
+  --shadow-sheet: 0 1px 2px rgb(var(--ombra) / 0.12), 0 18px 40px -14px rgb(var(--ombra) / 0.38);
+  /* Inchiostro su carta o su una tinta chiara: resta scuro anche di notte (vedi .su-carta) */
+  --inchiostro-carta: var(--color-inchiostro);
+  /* Testo sopra una campitura d'inchiostro (pulsanti) */
+  --sopra-inchiostro: #ffffff;
+  --fondo-footer: var(--color-inchiostro);
+  /* Quanto sono forti i veli bianchi sopra lo sfondo, e il velo pieno al passaggio del mouse */
+  --velo: 1;
+  --velo-pieno: #ffffff;
+  /* Filtro sulla firma, che è un'immagine color inchiostro */
+  --firma: none;
+  --ease-out: cubic-bezier(0.2, 0.75, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.5, 0.64, 1);
+}
 
 /* ═══════════════════════════════════════════
-   BASE STYLES
+   TEMA SCURO
+   La notte è una tinta di guado: sfondo indaco, testo color crema. La carta resta bianca (molte opere hanno
+   il fondo bianco) e fogli, cartolina, bustine e linguette tengono l'inchiostro scuro. Si accende dal sole in Home (vedi ThemeService).
    ═══════════════════════════════════════════ */
-html,
-body {
-  background-color: var(--color-crema);
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-inchiostro: #f6ecd0;
+  --color-inchiostro-soft: color-mix(in oklab, var(--color-inchiostro), var(--color-sfondo) 22%);
+  --color-sfondo: #211f4b;
+  --color-collab: #2b2961;
+  --color-motivo: #9a93f0;
+
+  --color-petalo-2: oklch(0.79 0.085 5);
+  --color-pesca-2: oklch(0.8 0.09 58);
+  --color-burro-2: oklch(0.84 0.1 95);
+  --color-salvia-2: oklch(0.81 0.075 152);
+  --color-cielo-2: oklch(0.81 0.065 236);
+  --color-glicine-2: oklch(0.78 0.085 298);
+
+  --motivo-forza: 0.13;
+  --ombra: 8 6 30;
+  --inchiostro-carta: #262454;
+  --sopra-inchiostro: #211f4b;
+  --fondo-footer: #151334;
+  --velo: 0.18;
+  --velo-pieno: rgb(255 255 255 / 0.24);
+  --firma: brightness(0) invert(0.94) sepia(0.22);
+}
+
+.su-carta,
+.sheet:not(.no-card) {
+  --color-inchiostro: var(--inchiostro-carta);
+  --color-inchiostro-soft: color-mix(in oklab, var(--inchiostro-carta), white 20%);
+  --sopra-inchiostro: #ffffff;
+  color: var(--color-inchiostro);
+}
+
+/* Tramonto: registrate come colori, le variabili sfumano da un tema all'altro invece di scattare */
+@property --color-inchiostro { syntax: '<color>'; inherits: true; initial-value: #262454; }
+@property --color-sfondo { syntax: '<color>'; inherits: true; initial-value: #fff8e1; }
+@property --color-collab { syntax: '<color>'; inherits: true; initial-value: #fff2c8; }
+@property --color-motivo { syntax: '<color>'; inherits: true; initial-value: #ffd54f; }
+@property --sopra-inchiostro { syntax: '<color>'; inherits: true; initial-value: #ffffff; }
+@property --fondo-footer { syntax: '<color>'; inherits: true; initial-value: #262454; }
+@property --velo { syntax: '<number>'; inherits: true; initial-value: 1; }
+
+/* La durata è DUSK_MS in theme.service.ts */
+:root[data-dusk] {
+  transition: 1.3s ease-in-out;
+  transition-property: --color-inchiostro, --color-sfondo, --color-collab, --color-motivo,
+    --sopra-inchiostro, --fondo-footer, --velo;
+}
+
+/* Le transizioni proprie dei pezzi inseguirebbero il colore che cambia, arrivando in ritardo */
+[data-dusk] :is(.btn, .lang span, .top-icon) {
+  transition: none !important;
+}
+
+html {
   height: 100%;
+  background-color: var(--color-sfondo);
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-inchiostro) transparent;
 }
 
 body {
-  font-family: var(--font-quicksand);
-  font-weight: 400;
-  color: var(--color-title);
-}
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: var(--font-barriecito);
+  min-height: 100%;
+  font-family: var(--font-testo);
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--color-inchiostro);
+  overflow-x: clip;
 }
 
 ::selection {
-  background-color: var(--color-giallo);
-  color: var(--color-marrone);
+  background-color: var(--color-inchiostro);
+  color: var(--sopra-inchiostro);
 }
 
-
-/* ═══════════════════════════════════════════
-   UTILITY CLASSES
-   ═══════════════════════════════════════════ */
-@layer utilities {
-  .font-barriecito {
-    font-family: var(--font-barriecito);
-  }
-
-  .font-fredoka {
-    font-family: var(--font-fredoka);
-  }
-
-  .font-quicksand {
-    font-family: var(--font-quicksand);
-  }
-
-  /* Dropdown animation */
-  @keyframes dropdown {
-    0% {
-      transform: scaleY(0);
-      opacity: 0;
-    }
-
-    100% {
-      transform: scaleY(1);
-      opacity: 1;
-    }
-  }
-
-  .animate-dropdown {
-    animation: dropdown 0.3s ease-out forwards;
-  }
-
-  /* Fade in up — scroll reveal */
-  @keyframes fadeInUp {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  .animate-fade-in-up {
-    animation: fadeInUp 0.5s ease-out forwards;
-  }
-
-  /* Hero stagger */
-  @keyframes heroEntrance {
-    from {
-      opacity: 0;
-      transform: translateY(30px);
-    }
-
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  .animate-hero-entrance {
-    animation: heroEntrance 0.6s ease-out forwards;
-  }
-
-  /* Scrollbar hide/show */
-  .scrollbar-hide {
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-  }
-
-  .scrollbar-hide::-webkit-scrollbar {
-    display: none;
-  }
-
-  .scrollbar-show {
-    scrollbar-width: auto;
-    -ms-overflow-style: auto;
-  }
-
-  .scrollbar-show::-webkit-scrollbar {
-    display: block;
-  }
-
-  /* 3D transforms */
-  .perspective {
-    perspective: 1000px;
-  }
-
-  .preserve-3d {
-    transform-style: preserve-3d;
-  }
-
-  .backface-hidden {
-    backface-visibility: hidden;
-  }
-
-  .rotate-y-180 {
-    transform: rotateY(180deg);
-  }
-}
-
-
-/* ═══════════════════════════════════════════
-   SCROLLBAR — Globale su tutto il sito
-   ═══════════════════════════════════════════ */
-html::-webkit-scrollbar,
-*::-webkit-scrollbar {
-  width: 6px;
-}
-
-html::-webkit-scrollbar-track,
-*::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-html::-webkit-scrollbar-thumb,
-*::-webkit-scrollbar-thumb {
-  background: var(--color-verde-scuro);
-  border-radius: 3px;
-}
-
-html::-webkit-scrollbar-thumb:hover,
-*::-webkit-scrollbar-thumb:hover {
-  background: var(--color-verde-pastello);
-}
-
-html,
-* {
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-verde-scuro) transparent;
-}
-
-
-/* ═══════════════════════════════════════════
-   VIEWER (medium-zoom override)
-   ═══════════════════════════════════════════ */
-html body .medium-zoom-overlay {
-  position: fixed !important;
-  top: 0 !important;
-  left: 0 !important;
-  width: 100vw !important;
-  height: 100vh !important;
-  background-color: var(--color-crema) !important;
-  z-index: 99999 !important;
-}
-
-html body .medium-zoom-image--opened {
-  z-index: 100000 !important;
-}
-
-
-/* ═══════════════════════════════════════════
-   REDUCED MOTION — Accessibilità
-   ═══════════════════════════════════════════ */
-@media (prefers-reduced-motion: reduce) {
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-
-/* ═══════════════════════════════════════════
-   BACKGROUND PATTERN — main content area
-   ═══════════════════════════════════════════ */
-.main-content {
-  position: relative;
-}
-
-.main-content::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-color: var(--color-giallo);
-  /* ← colore del pattern */
-  -webkit-mask-image: url('assets/background/pattern.svg');
-  mask-image: url('assets/background/pattern.svg');
-  -webkit-mask-repeat: repeat;
-  mask-repeat: repeat;
-  -webkit-mask-size: 320px 320px;
-  mask-size: 320px 320px;
-  opacity: 0.25;
+:focus-visible {
+  outline: 3px solid var(--color-inchiostro);
+  outline-offset: 4px;
+  border-radius: 6px;
 }
 
 /* ═══════════════════════════════════════════
-   MASONRY GRID
+   TIPOGRAFIA
    ═══════════════════════════════════════════ */
-.gallery-masonry {
-  columns: 1;
-  column-gap: 1.5rem;
+.display {
+  font-family: var(--font-titoli);
+  font-size: clamp(2.3rem, 5vw, 4.25rem);
+  font-weight: 400;
+  line-height: 1.02;
+  text-wrap: balance;
 }
 
-@media (min-width: 768px) {
-  .gallery-masonry {
-    columns: 2;
-  }
+.title {
+  font-family: var(--font-titoli);
+  font-size: clamp(1.75rem, 3vw, 2.6rem);
+  font-weight: 400;
+  line-height: 1.04;
+  text-wrap: balance;
 }
 
-@media (min-width: 1280px) {
-  .gallery-masonry {
-    columns: 3;
-  }
+.lead {
+  font-size: clamp(1.1875rem, 1.4vw, 1.375rem);
+  font-weight: 400;
+  line-height: 1.42;
+  text-wrap: pretty;
 }
 
-/* Loader a petali (card della galleria, bustine Home e Progetti Personali) */
-.loader {
-  width: 40px;
-  aspect-ratio: 1;
-  display: grid;
-  -webkit-mask: conic-gradient(from 15deg, #0000, #000);
-  animation: l26 1s infinite steps(12);
-}
-.loader,
-.loader:before,
-.loader:after {
-  background:
-    radial-gradient(closest-side at 50% 12.5%, var(--color-verde-scuro) 96%, #0000) 50% 0/20% 80% repeat-y,
-    radial-gradient(closest-side at 12.5% 50%, var(--color-verde-scuro) 96%, #0000) 0 50%/80% 20% repeat-x;
-}
-.loader:before,
-.loader:after {
-  content: "";
-  grid-area: 1/1;
-  transform: rotate(30deg);
-}
-.loader:after {
-  transform: rotate(60deg);
-}
-@keyframes l26 {
-  100% { transform: rotate(1turn); }
-}
-
-/* Chip contatti/social nella palette del sito (Profilo, Contatti) */
-.soft-chip {
+/* ═══════════════════════════════════════════
+   PEZZI COMUNI
+   ═══════════════════════════════════════════ */
+.btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.6rem 1.1rem;
-  border-radius: 9999px;
-  background: #fff;
-  border: 2px solid var(--color-crema-scuro);
-  font-family: var(--font-fredoka);
-  font-weight: 500;
-  color: var(--color-title);
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  gap: 0.6em;
+  min-height: 46px;
+  padding: 0.45em 1.4em 0.52em;
+  border-radius: 999px;
+  background: var(--color-inchiostro);
+  color: var(--sopra-inchiostro);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.35s var(--ease-spring), background-color 0.25s ease, color 0.25s ease;
 }
 
-.soft-chip:hover {
-  border-color: var(--color-arancione);
-  transform: translateY(-2px);
+.btn:hover {
+  transform: translateY(-3px);
 }
 
-.chip-icon {
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-light {
+  background: rgb(255 255 255 / calc(0.65 * var(--velo)));
+  color: var(--color-inchiostro);
+}
+
+.btn-light:hover {
+  background: var(--velo-pieno);
+}
+
+/* Link con la sottolineatura che si ritira e torna */
+.link {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1.5px no-repeat;
+  padding-bottom: 2px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-size 0.35s var(--ease-out);
+}
+
+.link:hover {
+  background-size: 0 1.5px;
+  background-position: 100% 100%;
+}
+
+/* Foglio bianco attorno a un'opera: la stacca dallo sfondo tinto */
+.sheet {
+  background: var(--color-carta);
+  box-shadow: var(--shadow-sheet);
+}
+
+.icon {
   display: inline-flex;
-  width: 1.1rem;
-  height: 1.1rem;
-  color: var(--color-verde-scuro);
+  width: 1.35rem;
+  height: 1.35rem;
+  flex-shrink: 0;
 }
 
-.chip-icon svg,
-.contact-icon svg {
+.icon svg {
   width: 100%;
   height: 100%;
 }
 
-/* Cerchio con icona (email in Contatti) */
-.contact-icon {
-  display: inline-flex;
-  flex-shrink: 0;
-  width: 2.5rem;
-  height: 2.5rem;
-  padding: 0.6rem;
-  border-radius: 9999px;
-  color: var(--color-title);
+/* Goccia che si allarga mentre arrivano i dati */
+.loader {
+  width: 64px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--color-inchiostro) 55%, transparent 96%);
+  animation: drip 1.5s var(--ease-out) infinite;
 }
 
+@keyframes drip {
+  0% { transform: scale(0.1); opacity: 0.9; }
+  100% { transform: scale(1); opacity: 0; }
+}
+
+/* Attesa di una singola immagine: sempre visibile, al contrario della goccia che tra un giro e l'altro sparisce */
+.spinner {
+  width: 46px;
+  aspect-ratio: 1;
+  border: 4px solid;
+  /* una dichiarazione sola: Tailwind sposta color-mix in un @supports più in basso, che coprirebbe un border-top-color a parte */
+  border-color: var(--color-inchiostro) var(--spento) var(--spento);
+  --spento: color-mix(in oklab, var(--color-inchiostro) 16%, transparent);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(1turn); }
+}
+
+/* ═══════════════════════════════════════════
+   PASSAGGI DI PAGINA (View Transitions)
+   L'opera cliccata ('opera') si sposta dal suo posto al dettaglio, il resto dissolve.
+   ═══════════════════════════════════════════ */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.35s;
+}
+
+::view-transition-group(opera) {
+  animation-duration: 0.6s;
+  animation-timing-function: cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+
+/* La bustina cliccata viene incontro finché ci si entra */
+::view-transition-old(bustina) {
+  animation: into-pouch 0.5s cubic-bezier(0.5, 0, 0.6, 1) both;
+}
+
+@keyframes into-pouch {
+  60% { opacity: 1; }
+  to { transform: scale(var(--into, 1.7)); opacity: 0; }
+}
+
+/* Su PC il movimento è più contenuto */
+@media (hover: hover) {
+  ::view-transition-old(bustina) {
+    --into: 1.15;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}

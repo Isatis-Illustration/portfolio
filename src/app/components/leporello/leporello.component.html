@@ -1,0 +1,15 @@
+<div #stage class="stage" role="group" [attr.aria-label]="'LEPORELLO_LABEL' | translate" (pointermove)="onPointerMove($event)"
+  (pointerdown)="onPointerDown($event)" (pointerup)="onPointerUp($event)" (pointercancel)="onPointerUp($event)">
+  <!-- Prima delle pagine: così l'ombra resta sotto a tutti i disegni -->
+  <span class="under soft"><span></span></span>
+  <span class="under contact"><span></span></span>
+  @for (page of pages(); track page.id; let i = $index) {
+    <a #panel class="panel" [class.leftward]="i % 2" [attr.href]="'#/detail/' + page.id" [attr.aria-label]="page.title" draggable="false"
+      (click)="onClick($event, i)" (focus)="onKeyFocus($event, i)">
+      <span class="paper" [style.view-transition-name]="leaving() === i ? 'opera' : null">
+        <img [src]="page.src" alt="" draggable="false" />
+        <span class="crease"></span>
+      </span>
+    </a>
+  }
+</div>

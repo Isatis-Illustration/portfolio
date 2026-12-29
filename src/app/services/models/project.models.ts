@@ -29,32 +29,32 @@ export function resolveLocalizedText(
 }
 
 /**
- * Palette colori feltro per la bustina Collaborazione (Home)
+ * Colori della bustina di una Collaborazione (Home)
  */
 export interface CollabPouchColors {
-  /** Colore esadecimale feltro posteriore (es. '#b7c8da') */
+  /** Colore esadecimale del dietro della bustina e del viewer (es. '#b7c8da') */
   back: string;
-  /** Colore esadecimale feltro frontale con apertura sagomata (es. '#f2c7d0') */
+  /** Colore esadecimale della tasca davanti (es. '#f2c7d0') */
   front: string;
-  /** Colore esadecimale cuciture tratteggiate (es. '#fff9f4') */
+  /** Colore esadecimale della cucitura lungo la tasca (es. '#fff9f4') */
   stitch: string;
 }
 
 /**
- * Singola immagine di anteprima che sbuca a ventaglio dalla bustina nella Home
+ * Singola opera che spunta dalla bustina in Home
  */
 export interface CollabPreviewImage {
   id?: number | string;
   /** URL immagine (Cloudinary, storage cloud o CDN) */
   url: string;
-  /** Didascalia facoltativa scritta sotto la foto polaroid */
+  /** Didascalia facoltativa, non mostrata dal sito */
   caption?: LocalizedText;
   /**
-   * true = inserita in polaroid rettangolare bianca
-   * false = immagine sagomata/trasparente senza bordo
+   * true = foto su cartoncino bianco
+   * false = sagoma (PNG trasparente), in piedi senza bordo
    */
   hasBg: boolean;
-  /** Ordine di apparizione nel ventaglio da sinistra a destra (1, 2, 3...) */
+  /** Posizione nel ventaglio, da sinistra a destra (1, 2, 3...) */
   order: number;
 }
 
@@ -96,20 +96,20 @@ export interface CollaborationProject {
   /** Identificativo univoco/slug per URL route (es. 'slap-it', 'navarra') */
   id: string;
   type: 'collaboration';
-  /** Titolo principale stampato sulla bustina */
+  /** Titolo sulla tasca della bustina */
   title: LocalizedText;
-  /** Breve descrizione o sottotitolo stampato sulla bustina */
+  /** Breve descrizione sotto il titolo */
   shortText: LocalizedText;
-  /** Colori esadecimali per tutte le parti del sacchetto di feltro */
+  /** Colori esadecimali delle parti della bustina */
   colors: CollabPouchColors;
-  /** Immagini che sbucano a ventaglio (numero dinamico, con/senza sfondo) */
+  /** Opere a ventaglio nella bustina (da 1 a 6, con/senza sfondo) */
   previewImages: CollabPreviewImage[];
   /** Configurazione e slide per il lettore a tutta pagina (Project Viewer) */
   viewer: {
     header: ViewerHeaderConfig;
     slides: ViewerSlide[];
   };
-  /** Ordine di apparizione nella griglia della Home */
+  /** Posizione tra i libri della Home */
   order: number;
   /** Flag visibilità (attivabile/disattivabile da app mobile) */
   visible: boolean;

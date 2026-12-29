@@ -1,206 +1,238 @@
 :host {
   display: block;
-  width: 100%;
+  padding-bottom: 60px;
+  overflow-x: clip;
 }
 
-/* ═══════════════════════════════════════════
-   BUSTINA DI FELTRO (Demo "Bustina di feltro.html")
-   ═══════════════════════════════════════════ */
-.sleeve {
-  position: relative;
-  width: 260px;
-  height: 300px;
-  margin: 0 auto;
-  outline: none;
-  cursor: pointer;
-  user-select: none;
-  transition: transform 0.3s cubic-bezier(0.33, 1, 0.68, 1);
+.head {
+  padding: clamp(100px, 14vh, 140px) var(--gutter) 0;
+  text-align: center;
 }
 
-.sleeve:hover,
-.sleeve:focus-visible {
-  transform: translateY(-2px);
+.head .lead {
+  max-width: 48ch;
+  margin: 12px auto 0;
 }
 
-.sleeve:focus-visible {
-  outline: 2px solid var(--color-verde-scuro, #81c784);
-  outline-offset: 6px;
-  border-radius: 36px;
-}
-
-/* Ombra inferiore */
-.shadow {
-  position: absolute;
-  left: 8%;
-  right: 8%;
-  bottom: -16px;
-  height: 24px;
-  border-radius: 50%;
-  background: rgba(120, 100, 140, 0.24);
-  filter: blur(14px);
-  transition: transform 0.3s ease, opacity 0.3s ease;
-}
-
-.sleeve:hover .shadow,
-.sleeve:focus-visible .shadow {
-  transform: scale(1.05);
-  opacity: 0.85;
-}
-
-/* Pannello posteriore sagomato in feltro */
-.back {
-  position: absolute;
-  inset: 0;
-  background: var(--back, #c3d3bd);
-  border-radius: 40px 36px 42px 34px / 36px 42px 38px 44px;
-  z-index: 0;
-}
-
-/* Card interne estetiche */
-.card {
-  position: absolute;
-  top: var(--t);
-  left: 50%;
-  width: 214px;
-  height: 210px;
-  margin-left: -107px;
-  border-radius: 12px 14px 11px 13px;
-  z-index: 1;
-  box-shadow: 0 3px 8px rgba(120, 100, 140, 0.2);
-  transform: rotate(var(--r));
-  transition: transform 0.6s cubic-bezier(0.33, 1.2, 0.5, 1);
-}
-
-.card::before {
-  content: "";
-  position: absolute;
-  inset: 10px;
-  border: 1.5px solid rgba(255, 255, 255, 0.75);
-  border-radius: 8px;
-}
-
-.card::after {
-  content: "";
-  position: absolute;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.6);
-  top: 22px;
-  right: 24px;
-}
-
-.c1 {
-  --t: 12px;
-  --r: -1.6deg;
-  background: var(--c1, #f3d6dd);
-}
-
-.c2 {
-  --t: 24px;
-  --r: 1.2deg;
-  background: var(--c2, #dce8f1);
-}
-
-.c3 {
-  --t: 36px;
-  --r: -0.5deg;
-  background: var(--c3, #fbedd2);
-}
-
-/* Animazione card interna: morbida e contenuta (molto meno pronunciata di quella in home) */
-.sleeve:hover .c1,
-.sleeve:focus-visible .c1 {
-  transform: translateY(-9px) rotate(-2.2deg);
-}
-
-.sleeve:hover .c2,
-.sleeve:focus-visible .c2 {
-  transform: translateY(-6px) rotate(1.6deg);
-  transition-delay: 0.05s;
-}
-
-.sleeve:hover .c3,
-.sleeve:focus-visible .c3 {
-  transform: translateY(-3px) rotate(-0.8deg);
-  transition-delay: 0.1s;
-}
-
-/* Tasca frontale in feltro */
-.front {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 100%;
-  height: 262px;
-  z-index: 5;
-}
-
-.front svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-/* Cartolina di presentazione al centro: .cover è lo spazio massimo, la cartolina vera
-   (cartoncino crema + ombra) è l'immagine stessa, che ci sta dentro intera senza ritagli
-   e prende le sue proporzioni */
-.cover {
-  position: absolute;
-  left: 20px;
-  right: 20px;
-  top: 58px;
-  bottom: 24px;
-  display: flex;
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   align-items: center;
-  justify-content: center;
-  transform: rotate(-0.8deg);
-  transition: transform 0.4s ease;
+  gap: clamp(30px, 6vw, 110px);
+  min-height: min(80svh, 720px);
+  padding: 50px var(--lato);
 }
 
-.sleeve:hover .cover,
-.sleeve:focus-visible .cover {
-  transform: rotate(-0.2deg) scale(1.015);
+.project:nth-of-type(even) {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
 }
 
-.cover-img {
-  display: block;
-  box-sizing: border-box;
+.project:nth-of-type(even) .book {
+  order: 2;
+}
+
+/* ═══ Libro ═══ */
+.book {
+  --h: min(56svh, 480px, 27vw / var(--ratio));
+  --thick: 26px;
+  display: grid;
+  place-items: center;
+  perspective: 1900px;
+  perspective-origin: 50% 20%;
+}
+
+.book:focus-visible {
+  outline-offset: 24px;
+}
+
+.body {
+  position: relative;
+  height: var(--h);
+  aspect-ratio: var(--ratio);
+  transform-style: preserve-3d;
+  transform: rotateX(7deg) rotateY(-24deg) rotateZ(1deg);
+  transition: transform 1s var(--ease-out);
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  border-radius: 3px 8px 8px 3px;
+}
+
+.rear {
+  background: color-mix(in oklab, var(--front), var(--color-inchiostro) 16%);
+  transform: translateZ(calc(var(--thick) * -1));
+}
+
+.page {
+  inset: 1.4% 1.6% 1.4% 0;
+  display: grid;
+  place-items: center;
+  padding: 5%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgb(var(--ombra) / 0.2), transparent 9%), var(--color-carta);
+}
+
+.page img {
   max-width: 100%;
   max-height: 100%;
-  width: auto;
-  height: auto;
-  padding: 6px;
-  background: #fffaf5;
-  border-radius: 12px 14px 11px 15px;
-  box-shadow: 0 3px 8px rgba(110, 90, 120, 0.22);
-  transition: box-shadow 0.4s ease;
-  user-select: none;
+  min-height: 0;
+  object-fit: contain;
 }
 
-.sleeve:hover .cover-img,
-.sleeve:focus-visible .cover-img {
-  box-shadow: 0 6px 14px rgba(110, 90, 120, 0.28);
+/* Taglio delle pagine, sul lato destro */
+.edge {
+  position: absolute;
+  top: 1.4%;
+  bottom: 1.4%;
+  right: 1.6%;
+  width: var(--thick);
+  background: repeating-linear-gradient(90deg, #fff 0 2px, #d9d6e6 2px 3px);
+  transform-origin: 100% 50%;
+  transform: rotateY(-90deg);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .sleeve,
-  .card,
-  .cover {
-    transition-duration: 0.01s !important;
-    transition-delay: 0s !important;
+/* Copertina: gira sul dorso, a sinistra */
+.cover {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform-origin: 0 50%;
+  transform: translateZ(2px);
+  transition: transform 1.1s var(--ease-out);
+}
+
+.outside,
+.inside {
+  backface-visibility: hidden;
+}
+
+.outside {
+  display: grid;
+  place-items: center;
+  padding: 9% 9% 9% 12%;
+  background: linear-gradient(90deg, rgb(var(--ombra) / 0.2) 0, transparent 1.5%, transparent 4.5%, rgb(var(--ombra) / 0.16) 5.4%, transparent 7%), var(--front);
+}
+
+.outside img {
+  max-width: 100%;
+  max-height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  padding: 2.6%;
+  background: var(--color-carta);
+}
+
+.outside.bare img {
+  padding: 0;
+  background: none;
+}
+
+/* Risguardo: le tre tinte interne del progetto */
+.inside {
+  background:
+    radial-gradient(circle at 50% 50%, var(--c1) 0 26%, transparent 27%) 0 0 / 64px 64px,
+    radial-gradient(circle at 50% 50%, var(--c3) 0 26%, transparent 27%) 32px 32px / 64px 64px,
+    var(--c2);
+  border-radius: 8px 3px 3px 8px;
+  transform: rotateY(180deg);
+}
+
+.floor {
+  position: absolute;
+  left: 4%;
+  right: -6%;
+  top: 100%;
+  height: 90px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(var(--ombra) / 0.42), transparent);
+  transform: translateY(-34px) translateZ(-30px);
+}
+
+@media (hover: hover) {
+  .project:has(.book:hover, .btn:hover, .title a:hover) .body,
+  .book:focus-visible .body {
+    transform: translateX(27%) rotateX(8deg) rotateY(-12deg);
+  }
+
+  .project:has(.book:hover, .btn:hover, .title a:hover) .cover,
+  .book:focus-visible .cover {
+    transform: translateZ(2px) rotateY(-106deg);
   }
 }
 
-/* Cartolina senza cartoncino (coverHasBg: false): immagine libera, es. PNG trasparente */
-.cover.no-card .cover-img,
-.sleeve:hover .cover.no-card .cover-img,
-.sleeve:focus-visible .cover.no-card .cover-img {
-  padding: 0;
-  background: transparent;
-  box-shadow: none;
-  border-radius: 0;
-  filter: drop-shadow(0 4px 8px rgba(110, 90, 120, 0.22));
+/* ═══ Testo ═══ */
+.text {
+  text-align: center;
+}
+
+.text .lead {
+  margin-top: 10px;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 16px 0 24px;
+}
+
+.facts span {
+  padding: 3px 13px 5px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / calc(0.5 * var(--velo)));
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.waiting,
+.nothing {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 24px;
+  min-height: 50vh;
+  padding: 0 var(--gutter);
+  text-align: center;
+}
+
+.nothing .lead {
+  max-width: 44ch;
+}
+
+@media (max-width: 860px) {
+  .project,
+  .project:nth-of-type(even) {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    min-height: 0;
+    padding-block: 44px;
+  }
+
+  .project:nth-of-type(even) .book {
+    order: 0;
+  }
+
+  .book {
+    --h: min(50svh, 66vw / var(--ratio));
+  }
+}
+
+/* Telefono: niente mouse, il libro si socchiude da solo mentre attraversa lo schermo */
+@media (hover: none) {
+  @supports (animation-timeline: view()) {
+    .cover {
+      animation: peek linear both;
+      animation-timeline: view();
+      animation-range: entry 80% exit 20%;
+    }
+  }
+}
+
+@keyframes peek {
+  0%, 100% { transform: translateZ(2px); }
+  45%, 60% { transform: translateZ(2px) rotateY(-46deg); }
 }

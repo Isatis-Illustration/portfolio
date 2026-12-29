@@ -1,0 +1,41 @@
+<header class="top" [class.over-menu]="menuOpen()" [class.su-carta]="menuOpen()">
+  <a *ngIf="!isHome()" routerLink="/home" class="logo" aria-label="Isabella Laurenzi, Home">
+    <picture>
+      <source srcset="assets/logo/logo-ferma.webp" media="(prefers-reduced-motion: reduce)" />
+      <img src="assets/logo/logo.webp" alt="" width="471" height="396" />
+    </picture>
+  </a>
+
+  <div class="top-tools">
+    <a [href]="instagram.link" target="_blank" rel="noopener noreferrer" class="top-icon" aria-label="Instagram">
+      <span class="icon" [innerHTML]="getIcon(instagram.icon)"></span>
+    </a>
+    <app-language-button></app-language-button>
+    <!-- In Home il tema si cambia dal sole accanto al nome -->
+    <app-theme-switch *ngIf="!isHome()"></app-theme-switch>
+  </div>
+</header>
+
+<!-- Linguette (da 1024px) -->
+<nav class="tabs" aria-label="Sezioni">
+  <a *ngFor="let btn of buttons()" [routerLink]="['/' + btn.path]" [fragment]="btn.fragment" routerLinkActive="active"
+    ariaCurrentWhenActive="page"
+    [routerLinkActiveOptions]="btn.path === 'home' ? homeLinkActive : defaultLinkActive" class="tab su-carta"
+    [style.--c]="btn.color">
+    {{ btn.label | translate }}
+  </a>
+</nav>
+
+<!-- Indice a tutto schermo (sotto 1024px): una fascia per sezione -->
+<nav *ngIf="menuOpen()" id="menu" class="menu" aria-label="Menu">
+  <a *ngFor="let btn of buttons(); let i = index" [routerLink]="['/' + btn.path]" [fragment]="btn.fragment"
+    routerLinkActive="active" ariaCurrentWhenActive="page"
+    [routerLinkActiveOptions]="btn.path === 'home' ? homeLinkActive : defaultLinkActive" (click)="closeMenu()"
+    class="band su-carta" [style.--c]="btn.color" [style.--i]="i">
+    <span>{{ btn.label | translate }}</span>
+  </a>
+</nav>
+
+<button type="button" class="tab menu-tab su-carta" (click)="toggleMenu()" [attr.aria-expanded]="menuOpen()" aria-controls="menu">
+  {{ (menuOpen() ? 'CLOSE' : 'MENU') | translate }}
+</button>

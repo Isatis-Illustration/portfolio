@@ -3,10 +3,9 @@
 on:
   push:
     branches:
-      - main                      # sito ufficiale: /portfolio/
-      - feature/restyle-pastello  # anteprima del restyle: /portfolio/new/
+      - main
 
-# Le due versioni finiscono sullo stesso branch gh-pages: mai due deploy insieme
+# Mai due deploy insieme sul branch gh-pages
 concurrency:
   group: gh-pages
 
@@ -30,11 +29,7 @@ jobs:
       run: npm install
 
     - name: Build Angular app
-      run: npx ng build portfolio --configuration production --base-href ${{ github.ref_name == 'main' && '/portfolio/' || '/portfolio/new/' }}
-
-    - name: Hide preview from search engines
-      if: github.ref_name != 'main'
-      run: sed -i 's|<head>|<head><meta name="robots" content="noindex">|' dist/portfolio/browser/index.html
+      run: npx ng build portfolio --configuration production
 
     - name: List build output (debug)
       run: ls -R dist/portfolio
@@ -52,8 +47,6 @@ jobs:
       with:
         branch: gh-pages        # branch di destinazione
         folder: dist/portfolio/browser  # cartella da pubblicare
-        target-folder: ${{ github.ref_name != 'main' && 'new' || '' }}  # l'anteprima scrive solo in new/
-        clean-exclude: /new             # il deploy di main non cancella l'anteprima
         token: ${{ secrets.GITHUB_TOKEN }}
 
     - name: Confirm deployment success

@@ -1,12 +1,12 @@
-import { Component, computed, inject, Signal } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { Router } from '@angular/router';
+import { Component, computed, inject, Signal, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '../../pipes/translate.pipe';
 import { ContentService } from '../../services/content.service';
-import { cloudinaryResized } from '../../services/cloudinary-image';
+import { cloudinaryResized, IMAGE_WIDTH } from '../../services/cloudinary-image';
 
-/** Larghezza della copertina richiesta a Cloudinary: la cartolina è ~220px, ×2.7 per gli schermi retina */
-const COVER_WIDTH = 600;
+/** Formati del libro: la copertina segue le proporzioni dell'immagine, senza diventare una striscia */
+const MIN_RATIO = 0.74;
+const MAX_RATIO = 1.3;
 
 export interface PersonalProject {
   key: string;
@@ -15,66 +15,65 @@ export interface PersonalProject {
   description: string;
   coverUrl: string;
   coverHasBg: boolean;
-  backColor: string;
-  frontColor: string;
-  stitchColor: string;
-  c1Color: string;
-  c2Color: string;
-  c3Color: string;
+  /** Prima tavola: è la pagina che si vede aprendo il libro */
+  firstPlate: string;
+  plates: number;
+  back: string;
+  front: string;
+  stitch: string;
+  c1: string;
+  c2: string;
+  c3: string;
 }
 
+/**
+ * Progetti personali come albi illustrati: un libro per progetto, nei colori scelti dall'app.
+ * Al passaggio del mouse (o da telefono quando arriva al centro) la copertina si apre sulla prima tavola.
+ */
 @Component({
   selector: 'app-personal-projects',
   standalone: true,
-  imports: [CommonModule, TranslatePipe],
+  imports: [RouterLink, TranslatePipe],
   templateUrl: './personal-projects.component.html',
   styleUrl: './personal-projects.component.css'
 })
 export class PersonalProjectsComponent {
-  private router = inject(Router);
   private contentService = inject(ContentService);
 
-  /** true finché GET /portfolio non ha risposto: mostra il loader al posto delle bustine */
+  /** true finché GET /portfolio non ha risposto */
   isLoading: Signal<boolean> = computed(() => !this.contentService.loaded());
 
   /** Progetti personali dal BE (GET /portfolio) */
-  projects: Signal<PersonalProject[]> = computed(() => {
-    const fromApi = this.contentService.personalProjects()
+  projects: Signal<PersonalProject[]> = computed(() =>
+    this.contentService.personalProjects()
       .filter(p => this.contentService.isPublishable(p))
-      .sort((a, b) => a.order - b.order);
+      .sort((a, b) => a.order - b.order)
+      .map(p => {
+        const slides = [...p.viewer.slides].sort((a, b) => a.order - b.order);
+        return {
+          key: p.id,
+          title: this.contentService.resolveText(p.title),
+          badge: this.contentService.resolveText(p.badge),
+          description: this.contentService.resolveText(p.shortText),
+          coverUrl: cloudinaryResized(p.coverUrl || '', IMAGE_WIDTH.card),
+          coverHasBg: p.coverHasBg !== false,
+          firstPlate: cloudinaryResized(slides[0].imageUrl, IMAGE_WIDTH.card),
+          plates: slides.length,
+          ...p.colors,
+        };
+      }));
 
-    return fromApi.map(p => ({
-      key: p.id,
-      title: this.contentService.resolveText(p.title),
-      badge: this.contentService.resolveText(p.badge),
-      description: this.contentService.resolveText(p.shortText),
-      coverUrl: cloudinaryResized(p.coverUrl || '', COVER_WIDTH),
-      coverHasBg: p.coverHasBg !== false,
-      backColor: p.colors.back,
-      frontColor: p.colors.front,
-      stitchColor: p.colors.stitch,
-      c1Color: p.colors.c1,
-      c2Color: p.colors.c2,
-      c3Color: p.colors.c3,
-    }));
-  });
+  /** Proporzioni delle copertine caricate */
+  private ratios = signal<Record<string, number>>({});
 
-  gridClass: Signal<string> = computed(() => {
-    const count = this.projects().length;
-    if (count === 1) {
-      return 'flex justify-center items-start';
-    }
-    if (count === 2) {
-      return 'flex flex-col md:flex-row items-start justify-center gap-10 sm:gap-12 lg:gap-14';
-    }
-    return 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 sm:gap-12 lg:gap-14 items-start justify-items-center';
-  });
-
-  goToGallery(): void {
-    this.router.navigate(['/gallery']);
+  ratio(key: string): number {
+    return this.ratios()[key] ?? 1;
   }
 
-  openProject(key: string): void {
-    this.router.navigate(['/project', key]);
+  onCover(key: string, event: Event): void {
+    const img = event.target as HTMLImageElement;
+    if (!img.naturalWidth || !img.naturalHeight) return;
+    const ratio = Math.min(MAX_RATIO, Math.max(MIN_RATIO, img.naturalWidth / img.naturalHeight));
+    this.ratios.update(r => ({ ...r, [key]: ratio }));
   }
 }

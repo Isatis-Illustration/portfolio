@@ -1,341 +1,220 @@
-/* La Home occupa tutta l'altezza disponibile, così la mini bio può stare in fondo (mt-auto) */
 :host {
-  display: flex;
-  flex-direction: column;
-  flex: 1 0 auto;
-}
-
-/* ═════════════════════════════════════════════════════════
-   CONTENITORE SACCHETTO (POUCH)
-   ═════════════════════════════════════════════════════════ */
-.pouch-wrapper {
-  position: relative;
-  outline: none;
-  cursor: pointer;
-  padding-top: 60px;
-  /* Spazio per l'estensione a ventaglio delle foto verso l'alto */
-}
-
-.pouch {
-  position: relative;
-  width: 300px;
-  height: 220px;
-  margin: 0 auto;
-  perspective: 900px;
-}
-
-.pouch .shadow {
-  position: absolute;
-  left: 8%;
-  right: 8%;
-  bottom: -18px;
-  height: 26px;
-  border-radius: 50%;
-  background: rgba(120, 100, 140, .26);
-  filter: blur(14px);
-  transition: transform .7s, opacity .7s;
-}
-
-.pouch .back {
-  position: absolute;
-  inset: 0;
-  background: var(--back);
-  border-radius: 44px 40px 46px 38px / 40px 46px 42px 48px;
-  z-index: 0;
-  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.05);
-}
-
-.pouch .front {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 100%;
-  height: 150px;
   display: block;
-  z-index: 5;
-  pointer-events: none;
-  transition: transform .6s cubic-bezier(.34, 1.56, 0.64, 1);
 }
 
-/* ═════════════════════════════════════════════════════════
-   PHOTO CARD (Polaroid dell'utente dentro il sacchetto)
-   ═════════════════════════════════════════════════════════ */
-.pouch .card {
-  position: absolute;
-  left: 50%;
-  bottom: 38px;
-  width: 124px;
-  height: 140px;
-  margin-left: -62px;
-  padding: 7px 7px 10px;
-  background: #ffffff;
-  border-radius: 12px;
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  z-index: var(--z, 2);
-  box-shadow: 0 8px 18px rgba(62, 62, 62, 0.08), 0 2px 5px rgba(0, 0, 0, 0.03);
-  transform-origin: 50% 115%;
-  transform: translate3d(var(--x, 0px), var(--y, 0px), 0) rotate(var(--r0, 0deg)) scale(var(--s, 1));
-  transition: transform .65s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow .45s ease;
-  will-change: transform, box-shadow;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  box-sizing: border-box;
-  pointer-events: none;
-}
-
-/* Quando hasBg === false (bg: 0): no card, solo img della stessa altezza */
-.pouch .card.no-card {
-  background: transparent;
-  border: none;
-  box-shadow: none;
-  padding: 0;
-}
-
-.pouch .card .photo-raw {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: visible;
-}
-
-.pouch .card .photo-raw img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-  pointer-events: none;
-  user-select: none;
-  filter: drop-shadow(0 6px 12px rgba(62, 62, 62, 0.16));
-}
-
-.pouch .card .photo {
-  width: 100%;
-  height: 102px;
-  border-radius: 8px;
-  position: relative;
+/* ═══ Copertina ═══ */
+.hero {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100svh;
+  min-height: 560px;
+  padding-bottom: var(--tabs);
   overflow: hidden;
-  background: var(--color-crema);
 }
 
-.pouch .card .photo img {
+/* La firma tiene quasi tutta la larghezza, ma sugli schermi bassi lascia posto al libro */
+.masthead {
+  padding: clamp(70px, 9svh, 96px) var(--gutter) 0;
+}
+
+/* Larga quanto il nome: il sole e la luna si mettono ai suoi lati */
+.signature {
+  position: relative;
+  width: min(72%, 860px, 86svh);
+  margin-inline: auto;
+  isolation: isolate;
+}
+
+.signature img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  pointer-events: none;
-  user-select: none;
+  height: auto;
+  filter: var(--firma);
+  transition: filter 1.3s ease-in-out;
 }
 
-.pouch .card b {
-  display: block;
-  font-family: var(--font-quicksand);
+.signature h1 {
+  pointer-events: none;
+}
+
+.book {
+  display: grid;
+  place-items: center;
+  margin-top: clamp(20px, 7svh, 72px);
+}
+
+.book app-leporello {
+  width: 100%;
+}
+
+.caption {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: baseline;
+  gap: 24px;
+  padding: clamp(36px, 7svh, 66px) var(--lato) 14px;
+}
+
+.role {
   font-weight: 600;
-  font-size: 9.5px;
-  margin-top: 5px;
-  color: var(--color-title);
+}
+
+.all {
+  justify-self: end;
+}
+
+.work {
+  min-height: 1.2em;
+  font-family: var(--font-titoli);
+  font-size: clamp(1.35rem, 1.8vw, 1.7rem);
+  line-height: 1.2;
   text-align: center;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  padding: 0 2px;
-  opacity: 0.85;
 }
 
-/* ═════════════════════════════════════════════════════════
-   POSIZIONAMENTO VARIABILI CSS A RIPOSO E HOVER
-   ═════════════════════════════════════════════════════════ */
-/* Posizioni --x/--y/--r0, --hx/--hy/--hr, --z e --delay di ogni foto: calcolate da fanLayout() (services/pouch-fan.ts) */
-
-/* ═════════════════════════════════════════════════════════
-   STATI HOVER & IS-TOGGLED & FOCUS-VISIBLE
-   ═════════════════════════════════════════════════════════ */
-.pouch-wrapper:hover .pouch .front,
-.pouch-wrapper.is-toggled .pouch .front,
-.pouch-wrapper:focus-visible .pouch .front {
-  transform: translateY(6px) scaleY(.97);
+.work a {
+  display: inline-block;
+  animation: rise 0.5s var(--ease-out);
 }
 
-.pouch-wrapper:hover .pouch .shadow,
-.pouch-wrapper.is-toggled .pouch .shadow,
-.pouch-wrapper:focus-visible .pouch .shadow {
-  transform: scaleX(1.1);
-  opacity: .85;
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
 }
 
-.pouch-wrapper:hover .pouch .card,
-.pouch-wrapper.is-toggled .pouch .card,
-.pouch-wrapper:focus-visible .pouch .card {
-  transform: translate3d(var(--hx, 0px), var(--hy, -100px), 0) rotate(var(--hr, 0deg)) scale(calc(var(--s, 1) * 1.05));
-  box-shadow: 0 16px 28px rgba(62, 62, 62, 0.16);
-  transition-delay: var(--delay, 0s);
+/* ═══ Collaborazioni ═══ */
+/* Il ventaglio aperto può uscire dallo schermo del telefono: senza taglio allargherebbe la pagina */
+.collab {
+  padding-bottom: clamp(40px, 6vh, 72px);
+  background: var(--color-collab);
+  overflow-x: clip;
 }
 
-.pouch-wrapper:hover .pouch .card.no-card,
-.pouch-wrapper.is-toggled .pouch .card.no-card,
-.pouch-wrapper:focus-visible .pouch .card.no-card {
-  box-shadow: none;
+.collab-head {
+  padding: clamp(52px, 9vh, 92px) var(--gutter) clamp(12px, 2vh, 24px);
+  text-align: center;
 }
 
-.pouch-wrapper:hover .pouch .card.no-card .photo-raw img,
-.pouch-wrapper.is-toggled .pouch .card.no-card .photo-raw img,
-.pouch-wrapper:focus-visible .pouch .card.no-card .photo-raw img {
-  filter: drop-shadow(0 14px 22px rgba(62, 62, 62, 0.22));
+.collab-head .lead {
+  margin-top: 12px;
 }
 
-.pouch-content {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 114px;
+/* Tra una bustina e l'altra c'è posto per il ventaglio aperto */
+.shelf {
+  --gap: clamp(28px, 5.4vw, 90px);
   display: flex;
-  flex-direction: column;
-  align-items: center;
   justify-content: center;
-  text-align: center;
-  padding: 0 16px;
-  box-sizing: border-box;
+  gap: var(--gap);
+  padding: 0 var(--gutter);
 }
 
-.pouch-wrapper:hover .pouch-content,
-.pouch-wrapper.is-toggled .pouch-content,
-.pouch-wrapper:focus-visible .pouch-content {
-  transform: translateY(3px);
-  transition: transform .6s cubic-bezier(.34, 1.56, 0.64, 1);
+.shelf + .shelf {
+  margin-top: clamp(40px, 8vh, 90px);
 }
 
-/* Etichetta "Apri bustina": un nastrino di stoffa cucito che scivola fuori da sotto la bustina.
-   Sta dietro la bustina (z-index) e scende con un piccolo dondolio; i punti della cucitura
-   hanno il colore del retro della bustina (--back). Su telefono compare dopo il primo tocco,
-   su PC al passaggio del mouse */
-.pouch {
+/* --count = quante bustine ci sono nella riga */
+.volume {
+  flex: none;
+  width: min(620px, 52svh, (100% - var(--gap) * (var(--count) - 1)) / var(--count));
+}
+
+/* Il ventaglio aperto passa sopra le bustine vicine */
+.volume:is(:hover, :focus-visible) {
+  position: relative;
   z-index: 1;
 }
 
-.pouch-open-cta {
-  position: relative;
-  z-index: 0;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  margin-top: -10px;
-  padding: 16px 18px 8px;
-  border: none;
-  border-radius: 0 0 12px 12px;
-  background: #fffaf2;
-  color: var(--color-title);
-  font-family: var(--font-fredoka);
-  font-size: .85rem;
-  font-weight: 600;
-  letter-spacing: .02em;
-  box-shadow: 0 6px 12px rgba(110, 90, 120, .18);
-  cursor: pointer;
-  opacity: 0;
-  transform: translateY(-70%) rotate(0deg);
-  transform-origin: top center;
-  pointer-events: none;
-  transition: opacity .2s ease, transform .5s cubic-bezier(.34, 1.56, .64, 1);
+/* ═══ Chi sono ═══ */
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: end;
+  gap: clamp(24px, 4vw, 64px);
+  padding: clamp(60px, 10vh, 110px) max(var(--gutter), (100% - 1000px) / 2) 0;
 }
 
-/* Cucitura tratteggiata all'interno del bordo */
-.pouch-open-cta::before {
-  content: '';
-  position: absolute;
-  inset: 8px 5px 4px;
-  border: 1.5px dashed var(--back);
-  border-top: none;
-  border-radius: 0 0 9px 9px;
-  opacity: .8;
-  pointer-events: none;
+/* Il disegno è tagliato dritto in basso: poggia sulla fascia del footer */
+.portrait {
+  width: min(100%, 460px);
+  height: auto;
+  justify-self: end;
+  transform: scaleX(-1);
 }
 
-.pouch-open-cta svg {
-  width: 13px;
-  height: 13px;
+.about-text {
+  align-self: center;
+  padding-bottom: 56px;
+  text-align: center;
 }
 
-.pouch-wrapper.is-toggled .pouch-open-cta,
-.pouch-wrapper:focus-visible .pouch-open-cta {
-  opacity: 1;
-  transform: translateY(0) rotate(-2deg);
-  pointer-events: auto;
-  transition-delay: .3s;
-  animation: tag-sway 2.4s ease-in-out .9s infinite;
+.about-text .lead {
+  margin: 16px 0 26px;
 }
 
-@media (hover: hover) {
-  .pouch-wrapper:hover .pouch-open-cta {
-    opacity: 1;
-    transform: translateY(0) rotate(-2deg);
-    pointer-events: auto;
-    transition-delay: .15s;
-    animation: tag-sway 2.4s ease-in-out .7s infinite;
+.about-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+@media (max-width: 900px) {
+  .hero {
+    height: calc(100svh - 8px);
+  }
+
+  .masthead {
+    padding-top: 78px;
+  }
+
+  .caption {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    justify-items: center;
+    padding-top: 34px;
+    text-align: center;
+  }
+
+  .role {
+    display: none;
+  }
+
+  .all {
+    justify-self: center;
+  }
+
+  .shelf {
+    flex-direction: column;
+    align-items: center;
+    gap: 36px;
+  }
+
+  .shelf + .shelf {
+    margin-top: 36px;
+  }
+
+  /* Il ventaglio aperto è più largo della bustina: deve stare nello schermo */
+  .volume {
+    width: min(90%, 440px);
+  }
+
+  .about {
+    grid-template-columns: 1fr;
+  }
+
+  .about-text {
+    order: -1;
+    padding-bottom: 0;
+  }
+
+  .portrait {
+    justify-self: center;
+    width: min(80%, 360px);
   }
 }
 
-/* Dondolio leggero, come un'etichetta appesa */
-@keyframes tag-sway {
-  0%, 100% { rotate: 0deg; }
-  50% { rotate: 1.5deg; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  * {
-    transition-duration: .01s !important;
-    transition-delay: 0s !important;
-  }
-
-  .pouch-open-cta {
-    animation: none !important;
-  }
-}
-
-@media (max-width: 380px) {
-  .pouch {
-    transform: scale(.88);
-  }
-}
-
-/* ═════════════════════════════════════════════════════════
-   HERO E CARD ESPLORA (restyle)
-   ═════════════════════════════════════════════════════════ */
-
-/* Finestra ad arco dietro l'autoritratto, con i colori del sito */
-.hero-arch {
-  border-radius: 999px 999px 28px 28px;
-  border: 3px solid #fff;
-  box-shadow: 0 18px 40px rgba(54, 43, 43, 0.1);
-  background:
-    radial-gradient(circle at 30% 25%, rgba(242, 176, 163, 0.55), transparent 55%),
-    radial-gradient(circle at 75% 70%, rgba(200, 230, 201, 0.85), transparent 60%),
-    #ffecb3;
-  overflow: hidden;
-}
-
-/* Il disegno è tagliato dritto in basso: poggia sul fondo dell'arco e sborda un po' ai lati */
-.hero-portrait {
-  transform: translateX(-50%);
-  transform-origin: bottom center;
-  animation: hero-sway 6s ease-in-out infinite;
-}
-
-@keyframes hero-sway {
-
-  0%,
-  100% {
-    transform: translateX(-50%) rotate(-1.5deg);
-  }
-
-  50% {
-    transform: translateX(-50%) rotate(1.5deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-portrait {
-    animation: none;
+/* Telefono: firma su due righe (il logo), grande quanto lascia l'altezza dello schermo */
+@media (max-width: 700px) {
+  .signature {
+    width: min(59.4vw, 28svh);
   }
 }

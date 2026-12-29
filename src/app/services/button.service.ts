@@ -1,4 +1,4 @@
-import { computed, inject, Injectable, signal, Signal, WritableSignal } from '@angular/core';
+import { computed, inject, Injectable, Signal } from '@angular/core';
 import { TranslationService } from './translation.service';
 import { CustomButton } from './models/models';
 
@@ -11,12 +11,12 @@ export const COLLABORATIONS_FRAGMENT = 'collaborations';
 export class ButtonService {
   translateService: TranslationService = inject(TranslationService);
   lang: Signal<string> = computed(() => this.translateService.currentLanguage());
-  isNavbarMenuOpen: WritableSignal<boolean> = signal(false);
 
   buttons: Signal<CustomButton[]> = computed(() => [
     {
       id: 0,
       label: 'HOME',
+      color: 'var(--color-cielo-2)',
       path: 'home',
       imageUrl: '',
       imageSVG: 'home'
@@ -24,6 +24,7 @@ export class ButtonService {
     {
       id: 5,
       label: 'HOME_COLLAB_TITLE',
+      color: 'var(--color-pesca-2)',
       path: 'home',
       fragment: COLLABORATIONS_FRAGMENT,
       imageUrl: '',
@@ -32,6 +33,7 @@ export class ButtonService {
     {
       id: 1,
       label: 'PERSONAL_PROJECTS',
+      color: 'var(--color-glicine-2)',
       path: 'personal-projects',
       imageUrl: '',
       imageSVG: 'projects'
@@ -39,6 +41,7 @@ export class ButtonService {
     {
       id: 2,
       label: 'GALLERY',
+      color: 'var(--color-salvia-2)',
       path: 'gallery',
       imageUrl: `assets/home/illustration_${this.lang()}.png`,
       imageSVG: 'illustration'
@@ -46,6 +49,7 @@ export class ButtonService {
     {
       id: 3,
       label: 'PROFILE',
+      color: 'var(--color-burro-2)',
       path: 'profile',
       imageUrl: `assets/home/profile_${this.lang()}.png`,
       imageSVG: 'profile',
@@ -53,6 +57,7 @@ export class ButtonService {
     {
       id: 4,
       label: 'CONTACTS',
+      color: 'var(--color-petalo-2)',
       path: 'contacts',
       imageUrl: `assets/home/contacts_${this.lang()}.png`,
       imageSVG: 'contacts'

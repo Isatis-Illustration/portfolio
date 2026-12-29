@@ -1,7 +1,8 @@
 export enum StorageKey{
     FILTER = 'filter',
     LANGUAGE = 'lang',
-    DETAIL_ID = 'detail-id'
+    DETAIL_ID = 'detail-id',
+    THEME = 'theme'
 }
 
 export enum Type{

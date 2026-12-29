@@ -78,6 +78,8 @@ export interface Sticker{
 export interface CustomButton{
     id: number;
     label: string;
+    /** Tinta della linguetta */
+    color: string;
     path: string;
     /** Sezione della pagina a cui scorrere (es. home#collaborations) */
     fragment?: string;
@@ -91,4 +93,6 @@ export interface Contact{
     email?: string | null | undefined,
     subject?: string | null | undefined,
     message?: string | null | undefined,
+    /** File del francobollo sulla cartolina: il backend lo rimette nell'email */
+    stamp?: string,
 }

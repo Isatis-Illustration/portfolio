@@ -1,0 +1,46 @@
+<button type="button" class="toggle" (click)="open.set(!open())" [attr.aria-expanded]="open()" aria-controls="debug-palette">
+  <span class="drops" aria-hidden="true">
+    @for (t of main; track t.token) {<i [style.background]="shown()[t.token]"></i>}
+  </span>
+  Colori
+</button>
+
+@if (open()) {
+  <section id="debug-palette" class="panel" aria-label="Palette di debug">
+    <div class="presets">
+      @for (p of presets(); track p.name) {
+        <button type="button" class="preset" [class.on]="isOn(p)" [attr.aria-pressed]="isOn(p)" (click)="theme.set(p.theme)">
+          <i [style.background]="p.theme['--color-sfondo'] ?? base()[0]"></i>
+          <i [style.background]="p.theme['--color-collab'] ?? base()[1]"></i>
+          {{ p.name }}
+        </button>
+      }
+    </div>
+
+    @for (t of main; track t.token) {
+      <label class="line">
+        {{ t.label }}
+        <input type="color" [value]="shown()[t.token]" (input)="change(t.token, $event)" />
+      </label>
+    }
+    <label class="line">
+      Forza del motivo
+      <input type="range" min="0" max="1" step="0.05" [value]="shown()[strength]" (input)="change(strength, $event)" />
+    </label>
+
+    <div class="line">
+      Linguette
+      <span class="tabs">
+        @for (t of tabs; track t.token) {
+          <input type="color" [value]="shown()[t.token]" [attr.aria-label]="'Linguetta ' + t.label" [title]="t.label"
+            (input)="change(t.token, $event)" />
+        }
+      </span>
+    </div>
+
+    <div class="actions">
+      <button type="button" (click)="copy()">{{ copied() ? 'Copiati' : 'Copia i valori' }}</button>
+      <button type="button" (click)="theme.set({})">Ripristina</button>
+    </div>
+  </section>
+}
