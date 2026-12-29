@@ -27,16 +27,17 @@ export class PrivacyPolicyComponent {
     'PRIVACY_DATA_COLLECTED_ITEMS_EMAIL',
     'PRIVACY_DATA_COLLECTED_ITEMS_SUBJECT',
     'PRIVACY_DATA_COLLECTED_ITEMS_MESSAGE',
+    'PRIVACY_DATA_COLLECTED_ITEMS_STAMP',
   ];
 
   /**
    * Servizi esterni usati dal sito: tenere allineato a come è costruito
-   * (hosting GitHub Pages, backend Vercel, Gmail per il modulo, Google Fonts, immagini Cloudinary).
+   * (hosting GitHub Pages, backend Vercel, Gmail per il modulo, immagini Cloudinary; i caratteri li serve il sito).
    */
   providers = [
     { name: 'GitHub (GitHub Pages)', roleKey: 'PRIVACY_PROVIDER_GITHUB', privacyUrl: 'https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement' },
     { name: 'Vercel', roleKey: 'PRIVACY_PROVIDER_VERCEL', privacyUrl: 'https://vercel.com/legal/privacy-policy' },
-    { name: 'Google (Gmail, Google Fonts)', roleKey: 'PRIVACY_PROVIDER_GOOGLE', privacyUrl: 'https://policies.google.com/privacy' },
+    { name: 'Google (Gmail)', roleKey: 'PRIVACY_PROVIDER_GOOGLE', privacyUrl: 'https://policies.google.com/privacy' },
     { name: 'Cloudinary', roleKey: 'PRIVACY_PROVIDER_CLOUDINARY', privacyUrl: 'https://cloudinary.com/privacy' },
   ];
 
