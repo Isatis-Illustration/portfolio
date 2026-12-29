@@ -93,4 +93,6 @@ export interface Contact{
     email?: string | null | undefined,
     subject?: string | null | undefined,
     message?: string | null | undefined,
+    /** File del francobollo sulla cartolina: il backend lo rimette nell'email */
+    stamp?: string,
 }

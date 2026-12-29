@@ -65,6 +65,7 @@ Il vecchio sito è su main: "git show main:<file>" per rivedere il codice di pri
     Fatto: gatto, rana, fiori, topo e onde, da trascinare sulla lettera. A ogni visita parte uno a caso.
     Per aggiungerne altri: disegno in src/assets/francobolli (quadrato, circa 480 px, webp)
            e una riga in src/app/services/stamps.ts. Forma e colore del bordo si adattano da soli.
+           Per l'email serve anche il PNG già timbrato nel backend (lib/stamps e lib/letter.js), altrimenti lì esce il gatto.
 
 
 [x] 12. Contatti: animazione quando il messaggio parte

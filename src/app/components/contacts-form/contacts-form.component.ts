@@ -55,7 +55,7 @@ export class ContactsFormComponent {
     if (this.isButtonDisabled()) return;
     this.isSending = true;
     this.failed = false;
-    const contact: Contact = this.userForm.value;
+    const contact: Contact = { ...this.userForm.value, stamp: this.stamps()[0].file };
 
     this.emailService.sendContact(contact).subscribe({
       next: res => {

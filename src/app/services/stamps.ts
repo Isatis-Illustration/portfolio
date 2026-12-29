@@ -11,6 +11,7 @@ export interface Stamp {
  * I francobolli tra cui scegliere. Quello già sulla lettera è a caso, vedi shuffledStamps().
  * Per aggiungerne uno basta il disegno in assets/francobolli (quadrato, circa 480 px, webp) e una riga qui:
  * forma, dentellatura e colore del bordo li ricava StampComponent dal disegno.
+ * Per vederlo anche nell'email serve il suo PNG nel backend (cloudinary-backend/lib/letter.js), altrimenti lì esce il gatto.
  */
 export const STAMPS: readonly Stamp[] = [
   { file: 'gatto.webp', name: { it: 'Gatto', en: 'Cat' } },
