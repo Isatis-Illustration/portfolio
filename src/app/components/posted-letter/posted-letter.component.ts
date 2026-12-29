@@ -6,6 +6,10 @@ import * as motion from '../../services/post-motion';
 const ONE_COLUMN = 760;
 /** Quanto si aspetta la copertina, se non è ancora arrivata */
 const COVER_WAIT_MS = 1200;
+/** Larghezza della scena: innerWidth conta anche la barra di scorrimento e sposterebbe la lettera di mezza barra */
+const sceneWidth = () => document.documentElement.clientWidth;
+/** Al pixel intero del monitor: a metà di un pixel il browser arrotonda la copia diversamente dal modulo, e si vede uno scatto */
+const snap = (v: number) => Math.round(v * devicePixelRatio) / devicePixelRatio;
 
 /** Un pezzo della lettera: posizione e misure rispetto al centro della lettera chiusa */
 type Box = [x: number, y: number, width: number, height: number];
@@ -37,6 +41,8 @@ export class PostedLetterComponent {
   arrived = signal(false);
   height = signal(0);
   size = signal(1);
+  /** Il centro dello schermo, da cui partono le misure di lettera e cassetta */
+  center = signal<readonly [number, number]>([0, 0]);
 
   private zone: NgZone = inject(NgZone);
   private changes: ChangeDetectorRef = inject(ChangeDetectorRef);
@@ -100,7 +106,7 @@ export class PostedLetterComponent {
   /** Ruotando il telefono la cassetta si rimette al centro. L'altezza da sola non conta: cambia anche con la barra del browser */
   @HostListener('window:resize')
   rest(): void {
-    if (!this.posting() || !this.arrived() || innerWidth === this.width) return;
+    if (!this.posting() || !this.arrived() || sceneWidth() === this.width) return;
     this.stop();
     this.measure();
     this.stageBox();
@@ -159,9 +165,10 @@ export class PostedLetterComponent {
   }
 
   private measure(): void {
-    this.width = innerWidth;
+    this.width = sceneWidth();
     this.height.set(innerHeight);
-    this.size.set(motion.boxMotion(innerWidth, innerHeight).k);
+    this.center.set([snap(this.width / 2), snap(innerHeight / 2)]);
+    this.size.set(motion.boxMotion(this.width, innerHeight).k);
   }
 
   /** Una sola animazione per elemento, su tutta la durata: niente catene da sincronizzare */
@@ -213,14 +220,19 @@ export class PostedLetterComponent {
   // ── Lettera ──
 
   private stageLetter(form: HTMLElement, box: ReturnType<typeof motion.boxMotion>): void {
-    const sheet = form.getBoundingClientRect();
+    const real = form.getBoundingClientRect();
+    const [left, top] = [snap(real.left), snap(real.top)];
+    const sheet = { width: snap(real.right) - left, height: snap(real.bottom) - top };
     const tall = innerWidth <= ONE_COLUMN;
     // Si piega sulla riga che divide messaggio e indirizzo; su telefono, che non ce l'ha, a metà
-    const crease = tall ? sheet.height / 2 : form.querySelector('.message')!.getBoundingClientRect().right - sheet.left;
+    const crease = snap(tall ? sheet.height / 2 : form.querySelector('.message')!.getBoundingClientRect().right - left);
     const length = tall ? sheet.height : sheet.width;
     const width = tall ? sheet.width : crease;
     const height = tall ? crease : sheet.height;
-    const [x, y] = [-width / 2, -height / 2];
+    // Dove comincia la metà ferma, e il centro della lettera chiusa
+    const corner = tall ? [left, top + crease] : [left + crease, top];
+    const middle = [snap(corner[0] + width / 2), snap(corner[1] + height / 2)];
+    const [x, y] = [corner[0] - middle[0], corner[1] - middle[1]];
 
     const leaf = this.leaf()!.nativeElement;
     const base = this.base()!.nativeElement;
@@ -233,8 +245,8 @@ export class PostedLetterComponent {
     place(shade, tall ? [x, y - crease, sheet.width, sheet.height] : [x - crease, y, sheet.width, sheet.height]);
     place(leaf, tall ? [x, y - crease, width, crease] : [x - crease, y, crease, height]);
     place(base, tall ? [x, y, width, sheet.height - crease] : [x, y, sheet.width - crease, height]);
-    leaf.prepend(this.copy(form, sheet, 0, 0));
-    base.prepend(tall ? this.copy(form, sheet, 0, crease) : this.copy(form, sheet, crease, 0));
+    leaf.prepend(this.copy(form, real, left, top));
+    base.prepend(this.copy(form, real, corner[0], corner[1]));
     leaf.style.transformOrigin = tall ? '50% 100%' : '100% 50%';
     cover.style.transformOrigin = tall ? '50% 0' : '0 50%';
 
@@ -269,10 +281,7 @@ export class PostedLetterComponent {
       });
     }
 
-    const start = [
-      (tall ? sheet.left + sheet.width / 2 : sheet.left + crease + width / 2) - this.width / 2,
-      (tall ? sheet.top + crease + height / 2 : sheet.top + height / 2) - this.height() / 2,
-    ] as const;
+    const start = [middle[0] - this.center()[0], middle[1] - this.center()[1]] as const;
     const pose = motion.letterMotion({ width, height, start, tall }, box, this.width, this.height());
     this.track(this.letter()!.nativeElement, t => {
       const { x, y, turn, scale } = pose(t);
@@ -283,13 +292,13 @@ export class PostedLetterComponent {
     });
   }
 
-  /** La cartolina com'è adesso, spostata in modo che nella metà si veda la parte giusta */
-  private copy(form: HTMLElement, sheet: DOMRect, dx: number, dy: number): HTMLElement {
+  /** La cartolina com'è adesso, nello stesso punto dello schermo, dentro una metà che comincia in (left, top) */
+  private copy(form: HTMLElement, real: DOMRect, left: number, top: number): HTMLElement {
     const copy = form.cloneNode(true) as HTMLElement;
     copy.inert = true;
     copy.removeAttribute('data-place');
     Object.assign(copy.style, {
-      position: 'absolute', left: `${-dx}px`, top: `${-dy}px`, width: `${sheet.width}px`, height: `${sheet.height}px`, boxShadow: 'none',
+      position: 'absolute', left: `${real.left - left}px`, top: `${real.top - top}px`, width: `${real.width}px`, height: `${real.height}px`, boxShadow: 'none',
     });
     // La misura dei francobolli arriva dal componente del modulo, che qui non c'è
     copy.style.setProperty('--stamp', getComputedStyle(form).getPropertyValue('--stamp'));

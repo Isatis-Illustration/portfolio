@@ -9,7 +9,7 @@
 
 @for (p of projects(); track p.key) {
   <article class="project">
-    <a class="book su-carta" [routerLink]="['/project', p.key]" [attr.aria-label]="p.title" [style.--ratio]="ratio(p.key)"
+    <a class="book su-carta" appOpenInView [routerLink]="['/project', p.key]" [attr.aria-label]="p.title" [style.--ratio]="ratio(p.key)"
       [style.--front]="p.front" [style.--back]="p.back" [style.--stitch]="p.stitch" [style.--c1]="p.c1"
       [style.--c2]="p.c2" [style.--c3]="p.c3">
       <span class="body">

@@ -1,6 +1,7 @@
 import { Component, computed, inject, Signal, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '../../pipes/translate.pipe';
+import { OpenInViewDirective } from '../../directives/open-in-view.directive';
 import { ContentService } from '../../services/content.service';
 import { cloudinaryResized, IMAGE_WIDTH } from '../../services/cloudinary-image';
 
@@ -28,12 +29,12 @@ export interface PersonalProject {
 
 /**
  * Progetti personali come albi illustrati: un libro per progetto, nei colori scelti dall'app.
- * Al passaggio del mouse (o da telefono quando arriva al centro) la copertina si apre sulla prima tavola.
+ * Al passaggio del mouse (o senza mouse a ogni passaggio sullo schermo) la copertina si apre sulla prima tavola.
  */
 @Component({
   selector: 'app-personal-projects',
   standalone: true,
-  imports: [RouterLink, TranslatePipe],
+  imports: [RouterLink, TranslatePipe, OpenInViewDirective],
   templateUrl: './personal-projects.component.html',
   styleUrl: './personal-projects.component.css'
 })

@@ -1,5 +1,6 @@
-import { Component, computed, ElementRef, inject, input, OnDestroy, signal } from '@angular/core';
+import { Component, computed, input, signal } from '@angular/core';
 import { NgStyle } from '@angular/common';
+import { OpenInViewDirective } from '../../directives/open-in-view.directive';
 import { pastelFan, POUCH } from '../../services/pastel-fan';
 
 /** Opera nella bustina: sagoma ritagliata (PNG trasparente) o foto su cartoncino bianco */
@@ -8,13 +9,11 @@ export interface PastelFigure {
   card: boolean;
 }
 
-/** Senza mouse la bustina si apre quando arriva a questa altezza dello schermo (0 = in alto, 1 = in basso) */
-const OPENS = 0.7;
-
 /**
  * La bustina di feltro del vecchio sito, vestita come quello nuovo: stessa sagoma, tasca ondulata, cucitura,
  * ventaglio ed etichetta che spunta da sotto, ma con carattere, inchiostro e ombre del sito, e le opere intere.
- * Si apre al passaggio del mouse; senza mouse si apre da sola scorrendo, così un tocco entra nel progetto.
+ * Si apre al passaggio del mouse; senza mouse si apre da sola a ogni passaggio sullo schermo (OpenInViewDirective),
+ * così un tocco entra nel progetto.
  *
  * I posti delle opere li dà pastelFan(), i movimenti sono transizioni CSS.
  * Colori da chi la usa: --back (dietro), --front (tasca), --stitch (cucitura).
@@ -25,13 +24,13 @@ const OPENS = 0.7;
   imports: [NgStyle],
   templateUrl: './pastel-pouch.component.html',
   styleUrl: './pastel-pouch.component.css',
+  hostDirectives: [OpenInViewDirective],
   host: {
-    '[class.open]': 'open()',
     '[style.--height]': 'pouch.height',
     '[style.--pocket]': 'pouch.pocket',
   },
 })
-export class PastelPouchComponent implements OnDestroy {
+export class PastelPouchComponent {
   readonly pouch = POUCH;
 
   figures = input.required<PastelFigure[]>();
@@ -56,25 +55,6 @@ export class PastelPouchComponent implements OnDestroy {
       },
     }));
   });
-
-  /** Aperta scorrendo (con il mouse basta :hover) */
-  open = signal(false);
-
-  private observer = new IntersectionObserver(entries => {
-    if (!entries.some(e => e.isIntersecting)) return;
-    this.observer.disconnect();
-    this.open.set(true);
-  }, { rootMargin: `0px 0px ${(OPENS - 1) * 100}% 0px`, threshold: 0.5 });
-
-  constructor() {
-    if (!matchMedia('(hover: hover)').matches) {
-      this.observer.observe(inject<ElementRef<HTMLElement>>(ElementRef).nativeElement);
-    }
-  }
-
-  ngOnDestroy(): void {
-    this.observer.disconnect();
-  }
 
   onImage(src: string, event?: Event): void {
     const img = event?.target as HTMLImageElement | undefined;

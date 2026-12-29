@@ -162,6 +162,19 @@
   }
 }
 
+/* Senza mouse si apre da solo (OpenInViewDirective), dopo un attimo: prima si deve vedere la copertina */
+.book.open :is(.body, .cover) {
+  transition-delay: 0.5s;
+}
+
+.book.open .body {
+  transform: translateX(22%) scale(0.88) rotateX(8deg) rotateY(-12deg);
+}
+
+.book.open .cover {
+  transform: translateZ(2px) rotateY(-106deg);
+}
+
 /* ═══ Testo ═══ */
 .text {
   text-align: center;
@@ -219,20 +232,4 @@
   .book {
     --h: min(50svh, 66vw / var(--ratio));
   }
-}
-
-/* Telefono: niente mouse, il libro si socchiude da solo mentre attraversa lo schermo */
-@media (hover: none) {
-  @supports (animation-timeline: view()) {
-    .cover {
-      animation: peek linear both;
-      animation-timeline: view();
-      animation-range: entry 80% exit 20%;
-    }
-  }
-}
-
-@keyframes peek {
-  0%, 100% { transform: translateZ(2px); }
-  45%, 60% { transform: translateZ(2px) rotateY(-46deg); }
 }

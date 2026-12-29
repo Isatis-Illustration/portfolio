@@ -1,6 +1,6 @@
 @if (posting()) {
   <div class="scene" [class.settled]="settled()" [style.height.px]="height()">
-    <div class="world" [style.--k]="size()" aria-hidden="true">
+    <div class="world" [style.--k]="size()" [style.left.px]="center()[0]" [style.top.px]="center()[1]" aria-hidden="true">
 
       <!-- Dietro la lettera: palo, sagoma con l'ombra, interno e sportello -->
       <div #behind class="box">

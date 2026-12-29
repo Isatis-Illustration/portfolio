@@ -77,8 +77,8 @@ Il vecchio sito è solo nella storia di git: "git show 8379d24:<file>" per rived
 
 
 TROVATO DURANTE I CONTROLLI (non richiesto)
-[ ] Progetti personali da telefono: "Passa sopra un libro per sbirciare dentro" non ha senso senza mouse
-    (PERSONAL_PROJECTS_SUBTITLE in it.json e en.json).
+[x] Progetti personali da telefono: "Passa sopra un libro…" non aveva senso senza mouse.
+    Ora: "Sbircia dentro i libri." (PERSONAL_PROJECTS_SUBTITLE in it.json e en.json).
 [ ] Navarra Editore: i PNG delle caprette sono piccoli (145-344 px di larghezza), da grandi risultano un po' morbidi,
     e la n. 2 ha due puntini staccati vicino alle corna. Da chiedere a Isabella e ricaricare dall'app.
 

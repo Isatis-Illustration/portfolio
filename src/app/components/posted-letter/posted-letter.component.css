@@ -19,8 +19,6 @@
 
 .world {
   position: absolute;
-  left: 50%;
-  top: 50%;
 }
 
 .box,
@@ -117,11 +115,13 @@ text {
   box-shadow: var(--shadow-sheet);
 }
 
-/* isolation: il timbro resta sulla sua metà, sotto la copertina */
+/* isolation: il timbro resta sulla sua metà, sotto la copertina.
+   will-change: Chrome disegna i testi come nella pagina, senza, nella copia sembrano più scuri */
 .half,
 .cover {
   overflow: hidden;
   isolation: isolate;
+  will-change: transform;
 }
 
 .cover img {

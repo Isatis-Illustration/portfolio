@@ -29,6 +29,8 @@
 
 .row {
   display: flex;
+  /* Un'opera verticale da sola non riempie la riga: sta al centro */
+  justify-content: center;
   gap: clamp(14px, 2.6vw, 40px);
 }
 
