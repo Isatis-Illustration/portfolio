@@ -61,7 +61,7 @@
   position: relative;
   z-index: 1;
   display: block;
-  cursor: grab;
+  cursor: var(--cursor-grab, grab);
   touch-action: none;
   user-select: none;
   -webkit-touch-callout: none;
@@ -74,7 +74,7 @@
   z-index: 5;
   rotate: -3deg;
   scale: 1.12;
-  cursor: grabbing;
+  cursor: var(--cursor-grabbing, grabbing);
   filter: drop-shadow(0 14px 10px rgb(var(--ombra) / 0.32));
 }
 
@@ -248,7 +248,7 @@
 .privacy button {
   text-decoration: underline;
   text-underline-offset: 3px;
-  cursor: pointer;
+  cursor: var(--cursor-pointer, pointer);
 }
 
 /* Senza spazio di fianco i francobolli vanno in riga sopra la lettera, vicino a quello attaccato */

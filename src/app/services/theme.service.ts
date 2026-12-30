@@ -15,10 +15,13 @@ export class ThemeService {
   private root = document.documentElement;
   private _dark = signal(this.root.dataset['theme'] === 'dark');
   private _changing = signal(false);
+  private _touched = signal(localStorage.getItem(StorageKey.THEME) !== null);
 
   readonly dark: Signal<boolean> = this._dark.asReadonly();
   /** true durante il tramonto (o l'alba): i colori letti in quel momento sono a metà strada */
   readonly changing: Signal<boolean> = this._changing.asReadonly();
+  /** true se il visitatore ha già cambiato tema almeno una volta, anche in una visita precedente */
+  readonly touched: Signal<boolean> = this._touched.asReadonly();
   readonly label: Signal<string> = computed(() => this._dark() ? 'THEME_LIGHT' : 'THEME_DARK');
 
   toggle(): void {
@@ -28,6 +31,7 @@ export class ThemeService {
     if (dark) this.root.dataset['theme'] = 'dark'; else delete this.root.dataset['theme'];
     localStorage.setItem(StorageKey.THEME, dark ? 'dark' : 'light');
     this._dark.set(dark);
+    this._touched.set(true);
     this._changing.set(true);
     setTimeout(() => {
       delete this.root.dataset['dusk'];

@@ -14,8 +14,10 @@ import { PastelFigure, PastelPouchComponent } from '../pastel-pouch/pastel-pouch
 import { MAX_FIGURES } from '../../services/pastel-fan';
 import { cloudinaryCutout, cloudinaryResized, IMAGE_WIDTH } from '../../services/cloudinary-image';
 
-/** Opere passate al leporello: ne usa quante ne servono per la larghezza dello schermo */
+/** Opere passate al leporello: se le sceglie il sito ne usa quante ne servono per la larghezza dello schermo */
 const BOOK_PAGES = 13;
+/** Con meno opere scelte dall'app il leporello non starebbe in piedi: lo compone il sito */
+const MIN_CHOSEN = 3;
 /** Scarto massimo dalle proporzioni della pagina: oltre, l'opera verrebbe tagliata troppo */
 const RATIO_TOLERANCE = 0.06;
 
@@ -56,8 +58,18 @@ export class HomeComponent {
       .filter(c => c.type === Type.ILLUSTRATION && c.imageUrl)
       .sort((a, b) => a.position - b.position));
 
-  /** Le prime illustrazioni con le proporzioni della pagina, così nessuna viene tagliata */
+  /** Opere scelte e ordinate dall'app (scheda Leporello), di qualsiasi categoria */
+  private chosen: Signal<Content[]> = computed(() =>
+    this.contentService.contents()
+      .filter(c => c.leporello && c.imageUrl)
+      .sort((a, b) => a.leporello! - b.leporello!)
+      .slice(0, BOOK_PAGES));
+
+  bookChosen: Signal<boolean> = computed(() => this.chosen().length >= MIN_CHOSEN);
+
+  /** Le opere scelte; altrimenti le prime illustrazioni con le proporzioni della pagina, così nessuna viene tagliata */
   bookWorks: Signal<Content[]> = computed(() => {
+    if (this.bookChosen()) return this.chosen();
     const dyes = this.dye.dyes();
     const all = this.illustrations();
     if (!all.length || all.some(c => !dyes[c.imageUrl!])) return [];
@@ -119,7 +131,7 @@ export class HomeComponent {
     });
 
     effect(() => {
-      this.dye.request(this.illustrations().map(c => c.imageUrl));
+      if (!this.bookChosen()) this.dye.request(this.illustrations().map(c => c.imageUrl));
     });
   }
 

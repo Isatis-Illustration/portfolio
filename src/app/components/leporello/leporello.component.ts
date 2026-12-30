@@ -23,6 +23,8 @@ const FLATTEN = 0.93;
 const SIDE = 0.022;
 /** Una pagina piegata non si vede mai più stretta di così (quota della pagina), nemmeno ai lati */
 const NARROW = 0.17;
+/** Margine bianco della pagina (quota della larghezza, come il padding di .paper) */
+const MARGIN = 0.026;
 /** Distanza di chi guarda (in larghezze dello schermo). Più è vicina, più le pagine ai lati si coprono tra loro */
 const DISTANCE = 2;
 /** Altezza degli occhi: 0 = in cima al libro, 1 = al piano del tavolo */
@@ -71,6 +73,8 @@ export class LeporelloComponent implements AfterViewInit, OnDestroy {
 
   /** Opere disponibili: il libro ne usa quante servono a riempire lo schermo da piegato */
   works = input.required<Content[]>();
+  /** Le opere sono state scelte una a una: si mostrano tutte, finché il libro sta nello schermo */
+  whole = input(false);
   /** Opera in primo piano */
   focused = output<Content>();
 
@@ -113,6 +117,12 @@ export class LeporelloComponent implements AfterViewInit, OnDestroy {
     effect(() => {
       this.panels();
       untracked(() => this.moveTo(this.target));
+    });
+    // le opere possono cambiare a libro aperto (il sito riscarica i contenuti ogni tanto)
+    effect(() => {
+      this.works();
+      this.whole();
+      untracked(() => { if (this.width) this.measure(); });
     });
   }
 
@@ -249,23 +259,23 @@ export class LeporelloComponent implements AfterViewInit, OnDestroy {
    * un lato all'altro dello schermo: la prospettiva allarga le pagine più vicine, quindi la misura si corregge
    * su come lo si vede davvero, così la prima e l'ultima non escono dai bordi.
    */
-  private place(focus: number, opening = 1): { fold: Fold; shift: number; front: number } {
-    const w = this.pageWidth, n = this.pages().length, closed = w * 1.04;
+  private place(focus: number, opening = 1, n = this.pages().length): { fold: Fold; shift: number; front: number } {
+    const w = this.pageWidth, closed = w * 1.04;
     if (this.roaming) {
-      const fold = this.fold(focus, closed + (w * Math.min(4, n) - closed) * opening, NARROW * opening);
+      const fold = this.fold(focus, closed + (w * Math.min(4, n) - closed) * opening, NARROW * opening, n);
       return { fold, shift: this.width / 2 - this.centre(fold, focus), front: this.at(fold.z, focus) };
     }
 
     const room = this.room(), most = w * n * MAX_OPEN;
     let span = Math.min(room, most), drift = 0;
     for (let i = 0; i < 5; i++) {
-      const fold = this.fold(focus, span);
+      const fold = this.fold(focus, span, NARROW, n);
       const edges = this.seen(fold, (this.width - fold.span) / 2 + drift, this.at(fold.z, focus)).map(e => e.x);
       const left = Math.min(...edges), right = Math.max(...edges);
       span = Math.min(most, span * room / (right - left));
       drift += (this.width - left - right) / 2;
     }
-    const fold = this.fold(focus, closed + (span - closed) * opening, NARROW * opening);
+    const fold = this.fold(focus, closed + (span - closed) * opening, NARROW * opening, n);
     return { fold, shift: (this.width - fold.span) / 2 + drift * opening, front: this.at(fold.z, focus) };
   }
 
@@ -275,8 +285,7 @@ export class LeporelloComponent implements AfterViewInit, OnDestroy {
    * indietro si compensano e il libro resta dritto invece di girare di lato.
    * Ai lati una pagina su due dà le spalle a chi guarda: si piega solo finché se ne vede ancora `narrow`.
    */
-  private fold(focus: number, span: number, narrow = NARROW): Fold {
-    const n = this.pages().length;
+  private fold(focus: number, span: number, narrow = NARROW, n = this.pages().length): Fold {
     const w = this.pageWidth;
     const flat = Array.from({ length: n }, (_, i) => 1 - FLATTEN * Math.exp(-((i - focus) ** 2) / (2 * this.spread ** 2)));
     const sine = (slant: number, i: number, x: number) => {
@@ -346,10 +355,32 @@ export class LeporelloComponent implements AfterViewInit, OnDestroy {
     this.distance = Math.max(1500, this.width * DISTANCE);
     el.style.perspective = `${this.distance}px`;
     el.style.perspectiveOrigin = `50% ${EYES * 100}%`;
-    if (!this.roaming) this.count.set(Math.max(MIN_PAGES, Math.ceil(FULLNESS * this.width / this.pageWidth)));
+    this.count.set(this.pagesFor(this.works().length));
     this.target = Math.min(this.target, this.pages().length - 1);
     this.focus = Math.min(this.focus, this.pages().length - 1);
     this.wake();
+  }
+
+  /** Quante delle opere disponibili entrano nel libro */
+  private pagesFor(available: number): number {
+    const usual = this.roaming ? this.count() : Math.max(MIN_PAGES, Math.ceil(FULLNESS * this.width / this.pageWidth));
+    if (!this.whole()) return usual;
+    if (this.roaming) return available;
+    let n = available;
+    while (n > usual && !this.fits(n)) n--;
+    return n;
+  }
+
+  /** true se i disegni di un libro di `n` pagine restano nello schermo, qualunque sia la pagina in primo piano */
+  private fits(n: number): boolean {
+    const spare = MARGIN * this.pageWidth;
+    // anche a metà tra due pagine: è lì che il libro è più largo
+    for (let focus = 0; focus <= n - 1; focus += 0.5) {
+      const { fold, shift, front } = this.place(focus, 1, n);
+      const edges = this.seen(fold, shift, front).map(e => e.x);
+      if (Math.min(...edges) < -spare || Math.max(...edges) > this.width + spare) return false;
+    }
+    return true;
   }
 
   // ── Giro automatico ──

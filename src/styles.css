@@ -193,7 +193,7 @@ body {
   color: var(--sopra-inchiostro);
   font-size: 1.0625rem;
   font-weight: 600;
-  cursor: pointer;
+  cursor: var(--cursor-pointer, pointer);
   transition: transform 0.35s var(--ease-spring), background-color 0.25s ease, color 0.25s ease;
 }
 
@@ -207,7 +207,7 @@ body {
 
 .btn:disabled {
   opacity: 0.45;
-  cursor: not-allowed;
+  cursor: var(--cursor-no, not-allowed);
   transform: none;
 }
 
@@ -225,7 +225,7 @@ body {
   background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1.5px no-repeat;
   padding-bottom: 2px;
   font-weight: 600;
-  cursor: pointer;
+  cursor: var(--cursor-pointer, pointer);
   transition: background-size 0.35s var(--ease-out);
 }
 

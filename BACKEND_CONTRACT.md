@@ -252,6 +252,7 @@ La galleria espone in un unico flusso visivo tutte le illustrazioni e i characte
     },
     "category": "illustration",
     "order": 1,
+    "leporello": 3,
     "isGif": false,
     "visible": true
   },
@@ -283,6 +284,7 @@ La galleria espone in un unico flusso visivo tutte le illustrazioni e i characte
 | `description` | `LocalizedText` | No | Descrizione o tecnica artistica. |
 | `category` | `string` | No | Categoria d'origine (`"illustration"`, `"character"`). Se assente vale `"illustration"`. La Galleria mostra **solo** gli elementi di queste due categorie. |
 | `order` | `number` | Sì | Posizione sequenziale nell'elenco della Galleria (ordinamento crescente). |
+| `leporello` | `number` | No | Pagina nel leporello della Home (ordinamento crescente). Assente se l'opera non è stata scelta dall'app. |
 | `isGif` | `boolean` | No | Se `true`, abilita eventuale ottimizzazione animazioni GIF. |
 | `visible` | `boolean` | No | Se `false`, l'opera non viene mostrata. Le opere oscurate dall'app (context `hidden=1`) sono già escluse dal BE, che invia sempre `true`. |
 
@@ -295,7 +297,7 @@ Per aiutare lo sviluppo dell'App Mobile o del Backend, ecco come il Frontend rea
 1. **Home e Progetti Personali**:
    - **Collaborazioni (Home)**: bustine affiancate, fino a 3 per riga (4 diventano 2+2); una sopra l'altra sotto i 900px. Si aprono al passaggio del mouse; senza mouse si aprono da sole scorrendo. Senza collaborazioni la sezione sparisce.
    - **Progetti Personali**: un libro per riga, alternando il lato del testo.
-   - **Leporello (Home)**: usa le prime illustrazioni della Galleria con proporzioni vicine a 4:5, per non tagliarle; da 7 a 13 secondo lo schermo.
+   - **Leporello (Home)**: usa le opere con `leporello`, in quell'ordine e di qualsiasi categoria: da telefono tutte, da computer quante ne entrano intere nello schermo (almeno le prime 9). Con meno di 3 opere scelte lo compone il sito: le prime illustrazioni della Galleria con proporzioni vicine a 4:5, per non tagliarle, da 7 a 13 secondo lo schermo.
 2. **Galleria**:
    - Righe a tutta larghezza con opere della stessa altezza, mai tagliate: 2 e 3 per riga alternate da 1000px, 2 da 620px, 1 e 2 alternate su telefono.
    - L'ordine (`order` crescente) si legge da sinistra a destra, riga per riga.
@@ -339,6 +341,7 @@ Per aiutare lo sviluppo dell'App Mobile o del Backend, ecco come il Frontend rea
 | `coverUrl` / `coverHasBg` (progetti personali) | Immagine con `role=cover` (`bg=1/0` per `coverHasBg`); se manca si usa la prima tavola | Ruolo "Copertina bustina" |
 | `viewer.header.headerImageUrl` | Immagine con `role=logo`; se manca vale `null` | Ruolo "Logo header viewer" |
 | Galleria | Immagini senza `project`, `type=i` (illustration) o `type=c` (character); ordine da `position`; `hidden=1` = oscurata (esclusa) | Tab Galleria / Upload; occhio sulla card o "Nascosta sul sito" per oscurarla |
+| `leporello` (pagina nel libro della Home) | Immagini della galleria con `lep=1..12` | Tab Leporello |
 | Testi delle immagini | `caption`/`alt` (IT) e `caption_en`/`alt_en` (EN, facoltativi) | Campi Title/Description IT e EN |
 
 Se il testo EN manca o è uguale all'IT, il BE invia una stringa singola invece dell'oggetto `{ it, en }`.

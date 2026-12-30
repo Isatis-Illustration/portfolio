@@ -176,6 +176,8 @@ export interface GalleryItemModel {
   /** Posizione ordinamento sequenziale crescente (1, 2, 3...) */
   order: number;
   isGif?: boolean;
+  /** Pagina del leporello in Home (1, 2, 3...), solo per le opere scelte dall'app */
+  leporello?: number;
   /** Se false l'opera non viene mostrata (oscurata dall'app). Il BE oggi esclude già le opere nascoste. */
   visible?: boolean;
 }

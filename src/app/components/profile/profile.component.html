@@ -1,8 +1,13 @@
-<section class="intro">
+<section class="intro" [class.ready]="photoReady()">
   <h1 class="display">{{ 'HOME_BIO_TITLE' | translate }}</h1>
 
-  <div class="photo sheet">
-    <img [src]="photo()" alt="Isabella Laurenzi" width="1050" height="1400" />
+  <div class="photo">
+    <div class="print sheet">
+      <img [src]="photo()" alt="Isabella Laurenzi" width="1050" height="1400" (load)="onPhotoLoad($event, photoReady)" />
+    </div>
+    @if (photoReady()) {
+      <app-poof [ratio]="3 / 4"></app-poof>
+    }
   </div>
 
   <div class="bio">
@@ -42,12 +47,21 @@
   </section>
 }
 
-<section class="cta">
-  <div>
+<section class="cta" [class.paired]="ctaPhoto" [class.ready]="ctaReady()">
+  <div class="invite">
     <h2 class="title">{{ 'PROFILE_CTA_TITLE' | translate }}</h2>
     <p class="lead">{{ 'PROFILE_CTA_TEXT' | translate }}</p>
     <a routerLink="/contacts" class="btn">{{ 'PROFILE_CTA_BUTTON' | translate }}</a>
   </div>
-  <!-- Posto tenuto libero per la foto che arriverà: l'<img> va qui dentro -->
-  <span class="cta-photo"></span>
+  <!-- La foto che arriverà: vedi ctaPhoto -->
+  @if (ctaPhoto) {
+    <div class="cta-photo">
+      <div class="print">
+        <img [src]="ctaPhoto" alt="" loading="lazy" (load)="onPhotoLoad($event, ctaReady)" />
+      </div>
+      @if (ctaReady()) {
+        <app-poof [ratio]="3 / 2"></app-poof>
+      }
+    </div>
+  }
 </section>

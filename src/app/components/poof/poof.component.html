@@ -1,0 +1,9 @@
+<svg [attr.viewBox]="viewBox()">
+  @for (layer of ['ink', 'paper']; track layer) {
+    <g [attr.class]="layer">
+      @for (p of puffs(); track $index) {
+        <circle [attr.r]="p.r" [style.--x.px]="p.x" [style.--y.px]="p.y" [style.--late.ms]="p.delay" />
+      }
+    </g>
+  }
+</svg>

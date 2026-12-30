@@ -25,6 +25,8 @@ export interface Content{
     position: number;
     prev?: number;
     hasBg?: boolean;
+    /** Pagina del leporello in Home, se l'opera è stata scelta dall'app */
+    leporello?: number;
 }
 
 

@@ -17,7 +17,7 @@
 
   <div class="book">
     @if (bookWorks().length) {
-      <app-leporello [works]="bookWorks()" (focused)="onFocused($event)"></app-leporello>
+      <app-leporello [works]="bookWorks()" [whole]="bookChosen()" (focused)="onFocused($event)"></app-leporello>
     } @else if (isLoading()) {
       <div class="loader"></div>
     }

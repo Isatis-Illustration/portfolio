@@ -1,4 +1,6 @@
 <button #sky type="button" class="sky" (click)="cross()" [attr.aria-pressed]="theme.dark()"
   [attr.aria-label]="theme.label() | translate" [title]="theme.label() | translate">
   <app-sky-drawing [night]="theme.dark()"></app-sky-drawing>
+  <!-- Fa parte del pulsante: cliccare la scritta è cliccare il sole -->
+  <span class="hint" [class.on]="hint()" aria-hidden="true">{{ 'SKY_HINT' | translate }}</span>
 </button>

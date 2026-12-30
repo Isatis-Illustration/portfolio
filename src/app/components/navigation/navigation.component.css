@@ -100,7 +100,7 @@
   margin: 0 0 -18px;
   translate: -50% 0;
   text-align: center;
-  cursor: pointer;
+  cursor: var(--cursor-pointer, pointer);
 }
 
 @media (min-width: 1024px) {

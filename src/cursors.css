@@ -1,0 +1,39 @@
+/*
+ * Cursori disegnati, uno per ogni stato. I file sono in assets/cursors (32px: la misura massima che Chrome accetta
+ * anche vicino ai bordi della finestra), i due numeri sono la punta. Nei componenti si usa
+ * `cursor: var(--cursor-pointer, pointer)`, mai la parola chiave da sola: rimetterebbe il cursore di sistema.
+ */
+:root {
+  --cursor-default: url('./assets/cursors/cartoon-default.svg') 3 2, default;
+  --cursor-pointer: url('./assets/cursors/cartoon-pointer.svg') 12 3, pointer;
+  --cursor-grab: url('./assets/cursors/cartoon-grab.svg') 16 16, grab;
+  --cursor-grabbing: url('./assets/cursors/cartoon-grabbing.svg') 16 16, grabbing;
+  --cursor-text: url('./assets/cursors/cartoon-text.svg') 16 16, text;
+  --cursor-no: url('./assets/cursors/cartoon-no.svg') 16 16, not-allowed;
+  --cursor-zoom: url('./assets/cursors/cartoon-zoom.svg') 13 13, zoom-in;
+}
+
+html {
+  cursor: var(--cursor-default, default);
+}
+
+a[href],
+button {
+  cursor: var(--cursor-pointer, pointer);
+}
+
+input,
+textarea {
+  cursor: var(--cursor-text, text);
+}
+
+button:disabled,
+input:disabled,
+textarea:disabled {
+  cursor: var(--cursor-no, not-allowed);
+}
+
+/* Il browser alle etichette rimette la freccia di sistema */
+label {
+  cursor: inherit;
+}

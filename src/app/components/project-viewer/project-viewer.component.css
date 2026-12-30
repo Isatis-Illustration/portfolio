@@ -26,7 +26,7 @@
   justify-self: start;
   min-height: 48px;
   font-weight: 600;
-  cursor: pointer;
+  cursor: var(--cursor-pointer, pointer);
 }
 
 .back svg {
@@ -121,6 +121,7 @@
   width: min(var(--max-w), calc(var(--max-h) * var(--ratio)));
   aspect-ratio: var(--ratio);
   flex: none;
+  cursor: var(--cursor-zoom, zoom-in);
 }
 
 /* Finché la tavola non è scaricata gira lo spinner, poi l'immagine appare intera */
@@ -139,11 +140,11 @@
 }
 
 .sheet-canvas.is-zoomed {
-  cursor: grab;
+  cursor: var(--cursor-grab, grab);
 }
 
 .sheet-canvas.is-zoomed:active {
-  cursor: grabbing;
+  cursor: var(--cursor-grabbing, grabbing);
 }
 
 .sheet-footer {
@@ -170,7 +171,7 @@
 .bar-arrow {
   padding: 7px;
   border-radius: 9999px;
-  cursor: pointer;
+  cursor: var(--cursor-pointer, pointer);
   transition: background-color 0.2s ease, opacity 0.2s ease;
 }
 
@@ -217,7 +218,7 @@
   height: var(--track-len);
   margin: 4px 0;
   touch-action: none;
-  cursor: grab;
+  cursor: var(--cursor-grab, grab);
 }
 
 .track-line {

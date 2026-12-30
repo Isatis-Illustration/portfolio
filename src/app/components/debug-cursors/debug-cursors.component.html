@@ -1,0 +1,8 @@
+<div class="debug-cursors su-carta" role="group" aria-label="Cursori di prova">
+  @for (set of sets; track set.id) {
+    <button type="button" [attr.aria-pressed]="chosen() === set.id" (click)="choose(set.id)">{{ set.label }}</button>
+  }
+</div>
+@if (chosen() === 'topo') {
+  <app-mouse-tracks></app-mouse-tracks>
+}

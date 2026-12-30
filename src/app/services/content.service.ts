@@ -201,6 +201,7 @@ export class ContentService {
       type: normalizeContentType(item.category),
       position: item.order ?? 0,
       isGif: item.isGif ?? false,
+      leporello: item.leporello,
     };
   }
 

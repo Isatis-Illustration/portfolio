@@ -84,7 +84,7 @@
 
       <!-- Tappe: numero in un cerchietto bianco; sulla tappa attiva il cerchietto lascia vedere la goccia -->
       <button *ngFor="let p of pages(); let idx = index" (click)="scrollToPage(idx)" type="button"
-        class="page-stop relative z-20 w-5 h-5 cursor-pointer flex items-center justify-center p-0 bg-transparent border-0 outline-none"
+        class="page-stop relative z-20 w-5 h-5 flex items-center justify-center p-0 bg-transparent border-0 outline-none"
         [class.active]="currentPage() === idx"
         [attr.aria-label]="('PLATE' | translate) + ' ' + (idx + 1)" [attr.aria-current]="currentPage() === idx ? 'page' : null">
         <span class="page-dot">{{ idx + 1 }}</span>

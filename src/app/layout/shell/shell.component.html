@@ -9,3 +9,7 @@
 
   <app-footer *ngIf="!isDetailRoute()"></app-footer>
 </div>
+
+@defer (when debug) {
+  <app-debug-cursors></app-debug-cursors>
+}

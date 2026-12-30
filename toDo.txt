@@ -50,8 +50,8 @@ Il vecchio sito è solo nella storia di git: "git show 8379d24:<file>" per rived
     per lasciare il menu del tasto destro e poter copiare i riferimenti: non riattivarlo lì.
 
 [ ] 9. Foto in fondo al profilo, accanto a "Hai un progetto in mente?"
-    Il posto è già tenuto libero (3:2, su telefono sparisce finché è vuoto): mettere l'<img> dentro .cta-photo
-    in src/app/components/profile/profile.component.html.
+    È già tutto pronto (3:2, il testo si sposta e la foto appare nella nuvola): mettere il file in src/assets/personal
+    e il suo percorso in ctaPhoto, in src/app/components/profile/profile.component.ts.
 
 
 [x] 10. Tema scuro: scegliere i colori definitivi

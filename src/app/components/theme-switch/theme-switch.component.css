@@ -11,7 +11,7 @@ button {
   height: 44px;
   padding: 2px;
   border-radius: 50%;
-  cursor: pointer;
+  cursor: var(--cursor-pointer, pointer);
   -webkit-tap-highlight-color: transparent;
 }
 
